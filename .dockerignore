@@ -1,0 +1,11 @@
+.git
+node_modules
+public/build
+public/hot
+.vite
+storage/logs
+*.env
+.env*
+app
+app.exe
+storage/framework/air

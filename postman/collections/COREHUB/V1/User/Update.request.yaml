@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/users/:user"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: user
+    value: "{{userId}}"
+body:
+  type: urlencoded
+  content:
+    - key: name
+      value: "Budi S"
+    - key: email
+      value: "{{userEmail}}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 4000

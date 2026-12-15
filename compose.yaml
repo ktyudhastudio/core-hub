@@ -1,0 +1,37 @@
+x-app: &app
+  build: .
+  image: core-hub
+  env_file: .env
+  environment:
+    SERVER_HOST: 0.0.0.0
+    # Inside a container 127.0.0.1 is the container itself, not this machine.
+    DATABASE_URL: ${DOCKER_DATABASE_URL:?set DOCKER_DATABASE_URL in .env}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  init: true
+
+services:
+  migrate:
+    <<: *app
+    command: ["app", "migrate", "--force"]
+    restart: "no"
+
+  app:
+    <<: *app
+    # Only reachable from this machine while the API has no authentication.
+    ports:
+      - "127.0.0.1:${SERVER_PORT:-8000}:${SERVER_PORT:-8000}"
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  queue:
+    <<: *app
+    command: ["app", "queue:work"]
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

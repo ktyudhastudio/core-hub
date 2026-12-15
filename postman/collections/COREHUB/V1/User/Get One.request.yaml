@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/users/:user"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: user
+    value: "{{userId}}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 3000
