@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-build docker-up docker-down docker-logs docker-ps docker-migrate docker-seed docker-sh postman-lint postman-diff postman-push
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration postman-lint postman-diff postman-push
 
 LARAVEL ?= go run .
 
@@ -16,7 +16,7 @@ serve: ## make serve
 	@$(LARAVEL) serve
 
 queue: ## make queue
-	@$(LARAVEL) queue:work
+	@$(LARAVEL) queue:work --queue=whatsapp,default
 
 build: ## make build
 	@go build ./... && npm run build
@@ -63,30 +63,6 @@ migration: ## make migration NAME=create_posts_table
 	@test -n "$(NAME)" || (echo "Usage: make migration NAME=create_posts_table" && exit 1)
 	@$(LARAVEL) make:migration $(NAME)
 
-
-docker-build: ## make docker-build
-	@docker compose build
-
-docker-up: ## make docker-up
-	@docker compose up -d --build
-
-docker-down: ## make docker-down
-	@docker compose down
-
-docker-logs: ## make docker-logs S=app
-	@docker compose logs -f $(S)
-
-docker-ps: ## make docker-ps
-	@docker compose ps
-
-docker-migrate: ## make docker-migrate
-	@docker compose run --rm migrate
-
-docker-seed: ## make docker-seed
-	@docker compose run --rm app app db:seed --force
-
-docker-sh: ## make docker-sh
-	@docker compose exec app sh
 
 
 postman-lint: ## make postman-lint

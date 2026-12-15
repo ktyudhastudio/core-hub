@@ -1,6 +1,8 @@
 package responses
 
 import (
+	"net/http"
+
 	"go.laravel.com/pagination"
 	"go.laravel.com/web"
 )
@@ -50,4 +52,8 @@ func Paginated[T, R any](page *pagination.Paginator[T], resource func(T) R) *web
 			PreviousPageURL: page.PreviousPageURL(),
 		},
 	})
+}
+
+func Accepted(message string) *web.Response {
+	return web.JSON(map[string]string{"status": "success", "message": message}).WithStatus(http.StatusAccepted)
 }

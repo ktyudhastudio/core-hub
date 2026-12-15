@@ -1,3 +1,7 @@
 package jobs
 
-var All = []any{}
+import "app/jobs/whatsapp"
+
+var All = []any{
+	whatsapp.SendMessage{},
+}

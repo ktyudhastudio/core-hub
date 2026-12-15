@@ -1,34 +1,105 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# core-hub
 
-## About Laravel
+Aplikasi backend (Laravel for Go) dengan API v1, queue job, dan integrasi WhatsApp.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Kebutuhan
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- Go (versi sesuai `go.mod`)
+- PostgreSQL
+- Node.js + npm (untuk frontend Inertia)
+- [Air](https://github.com/air-verse/air) untuk live reload (`make air-install`)
+- Postman CLI (opsional, untuk `make postman-*`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Instalasi
 
-## Learning Laravel
+```sh
+# 1. Salin environment lalu isi nilainya
+cp .env.example .env
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+# 2. Install dependency
+go mod download
+npm install
 
-## Code of Conduct
+# 3. Generate APP_KEY
+make key
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Buat database, lalu isi DATABASE_URL di .env, contoh:
+#    DATABASE_URL=postgres://postgres@127.0.0.1/core_hub
 
-## Security Vulnerabilities
+# 5. Jalankan migrasi (termasuk tabel jobs dan failed_jobs untuk queue)
+make migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Konfigurasi WhatsApp
 
-## License
+Isi variabel berikut di `.env` (nilainya dari gateway WhatsApp):
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+WHATSAPP_URL=
+WHATSAPP_HMAC_PUBLIC_KEY=
+WHATSAPP_HMAC_SECRET_KEY=
+WHATSAPP_MESSAGE=
+```
+
+## Menjalankan
+
+Butuh dua proses yang berjalan bersamaan, masing-masing di terminal sendiri:
+
+```sh
+make dev     # server HTTP dengan live reload (http://127.0.0.1:8000)
+make queue   # worker queue (queue: whatsapp, default)
+```
+
+Tanpa `make queue`, pesan WhatsApp hanya masuk antrean dan tidak terkirim.
+
+Untuk frontend: `npm run dev` (development) atau `npm run build` (produksi).
+
+## Endpoint WhatsApp
+
+`POST /api/v1/whatsapp/messages` (form-data atau `x-www-form-urlencoded`)
+
+| Field     | Keterangan                                            |
+| --------- | ----------------------------------------------------- |
+| `to`      | Nomor tujuan (`0812…`, `812…`, `+62812…`) atau id chat/grup berakhiran `@c.us` / `@g.us` |
+| `message` | Isi pesan                                             |
+
+Balasan `202 Accepted`:
+
+```json
+{ "status": "success", "message": "whatsapp message is being sent." }
+```
+
+Pesan dikirim oleh worker (3 percobaan, jeda 10 detik lalu 1 menit). Job yang gagal permanen tercatat di log dan tabel `failed_jobs`.
+
+## Perintah berguna
+
+```sh
+make help      # daftar semua shortcut
+make test      # jalankan test (butuh user database dengan izin CREATEDB)
+make check     # gofmt, go vet, dan test
+make routes    # daftar route
+```
+
+## Postman
+
+Collection ada di `postman/collections/COREHUB`, environment di `postman/environments`.
+Isi variabel `whatsappTo` di environment sebelum menjalankan request WhatsApp.
+
+```sh
+make postman-lint
+```
+
+## Struktur
+
+```
+handlers/         handler HTTP (api/v1/<resource>)
+usecases/         logika bisnis, satu aksi per file (Execute)
+jobs/             queue job
+utils/helpers/    fungsi kecil lintas domain, satu folder per topik
+utils/integrations/  client layanan luar (WhatsApp, ...)
+responses/        format balasan JSON
+routes/           definisi route
+tests/feature/    test fitur, satu folder per domain
+```
+
+Aturan alur: handler → usecase → (queue) job → integration. Use case yang memanggil layanan luar selalu lewat queue job.

@@ -50,7 +50,8 @@ func Options() laravel.Options {
 		Listeners: listeners.All,
 		Jobs:      jobs.All,
 
-		Services: laravel.BuildServices(usecases.New),
+		Configure: configure,
+		Services:  laravel.BuildServices(usecases.New),
 	}
 }
 
@@ -59,4 +60,10 @@ func share(r *web.Request) (inertia.Props, error) {
 		"name":   config.From(r).App.Name,
 		"status": r.Session().Get("status"),
 	}, nil
+}
+
+func configure(cfg *config.Config, env *config.Env) {
+	cfg.Database.Connections = map[string]config.Connection{
+		"reporting": {URL: env.String("REPORTING_DATABASE_URL", "")},
+	}
 }

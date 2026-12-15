@@ -7,16 +7,22 @@ import (
 	"go.laravel.com/config"
 
 	"app/usecases/users"
+	"app/usecases/whatsapp"
+	whatsappclient "app/utils/integrations/whatsapp"
 )
 
 type Usecases struct {
-	Users users.Usecases
+	Users    users.Usecases
+	WhatsApp whatsapp.Usecases
 }
 
 func New(env *config.Env, app *laravel.App) Usecases {
-	return Usecases{Users: users.New()}
+	return Usecases{Users: users.New(), WhatsApp: whatsapp.New(env)}
 }
 
 func From(ctx context.Context) *Usecases {
 	return laravel.ServicesOf[*Usecases](ctx)
 }
+
+// WhatsAppGateway lets queued jobs reach the gateway without importing this package.
+func (u *Usecases) WhatsAppGateway() whatsappclient.Client { return u.WhatsApp.Gateway }
