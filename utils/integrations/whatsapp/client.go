@@ -47,14 +47,14 @@ func (c Client) SendMessage(ctx context.Context, to, message string) error {
 	return describe(err)
 }
 
-// SendMedia uploads the file at path with an optional caption.
-func (c Client) SendMedia(ctx context.Context, to, path, caption string) error {
+// SendMedia uploads a file under the given name with an optional caption.
+func (c Client) SendMedia(ctx context.Context, to, name string, data []byte, caption string) error {
 	if err := c.ready(); err != nil {
 		return err
 	}
 
 	_, err := c.request().
-		Attach("file", httpclient.AttachFile(path)).
+		Attach("file", httpclient.AttachData(data, name)).
 		Form(url.Values{"to": {ChatID(to)}, "caption": {caption}}).
 		Post(ctx, "/api/whatsapp/send-media-global")
 	return describe(err)

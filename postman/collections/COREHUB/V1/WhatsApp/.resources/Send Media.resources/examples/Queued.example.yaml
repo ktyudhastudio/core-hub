@@ -1,0 +1,30 @@
+$kind: http-example
+name: Queued
+request:
+  url: "{{baseUrl}}/v1/whatsapp/media"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+  body:
+    type: formdata
+    content:
+      - key: to
+        type: text
+        value: "081234567890"
+      - key: caption
+        type: text
+        value: "Foto dari core-hub"
+      - key: file
+        type: file
+        src: ""
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: '{"status":"success","message":"whatsapp media is being sent."}'
+order: 1000

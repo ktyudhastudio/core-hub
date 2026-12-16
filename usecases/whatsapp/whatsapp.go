@@ -11,6 +11,7 @@ type Usecases struct {
 	// Gateway is used by the queued jobs; use cases never call it directly.
 	Gateway     whatsapp.Client
 	SendMessage SendMessage
+	SendMedia   SendMedia
 }
 
 func New(env *config.Env) Usecases {

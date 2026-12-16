@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/media"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: to
+      type: text
+      value: "{{whatsappTo}}"
+    - key: caption
+      type: text
+      value: "Foto dari core-hub"
+    - key: file
+      type: file
+      src: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 202", () => pm.response.to.have.status(202));
+      pm.test("success", () => pm.expect(pm.response.json().status).to.eql("success"));
+    language: text/javascript
+settings: {}
+order: 2000
