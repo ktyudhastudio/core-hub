@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/cloudflare-storage/folders"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  - key: folder
+    value: ""
+    description: "opsional; folder induk, kosong = root. Bisa nested: laporan/2026"
+    disabled: true
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 2000

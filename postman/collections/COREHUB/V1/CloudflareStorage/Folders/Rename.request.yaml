@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/cloudflare-storage/folders/:folder"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: folder
+    value: "{{cloudflareFolderName}}"
+body:
+  type: urlencoded
+  content:
+    - key: name
+      value: "{{cloudflareFolderName}}-renamed"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const { data } = pm.response.json();
+      if (data) {
+        pm.environment.set("cloudflareFolderName", data.name);
+      }
+    language: text/javascript
+settings: {}
+order: 4000

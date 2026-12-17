@@ -8,3 +8,7 @@ values:
     value: ""
   - key: whatsappTo
     value: ""
+  - key: cloudflareFileName
+    value: ""
+  - key: cloudflareFolderName
+    value: ""
