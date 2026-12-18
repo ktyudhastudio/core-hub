@@ -1,0 +1,39 @@
+# PostgreSQL berada di luar Docker; atur DATABASE_URL di .env
+# (dari container, host mesin = host.docker.internal).
+x-app: &app
+  image: core-hub
+  build: .
+  init: true
+  env_file: .env
+  environment:
+    LOG_CHANNEL: stderr
+    SERVER_HOST: 0.0.0.0
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  migrate:
+    <<: *app
+    command: ["app", "migrate", "--force"]
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  app:
+    <<: *app
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  queue:
+    <<: *app
+    command: ["app", "queue:work", "--queue=whatsapp,default"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      disable: true
+    restart: unless-stopped

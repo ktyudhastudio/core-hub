@@ -3,76 +3,99 @@
 -include .postman/.env
 
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-down docker-logs postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
 
 LARAVEL ?= go run .
 
-help: ## make help
-	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
+##@ Bantuan
 
-dev: ## make dev
+help: ## Tampilkan daftar perintah
+	@awk 'BEGIN {FS = ":.*?## "} /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} /^[a-zA-Z_-]+:.*?## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+##@ Development
+
+dev: ## Jalankan dengan live reload (air)
 	@$(shell go env GOPATH)/bin/air
 
-air-install: ## make air-install
+air-install: ## Pasang air
 	@go install github.com/air-verse/air@latest
 
-serve: ## make serve
+serve: ## Jalankan HTTP server
 	@$(LARAVEL) serve
 
-queue: ## make queue
+queue: ## Jalankan queue worker (whatsapp, default)
 	@$(LARAVEL) queue:work --queue=whatsapp,default
 
-build: ## make build
-	@go build ./... && npm run build
-
-test: ## make test
-	@go test ./...
-
-vet: ## make vet
-	@go vet ./...
-
-fmt: ## make fmt
-	@gofmt -w .
-
-check: fmt vet test ## make check
-
-routes: ## make routes
+routes: ## Daftar route
 	@$(LARAVEL) route:list
 
-migrate: ## make migrate
+key: ## Generate APP_KEY
+	@$(LARAVEL) key:generate
+
+##@ Quality
+
+build: ## Build Go dan aset frontend
+	@go build ./... && npm run build
+
+test: ## Jalankan test
+	@go test ./...
+
+vet: ## go vet
+	@go vet ./...
+
+fmt: ## gofmt
+	@gofmt -w .
+
+check: fmt vet test ## fmt + vet + test
+
+##@ Database
+
+migrate: ## Jalankan migrasi
 	@$(LARAVEL) migrate
 
-migrate-status: ## make migrate-status
+migrate-status: ## Status migrasi
 	@$(LARAVEL) migrate:status
 
-migrate-fresh: ## make migrate-fresh
+migrate-fresh: ## Drop semua tabel + migrasi + seed (ada konfirmasi)
 	@read -p "This DROPS every table in the database. Continue? [y/N] " ans; \
 	if [ "$$ans" = "y" ] || [ "$$ans" = "Y" ]; then $(LARAVEL) migrate:fresh --seed; else echo "Cancelled."; fi
 
-seed: ## make seed SEEDER=database
+seed: ## Jalankan seeder: make seed SEEDER=database
 	@$(LARAVEL) db:seed $(SEEDER)
 
-key: ## make key
-	@$(LARAVEL) key:generate
+##@ Generator
 
-command: ## make command NAME=PrunePosts
+command: ## Buat command: make command NAME=PrunePosts
 	@test -n "$(NAME)" || (echo "Usage: make command NAME=PrunePosts" && exit 1)
 	@$(LARAVEL) make:command $(NAME)
 
-job: ## make job NAME=SendReport
+job: ## Buat job: make job NAME=SendReport
 	@test -n "$(NAME)" || (echo "Usage: make job NAME=SendReport" && exit 1)
 	@$(LARAVEL) make:job $(NAME)
 
-migration: ## make migration NAME=create_posts_table
+migration: ## Buat migrasi: make migration NAME=create_posts_table
 	@test -n "$(NAME)" || (echo "Usage: make migration NAME=create_posts_table" && exit 1)
 	@$(LARAVEL) make:migration $(NAME)
+
+##@ Docker
+
+docker-up: ## Build dan jalankan container (background)
+	@docker compose up -d --build
+
+docker-down: ## Hentikan container
+	@docker compose down
+
+docker-logs: ## Ikuti log container
+	@docker compose logs -f
+
+##@ Postman
 
 postman-login:
 	@if [ -z "$(POSTMAN_API_KEY)" ]; then echo "Isi POSTMAN_API_KEY di .postman/.env dulu."; exit 1; fi
 	@postman login --with-api-key "$(POSTMAN_API_KEY)" > /dev/null
 	@postman whoami
 
-postman-lint: ## make postman-lint
+postman-lint: ## Lint workspace Postman
 	@postman workspace lint
 
 postman-push: postman-login ## Push ke workspace ktyudhadmc
