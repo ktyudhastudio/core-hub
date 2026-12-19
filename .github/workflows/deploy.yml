@@ -41,7 +41,6 @@ jobs:
       contents: read
     env:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-      SSH_CONFIG: ${{ runner.temp }}/ssh_config
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +53,8 @@ jobs:
           SSH_USER: ${{ secrets.DEPLOY_USER }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
+          export SSH_CONFIG="$RUNNER_TEMP/ssh_config"
+          echo "SSH_CONFIG=$SSH_CONFIG" >> "$GITHUB_ENV"
           install -m 600 /dev/null "$RUNNER_TEMP/ssh_key"
           printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/ssh_key"
           ssh-keyscan -H "$SSH_HOST" > "$RUNNER_TEMP/known_hosts" 2>/dev/null
