@@ -22,7 +22,7 @@ services:
   app:
     <<: *app
     ports:
-      - "8000:8000"
+      - "${SERVER_PORT:-8000}:${SERVER_PORT:-8000}"
     depends_on:
       migrate:
         condition: service_completed_successfully
