@@ -3,7 +3,7 @@
 -include .postman/.env
 
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-deploy docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
 
 LARAVEL ?= go run .
 
@@ -79,8 +79,13 @@ migration: ## Buat migrasi: make migration NAME=create_posts_table
 
 ##@ Docker
 
-docker-up: ## Build dan jalankan container (background)
-	@docker compose up -d --build
+docker-up: ## Build lokal dan jalankan container (background)
+	@docker compose build app
+	@docker compose up -d
+
+docker-deploy: ## Tarik image terbaru dari GHCR dan jalankan ulang
+	@docker compose pull
+	@docker compose up -d --remove-orphans
 
 docker-down: ## Hentikan container
 	@docker compose down
