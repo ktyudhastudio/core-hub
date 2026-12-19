@@ -1,5 +1,5 @@
 $kind: http-example
-name: Queued
+name: Sent
 request:
   url: "{{baseUrl}}/v1/whatsapp/media"
   method: POST
@@ -19,12 +19,12 @@ request:
         type: file
         src: ""
 response:
-  statusCode: 202
-  statusText: Accepted
+  statusCode: 200
+  statusText: OK
   headers:
     - key: Content-Type
       value: application/json
   body:
     type: json
-    content: '{"status":"success","message":"whatsapp media is being sent."}'
+    content: '{"status":"success","data":{"message":"whatsapp media sent."}}'
 order: 1000

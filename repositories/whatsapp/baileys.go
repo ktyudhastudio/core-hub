@@ -1,0 +1,112 @@
+// Package whatsapp is the data layer for WhatsApp: it talks to the whatsapp-baileys service.
+// Everything specific to that service (paths, field names, JID format) stays in this file.
+package whatsapp
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"mime"
+	"net/url"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"go.laravel.com/config"
+	"go.laravel.com/httpclient"
+
+	"app/usecases/whatsapp"
+	"app/utils/helpers/phone"
+	"app/utils/helpers/text"
+)
+
+// Baileys has no authentication of its own, so keep it on a private network.
+type Baileys struct {
+	URL string
+}
+
+var _ whatsapp.Repository = Baileys{}
+
+func NewBaileys(env *config.Env) Baileys {
+	return Baileys{URL: env.String("WHATSAPP_URL", "")}
+}
+
+func (b Baileys) SendText(ctx context.Context, to, text string) error {
+	_, err := b.request().
+		JSON(map[string]string{"jid": jid(to), "text": text}).
+		Post(ctx, "/api/v1/messages/text")
+	return describe(err)
+}
+
+func (b Baileys) SendMedia(ctx context.Context, media whatsapp.Media) error {
+	mimetype := mime.TypeByExtension(filepath.Ext(media.Name))
+
+	_, err := b.request().
+		Attach("file", httpclient.AttachData(media.Data, media.Name)).
+		Form(url.Values{"jid": {jid(media.To)}, "caption": {media.Caption}, "fileName": {media.Name}, "mimetype": {mimetype}}).
+		Post(ctx, "/api/v1/media/"+mediaKind(mimetype))
+	return describe(err)
+}
+
+func (b Baileys) Status(ctx context.Context) (whatsapp.Status, error) {
+	res, err := b.request().Get(ctx, "/api/v1/status")
+	if err != nil {
+		return whatsapp.Status{}, describe(err)
+	}
+
+	var body struct {
+		Data struct {
+			Connected bool `json:"connected"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(res.Body, &body); err != nil {
+		return whatsapp.Status{}, fmt.Errorf("read whatsapp status: %w", err)
+	}
+
+	return whatsapp.Status{Connected: body.Data.Connected}, nil
+}
+
+func (b Baileys) request() *httpclient.Client {
+	return httpclient.BaseURL(b.URL).Timeout(2 * time.Minute).EnsureSuccessful()
+}
+
+// jid turns a phone number into a WhatsApp JID; a value with "@" is already a chat or group id.
+func jid(to string) string {
+	if strings.Contains(to, "@") {
+		return to
+	}
+
+	return phone.Normalize(to) + "@s.whatsapp.net"
+}
+
+func mediaKind(mimetype string) string {
+	switch kind, _, _ := strings.Cut(mimetype, "/"); kind {
+	case "image", "video", "audio":
+		return kind
+	}
+
+	return "document"
+}
+
+// describe says where a call failed. A connection failure or a bot that is not connected to
+// WhatsApp (503) wraps whatsapp.ErrUnavailable so handlers can answer 502.
+func describe(err error) error {
+	if err == nil {
+		return nil
+	}
+
+	var status *httpclient.StatusError
+	var conn *httpclient.ConnectionError
+
+	switch {
+	case errors.As(err, &status) && status.Response.Status == 503:
+		return fmt.Errorf("%w: not connected to WhatsApp", whatsapp.ErrUnavailable)
+	case errors.As(err, &status):
+		return fmt.Errorf("whatsapp provider returned HTTP %d: %s", status.Response.Status, text.Truncate(status.Response.Text(), 200))
+	case errors.As(err, &conn):
+		return fmt.Errorf("%w: %w", whatsapp.ErrUnavailable, err)
+	}
+
+	return fmt.Errorf("whatsapp request failed: %w", err)
+}

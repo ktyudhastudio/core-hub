@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/handlers/api/v1/whatsapp/provider"
 	"app/responses"
 	"app/usecases"
 )
@@ -24,17 +25,15 @@ func (f *NewMessage) Rules() validation.Rules {
 	)
 }
 
-// Store queues the message; delivery and retries happen in the whatsapp queue worker.
 func Store(r *web.Request) *web.Response {
 	var form NewMessage
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
-	_, err := usecases.From(r).WhatsApp.SendMessage.Execute(r, form.To, form.Message)
-	if err != nil {
-		return web.Fail(err)
+	if err := usecases.From(r).WhatsApp.SendMessage.Execute(r, form.To, form.Message); err != nil {
+		return provider.Fail(err)
 	}
 
-	return responses.Accepted("whatsapp message is being sent.")
+	return responses.Success(map[string]string{"message": "whatsapp message sent."})
 }

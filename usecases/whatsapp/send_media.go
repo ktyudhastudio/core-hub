@@ -1,22 +1,9 @@
 package whatsapp
 
-import (
-	"context"
-	"fmt"
+import "context"
 
-	"go.laravel.com/queue"
+type SendMedia struct{ Repo Repository }
 
-	jobs "app/jobs/whatsapp"
-)
-
-// SendMedia queues a stored file for WhatsApp; the whatsapp.SendMedia job delivers it.
-type SendMedia struct{}
-
-func (SendMedia) Execute(ctx context.Context, to, path, caption string) (queue.JobID, error) {
-	id, err := queue.Dispatch(ctx, jobs.SendMedia{To: to, Path: path, Caption: caption})
-	if err != nil {
-		return "", fmt.Errorf("queue whatsapp media: %w", err)
-	}
-
-	return id, nil
+func (u SendMedia) Execute(ctx context.Context, media Media) error {
+	return u.Repo.SendMedia(ctx, media)
 }

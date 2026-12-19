@@ -1,22 +1,9 @@
 package whatsapp
 
-import (
-	"context"
-	"fmt"
+import "context"
 
-	"go.laravel.com/queue"
+type SendMessage struct{ Repo Repository }
 
-	jobs "app/jobs/whatsapp"
-)
-
-// SendMessage queues a WhatsApp text; the whatsapp.SendMessage job delivers it.
-type SendMessage struct{}
-
-func (SendMessage) Execute(ctx context.Context, to, message string) (queue.JobID, error) {
-	id, err := queue.Dispatch(ctx, jobs.SendMessage{To: to, Message: message})
-	if err != nil {
-		return "", fmt.Errorf("queue whatsapp message: %w", err)
-	}
-
-	return id, nil
+func (u SendMessage) Execute(ctx context.Context, to, text string) error {
+	return u.Repo.SendText(ctx, to, text)
 }

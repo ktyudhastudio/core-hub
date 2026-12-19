@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/status"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      pm.test("connected", () => pm.expect(pm.response.json().data.connected).to.be.a("boolean"));
+    language: text/javascript
+settings: {}
+order: 3000

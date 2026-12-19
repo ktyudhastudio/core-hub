@@ -1,14 +1,17 @@
 package media
 
 import (
+	"io"
+
 	"go.laravel.com/routing"
-	"go.laravel.com/storage"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/handlers/api/v1/whatsapp/provider"
 	"app/responses"
 	"app/usecases"
+	"app/usecases/whatsapp"
 )
 
 var Resource = routing.Resource{Store: Store}
@@ -27,22 +30,27 @@ func (f *NewMedia) Rules() validation.Rules {
 	)
 }
 
-// Store keeps the file and queues it; delivery and retries happen in the whatsapp queue worker.
 func Store(r *web.Request) *web.Response {
 	var form NewMedia
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
-	path, err := form.File.Store(r, storage.From(r), "whatsapp")
+	file, err := form.File.Open()
+	if err != nil {
+		return web.Fail(err)
+	}
+	defer file.Close()
+
+	data, err := io.ReadAll(file)
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	if _, err := usecases.From(r).WhatsApp.SendMedia.Execute(r, form.To, path, form.Caption); err != nil {
-		_ = storage.Delete(r, path)
-		return web.Fail(err)
+	media := whatsapp.Media{To: form.To, Name: form.File.Name, Data: data, Caption: form.Caption}
+	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, media); err != nil {
+		return provider.Fail(err)
 	}
 
-	return responses.Accepted("whatsapp media is being sent.")
+	return responses.Success(map[string]string{"message": "whatsapp media sent."})
 }

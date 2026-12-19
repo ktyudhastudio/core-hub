@@ -1,8 +1,6 @@
 package folders
 
 import (
-	"errors"
-	"io/fs"
 	"net/http"
 
 	"go.laravel.com/routing"
@@ -10,11 +8,12 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/handlers/api/v1/cloudflarestorage/failure"
 	"app/handlers/api/v1/cloudflarestorage/files"
 	"app/responses"
 	storageresponse "app/responses/cloudflarestorage"
 	"app/usecases"
-	"app/usecases/cloudflarestorage/bucket"
+	"app/utils/helpers/safepath"
 )
 
 var Resource = routing.Resource{Index: Index, Store: Store, Show: Show, Update: Update, Destroy: Destroy, Parameter: "folder..."}
@@ -22,7 +21,7 @@ var Resource = routing.Resource{Index: Index, Store: Store, Show: Show, Update: 
 // folder is the nested path from the URL; anything that is not a safe path is a 404.
 func folder(r *web.Request) (string, bool) {
 	name := r.PathValue("folder")
-	return name, files.ValidFolder(name)
+	return name, safepath.Valid(name)
 }
 
 type FolderName struct {
@@ -31,7 +30,7 @@ type FolderName struct {
 
 func (f *FolderName) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Name, rule.Required, rule.Max(255), rule.Regex(files.FolderPattern)),
+		rule.Field(&f.Name, rule.Required, rule.Max(255), rule.Regex(safepath.Pattern)),
 	)
 }
 
@@ -59,7 +58,7 @@ func Store(r *web.Request) *web.Response {
 	uc := usecases.From(r).CloudflareStorage.Folders
 
 	if err := uc.Create.Execute(r, form.Name); err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	created, err := uc.Find.Execute(r, form.Name)
@@ -78,7 +77,7 @@ func Show(r *web.Request) *web.Response {
 
 	found, err := usecases.From(r).CloudflareStorage.Folders.Find.Execute(r, name)
 	if err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	return responses.Success(storageresponse.NewFolder(found))
@@ -99,7 +98,7 @@ func Update(r *web.Request) *web.Response {
 	uc := usecases.From(r).CloudflareStorage.Folders
 
 	if err := uc.Rename.Execute(r, from, form.Name); err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	renamed, err := uc.Find.Execute(r, form.Name)
@@ -119,7 +118,7 @@ func Destroy(r *web.Request) *web.Response {
 	uc := usecases.From(r).CloudflareStorage.Folders
 
 	if _, err := uc.Find.Execute(r, name); err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	if err := uc.Delete.Execute(r, name); err != nil {
@@ -127,17 +126,4 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	return web.NoContent()
-}
-
-func fail(err error) *web.Response {
-	switch {
-	case errors.Is(err, fs.ErrNotExist):
-		return web.Abort(http.StatusNotFound)
-	case errors.Is(err, bucket.ErrFolderExists):
-		return web.Abort(http.StatusConflict)
-	case errors.Is(err, bucket.ErrMoveIntoItself):
-		return web.Abort(http.StatusUnprocessableEntity)
-	}
-
-	return web.Fail(err)
 }

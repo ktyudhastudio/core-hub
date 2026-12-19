@@ -1,30 +1,19 @@
 package files
 
 import (
-	"errors"
-	"io/fs"
-	"net/http"
-	"regexp"
-
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/handlers/api/v1/cloudflarestorage/failure"
 	"app/responses"
 	storageresponse "app/responses/cloudflarestorage"
 	"app/usecases"
+	"app/utils/helpers/safepath"
 )
 
 var Resource = routing.Resource{Index: Index, Store: Store, Show: Show, Update: Update, Destroy: Destroy, Parameter: "file"}
-
-// FolderPattern allows nested folders like "laporan/2026", each segment limited to safe characters so no ".." gets through.
-const FolderPattern = `^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$`
-
-var folderRe = regexp.MustCompile(FolderPattern)
-
-// ValidFolder reports whether a path value from the URL is a safe folder path.
-func ValidFolder(folder string) bool { return folderRe.MatchString(folder) }
 
 type Upload struct {
 	File   *web.Upload `json:"file"`
@@ -34,7 +23,7 @@ type Upload struct {
 func (f *Upload) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.File, rule.Required, rule.Max(16384)),
-		rule.Field(&f.Folder, rule.Max(255), rule.Regex(FolderPattern)),
+		rule.Field(&f.Folder, rule.Max(255), rule.Regex(safepath.Pattern)),
 	)
 }
 
@@ -47,7 +36,7 @@ type Filter struct {
 
 func (f *Filter) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Folder, rule.Max(255), rule.Regex(FolderPattern)),
+		rule.Field(&f.Folder, rule.Max(255), rule.Regex(safepath.Pattern)),
 	)
 }
 
@@ -100,7 +89,7 @@ func Show(r *web.Request) *web.Response {
 
 	file, err := usecases.From(r).CloudflareStorage.Files.Find.Execute(r, folder, r.PathValue("file"))
 	if err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	return responses.Success(storageresponse.New(file))
@@ -123,7 +112,7 @@ func Update(r *web.Request) *web.Response {
 	name := r.PathValue("file")
 
 	if _, err := uc.Find.Execute(r, folder, name); err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	if err := uc.Replace.Execute(r, folder, name, form.File); err != nil {
@@ -150,7 +139,7 @@ func Destroy(r *web.Request) *web.Response {
 	name := r.PathValue("file")
 
 	if _, err := uc.Find.Execute(r, folder, name); err != nil {
-		return fail(err)
+		return failure.Fail(err)
 	}
 
 	if err := uc.Delete.Execute(r, folder, name); err != nil {
@@ -158,12 +147,4 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	return web.NoContent()
-}
-
-func fail(err error) *web.Response {
-	if errors.Is(err, fs.ErrNotExist) {
-		return web.Abort(http.StatusNotFound)
-	}
-
-	return web.Fail(err)
 }
