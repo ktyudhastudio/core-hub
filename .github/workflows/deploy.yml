@@ -54,20 +54,20 @@ jobs:
           SSH_USER: ${{ secrets.DEPLOY_USER }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
-          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
-          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/deploy_key"
+          install -m 600 /dev/null "$RUNNER_TEMP/ssh_key"
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/ssh_key"
           ssh-keyscan -H "$SSH_HOST" > "$RUNNER_TEMP/known_hosts" 2>/dev/null
           cat > "$SSH_CONFIG" <<EOF
-          Host deploy
+          Host server
             HostName $SSH_HOST
             User $SSH_USER
-            IdentityFile $RUNNER_TEMP/deploy_key
+            IdentityFile $RUNNER_TEMP/ssh_key
             UserKnownHostsFile $RUNNER_TEMP/known_hosts
             BatchMode yes
           EOF
 
       - name: Copy compose file
-        run: scp -F "$SSH_CONFIG" docker-compose.yml "deploy:$DEPLOY_PATH/docker-compose.yml"
+        run: scp -F "$SSH_CONFIG" docker-compose.yml "server:$DEPLOY_PATH/docker-compose.yml"
 
       - name: Login to GHCR
         env:
@@ -75,11 +75,11 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GHCR_TOKEN" |
-            ssh -F "$SSH_CONFIG" deploy "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+            ssh -F "$SSH_CONFIG" server "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
 
       - name: Pull and restart
         run: |
-          ssh -F "$SSH_CONFIG" deploy bash -s <<EOF
+          ssh -F "$SSH_CONFIG" server bash -s <<EOF
           set -e
           cd '$DEPLOY_PATH'
           docker compose pull
@@ -89,4 +89,4 @@ jobs:
 
       - name: Cleanup
         if: always()
-        run: rm -f "$RUNNER_TEMP/deploy_key" "$SSH_CONFIG" "$RUNNER_TEMP/known_hosts"
+        run: rm -f "$RUNNER_TEMP/ssh_key" "$SSH_CONFIG" "$RUNNER_TEMP/known_hosts"
