@@ -3,14 +3,14 @@
 -include .postman/.env
 
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-down docker-logs postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
 
 LARAVEL ?= go run .
 
 ##@ Bantuan
 
 help: ## Tampilkan daftar perintah
-	@awk 'BEGIN {FS = ":.*?## "} /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} /^[a-zA-Z_-]+:.*?## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*?## "} /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} /^[a-zA-Z_-]+:.*?## / {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 ##@ Development
 
@@ -85,8 +85,21 @@ docker-up: ## Build dan jalankan container (background)
 docker-down: ## Hentikan container
 	@docker compose down
 
-docker-logs: ## Ikuti log container
+docker-logs: ## Ikuti log semua container
 	@docker compose logs -f
+
+docker-queue-status: ## Lihat status worker queue
+	@docker compose ps queue
+
+docker-queue-logs: ## Ikuti log worker queue
+	@docker compose logs -f queue
+
+docker-queue-scale: ## Tambah/kurangi worker: make docker-queue-scale N=3
+	@test -n "$(N)" || (echo "Usage: make docker-queue-scale N=3" && exit 1)
+	@docker compose up -d --no-recreate --scale queue=$(N) queue
+
+docker-queue-restart: ## Restart worker queue
+	@docker compose restart queue
 
 ##@ Postman
 
