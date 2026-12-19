@@ -1,7 +1,7 @@
 # PostgreSQL berada di luar Docker; atur DATABASE_URL di .env
 # (dari container, host mesin = host.docker.internal).
 x-app: &app
-  image: ghcr.io/ktyudha/core-hub:latest
+  image: ghcr.io/ktyudhastudio/core-hub:latest
   init: true
   env_file: .env
   environment:

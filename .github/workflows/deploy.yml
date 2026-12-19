@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/ktyudha/core-hub
+  IMAGE: ghcr.io/ktyudhastudio/core-hub
 
 jobs:
   build:
