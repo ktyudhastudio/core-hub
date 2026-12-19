@@ -45,7 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: docker-compose.yml
+          sparse-checkout: |
+            docker-compose.yml
+            deploy/Makefile
           sparse-checkout-cone-mode: false
 
       - name: Setup SSH
@@ -68,8 +70,10 @@ jobs:
             BatchMode yes
           EOF
 
-      - name: Copy compose file
-        run: scp -F "$SSH_CONFIG" docker-compose.yml "server:$DEPLOY_PATH/docker-compose.yml"
+      - name: Copy files
+        run: |
+          scp -F "$SSH_CONFIG" docker-compose.yml "server:$DEPLOY_PATH/docker-compose.yml"
+          scp -F "$SSH_CONFIG" deploy/Makefile "server:$DEPLOY_PATH/Makefile"
 
       - name: Login to GHCR
         env:
