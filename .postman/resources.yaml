@@ -3,6 +3,7 @@ cloudResources:
     ../postman/collections/COREHUB: 47705775-18d98ff1-fff8-4df0-b960-9b873e9d4177
   environments:
     ../postman/environments/Local Environment.environment.yaml: 47705775-9a667e54-4da1-4cd5-8c42-1a96aba79ec0
+    ../postman/environments/Prod Environment.environment.yaml: 47705775-ad862837-488c-4cab-a423-8a93e9102792
 workspace:
   id: 42e2caab-c475-4d60-8148-dd468d25f2be
   name: COREHUB

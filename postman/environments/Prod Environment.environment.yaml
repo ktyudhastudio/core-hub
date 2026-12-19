@@ -1,0 +1,14 @@
+name: Prod Environment
+values:
+  - key: baseUrl
+    value: https://core.ktyudha.com/api
+  - key: userId
+    value: ""
+  - key: userEmail
+    value: ""
+  - key: whatsappTo
+    value: ""
+  - key: cloudflareFileName
+    value: ""
+  - key: cloudflareFolderName
+    value: ""
