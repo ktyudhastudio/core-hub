@@ -8,8 +8,9 @@ import (
 )
 
 type Usecases struct {
-	List   crud.List[models.User]
+	List   ListUsers
 	Find   crud.Find[models.User]
+	Show   ShowUser
 	Create CreateUser
 	Update UpdateUser
 	Delete crud.Delete[models.User]
@@ -19,8 +20,9 @@ func New() Usecases {
 	repo := userrepo.NewUsers()
 
 	return Usecases{
-		List:   crud.List[models.User]{Repo: repo},
+		List:   ListUsers{Repo: repo},
 		Find:   crud.Find[models.User]{Repo: repo},
+		Show:   ShowUser{Repo: repo},
 		Create: CreateUser{Repo: repo},
 		Update: UpdateUser{Repo: repo},
 		Delete: crud.Delete[models.User]{Repo: repo},

@@ -12,6 +12,7 @@ func Register(route *routing.Router) {
 
 	route.Middleware(auth.Via(tokens.User)).Group(func(route *routing.Router) {
 		account(route)
+		fcm(route)
 		user(route)
 		whatsapp(route)
 		cloudflareStorage(route)

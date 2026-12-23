@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/auth/fcm/callback"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: fcm_token
+      type: text
+      value: "fcm-token-contoh"
+    - key: platform
+      type: text
+      value: android
+    - key: user_agent
+      type: text
+      value: Postman
+    - key: device_id
+      type: text
+      value: "postman-1"
+    - key: app_version
+      type: text
+      value: 1.0.0
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 1000

@@ -1,15 +1,14 @@
 package tokens
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
+	"errors"
 
 	"go.laravel.com/auth"
-	"go.laravel.com/model"
-	"go.laravel.com/str"
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/usecases"
+	"app/usecases/auth/tokens"
 )
 
 func User(r *web.Request) (*models.User, error) {
@@ -18,19 +17,10 @@ func User(r *web.Request) (*models.User, error) {
 		return nil, nil
 	}
 
-	user, err := model.Query[models.User]().Where("api_token", "=", Hash(token)).First(r)
+	user, err := usecases.From(r).Auth.Tokens.Authenticate.Execute(r, token)
+	if errors.Is(err, tokens.ErrInvalidToken) {
+		return nil, nil
+	}
 
 	return auth.Found(&user, err)
-}
-
-func Generate() (plain, hashed string) {
-	plain = str.Random(40)
-
-	return plain, Hash(plain)
-}
-
-func Hash(token string) string {
-	sum := sha256.Sum256([]byte(token))
-
-	return hex.EncodeToString(sum[:])
 }

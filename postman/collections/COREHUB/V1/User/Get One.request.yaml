@@ -4,9 +4,19 @@ method: GET
 headers:
   - key: Accept
     value: application/json
+queryParams:
+  - key: include
+    value: "sessions,devices"
+    description: "[sessions|devices] relasi yang dimuat, pisahkan dengan koma"
+    disabled: true
 pathVariables:
   - key: user
     value: "{{userId}}"
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

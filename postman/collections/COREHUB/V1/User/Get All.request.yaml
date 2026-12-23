@@ -7,8 +7,37 @@ headers:
 queryParams:
   - key: page
     value: "1"
-    description: "[int]"
+    description: "[int] halaman"
     disabled: true
+  - key: page_limit
+    value: "10"
+    description: "[int] 1-100, bawaan 10"
+    disabled: true
+  - key: include
+    value: "sessions,devices"
+    description: "[sessions|devices] relasi yang dimuat, pisahkan dengan koma"
+    disabled: true
+  - key: search
+    value: ""
+    description: "[string] cari di nama, email, dan whatsapp"
+    disabled: true
+  - key: verified
+    value: "true"
+    description: "[true|false] email sudah terverifikasi"
+    disabled: true
+  - key: sort_by
+    value: "name"
+    description: "[id|name|email|created_at] bawaan id"
+    disabled: true
+  - key: order
+    value: "asc"
+    description: "[asc|desc] bawaan asc"
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

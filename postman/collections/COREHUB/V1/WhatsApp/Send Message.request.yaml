@@ -8,9 +8,14 @@ body:
   type: urlencoded
   content:
     - key: to
-      value: "{{whatsappTo}}"
+      value: "{{userWhatsapp}}"
     - key: message
       value: "Halo dari core-hub"
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

@@ -9,13 +9,18 @@ body:
   content:
     - key: to
       type: text
-      value: "{{whatsappTo}}"
+      value: "{{userWhatsapp}}"
     - key: caption
       type: text
       value: "Foto dari core-hub"
     - key: file
       type: file
       src: ""
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

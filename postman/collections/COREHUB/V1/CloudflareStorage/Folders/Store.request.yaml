@@ -9,6 +9,11 @@ body:
   content:
     - key: name
       value: "{{cloudflareFolderName}}"
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: beforeRequest
     code: pm.environment.set("cloudflareFolderName", `folder-${Date.now()}`);

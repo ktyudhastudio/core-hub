@@ -11,11 +11,20 @@ body:
       value: "Budi"
     - key: email
       value: "{{userEmail}}"
+    - key: whatsapp
+      value: "{{newUserWhatsapp}}"
     - key: password
       value: "rahasia123"
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: beforeRequest
-    code: pm.environment.set("userEmail", `budi+${Date.now()}@example.com`);
+    code: |-
+      pm.environment.set("userEmail", `budi+${Date.now()}@example.com`);
+      pm.environment.set("newUserWhatsapp", `6285${Math.floor(1e8 + Math.random() * 9e8)}`);
     language: text/javascript
   - type: afterResponse
     code: |-

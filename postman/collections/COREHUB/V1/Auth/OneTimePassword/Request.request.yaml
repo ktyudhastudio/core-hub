@@ -1,26 +1,21 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/auth/login"
+url: "{{baseUrl}}/v1/auth/otp/request"
 method: POST
 headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "email": "test@example.com",
-      "password": "password"
-    }
+  type: formdata
+  content:
+    - key: whatsapp
+      type: text
+      value: "{{userWhatsapp}}"
 auth:
   type: noauth
 scripts:
   - type: afterResponse
     code: |-
       pm.test("status 200", () => pm.response.to.have.status(200));
-      const { data } = pm.response.json();
-      if (data) {
-        pm.environment.set("token", data.token);
-      }
     language: text/javascript
 settings: {}
 order: 1000

@@ -9,6 +9,11 @@ queryParams:
     value: ""
     description: "opsional; folder induk, kosong = root. Bisa nested: laporan/2026"
     disabled: true
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

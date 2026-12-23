@@ -12,20 +12,23 @@ type User struct {
 	ID              int64      `json:"id"`
 	Name            string     `json:"name"`
 	Email           string     `json:"email"`
+	Whatsapp        *string    `json:"whatsapp"`
 	EmailVerifiedAt *time.Time `json:"email_verified_at"`
-	Password        string     `json:"-"`
 	RememberToken   *string    `json:"-"`
-	APIToken        *string    `json:"-"`
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
+
+	Sessions []AccessToken `json:"sessions,omitzero" model:"has_many"`
+	Devices  []FCMToken    `json:"devices,omitzero" model:"has_many"`
 }
 
 func (u User) AuthIdentifier() string {
 	return strconv.FormatInt(u.ID, 10)
 }
 
+// Users log in with a one-time password, so there is no password to check.
 func (u User) AuthPassword() string {
-	return u.Password
+	return ""
 }
 
 func (u User) AuthRememberToken() string {

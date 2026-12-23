@@ -5,13 +5,8 @@ values:
   - key: token
     value: ""
     type: secret
-  - key: userId
+  - key: refreshToken
     value: ""
-  - key: userEmail
-    value: ""
-  - key: whatsappTo
-    value: ""
-  - key: cloudflareFileName
-    value: ""
-  - key: cloudflareFolderName
-    value: ""
+    type: secret
+  - key: userWhatsapp
+    value: "628123456789"

@@ -12,6 +12,11 @@ body:
   content:
     - key: name
       value: "{{cloudflareFolderName}}-renamed"
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

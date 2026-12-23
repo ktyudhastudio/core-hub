@@ -19,6 +19,7 @@ func database(ctx context.Context) error {
 	_, err := factories.User.Create(ctx, func(user *models.User) {
 		user.Name = "Test User"
 		user.Email = "test@example.com"
+		user.Whatsapp = new("628123456789")
 	})
 
 	return err

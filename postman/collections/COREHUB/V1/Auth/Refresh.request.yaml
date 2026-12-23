@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/auth/refresh"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: refresh_token
+      type: text
+      value: "{{refreshToken}}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const { data } = pm.response.json();
+      if (data) {
+        pm.environment.set("token", data.token);
+        pm.environment.set("refreshToken", data.refresh_token);
+      }
+    language: text/javascript
+settings: {}
+order: 1500

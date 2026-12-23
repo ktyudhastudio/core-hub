@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/auth/otp/verify"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: whatsapp
+      type: text
+      value: "{{userWhatsapp}}"
+    - key: one_time_password
+      type: text
+      value: ""
+      description: Kode 6 digit dari WhatsApp
+    - key: device_id
+      type: text
+      value: "postman-1"
+    - key: device_name
+      type: text
+      value: Postman
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const { data } = pm.response.json();
+      if (data) {
+        pm.environment.set("token", data.token);
+        pm.environment.set("refreshToken", data.refresh_token);
+      }
+    language: text/javascript
+settings: {}
+order: 2000

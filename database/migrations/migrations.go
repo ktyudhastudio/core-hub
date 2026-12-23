@@ -6,5 +6,8 @@ var All = []db.Migration{
 	{Name: "0001_01_01_000000_create_users_table", Run: createUsersTable},
 	{Name: "0001_01_01_000001_create_cache_table", Run: createCacheTable},
 	{Name: "0001_01_01_000002_create_jobs_table", Run: createJobsTable},
-	{Name: "2026_12_23_000000_add_api_token_to_users_table", Run: addAPITokenToUsersTable},
+	{Name: "2026_12_23_000000_create_auth_access_tokens_table", Run: createAuthAccessTokensTable},
+	{Name: "2026_12_23_000001_create_auth_refresh_tokens_table", Run: createAuthRefreshTokensTable},
+	{Name: "2026_12_23_000002_create_auth_one_time_passwords_table", Run: createAuthOneTimePasswordsTable},
+	{Name: "2026_12_23_000003_create_auth_fcm_tokens_table", Run: createAuthFCMTokensTable},
 }
