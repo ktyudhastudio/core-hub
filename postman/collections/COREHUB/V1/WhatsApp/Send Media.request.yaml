@@ -17,10 +17,7 @@ body:
       type: file
       src: ""
 auth:
-  type: bearer
-  credentials:
-    - key: token
-      value: "{{token}}"
+  type: noauth
 scripts:
   - type: afterResponse
     code: |-
