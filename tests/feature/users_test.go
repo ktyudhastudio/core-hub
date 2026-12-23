@@ -15,11 +15,13 @@ func TestUsersCanBeManaged(t *testing.T) {
 
 	payload := map[string]string{"name": "Budi", "email": "budi@example.com", "whatsapp": "0812-3456-7890"}
 
-	client.PostJSON("/api/v1/users", payload).AssertStatus(http.StatusCreated)
+	var id int64
+	client.PostJSON("/api/v1/users", payload).AssertStatus(http.StatusCreated).
+		AssertJSONPathWhere("data.id", func(value int64) bool { id = value; return id > 0 })
 	client.PostJSON("/api/v1/users", payload).AssertStatus(http.StatusUnprocessableEntity)
 	client.GetJSON("/api/v1/users").AssertOK()
 
-	url := "/api/v1/users/" + strconv.Itoa(1)
+	url := "/api/v1/users/" + strconv.FormatInt(id, 10)
 
 	client.GetJSON(url).AssertOK()
 	client.PutJSON(url, map[string]string{"name": "Budi S", "email": "budi@example.com", "whatsapp": "0812-3456-7890"}).AssertOK()
@@ -90,5 +92,5 @@ func TestUsersLoadTheRelationsThatAreAskedFor(t *testing.T) {
 
 	as.GetJSON("/api/v1/users?include=devices").AssertOK().AssertJSONCount("data.0.devices", 1)
 
-	as.GetJSON(url + "?include=posts").AssertStatus(http.StatusBadRequest)
+	as.GetJSON(url + "?include=posts").AssertStatus(http.StatusUnprocessableEntity)
 }

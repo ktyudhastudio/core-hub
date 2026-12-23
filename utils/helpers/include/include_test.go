@@ -19,3 +19,14 @@ func TestSplit(t *testing.T) {
 		}
 	}
 }
+
+func TestParseRejectsUnknownRelations(t *testing.T) {
+	names, err := include.Parse("sessions, devices", "sessions", "devices")
+	if err != nil || !slices.Equal(names, []string{"sessions", "devices"}) {
+		t.Fatalf("Parse = %v, %v", names, err)
+	}
+
+	if _, err := include.Parse("sessions,posts", "sessions", "devices"); err == nil {
+		t.Fatal("posts was accepted")
+	}
+}

@@ -53,7 +53,6 @@ var relations = []string{"sessions", "devices"}
 
 type Filters struct {
 	Search   string `json:"search"`
-	Include  string `json:"include"`
 	Verified string `json:"verified"`
 	SortBy   string `json:"sort_by"`
 	Order    string `json:"order"`
@@ -62,7 +61,6 @@ type Filters struct {
 func (f *Filters) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Search, rule.Max(100)),
-		rule.Field(&f.Include, include.Rule(relations...)),
 		rule.Field(&f.Verified, rule.In("true", "false")),
 		rule.Field(&f.SortBy, rule.In("id", "name", "email", "created_at")),
 		rule.Field(&f.Order, rule.In("asc", "desc")),
@@ -75,12 +73,17 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	loads, err := include.Parse(r.URL.Query().Get("include"), relations...)
+	if err != nil {
+		return web.Invalid("include", err.Error())
+	}
+
 	users, err := usecases.From(r).Users.List.Execute(r, paging.Page(r), userrepo.Filters{
 		Search:   filters.Search,
 		Verified: filters.Verified,
 		SortBy:   filters.SortBy,
 		Order:    filters.Order,
-		Include:  include.Split(filters.Include),
+		Include:  loads,
 	})
 	if err != nil {
 		return web.Fail(err)
@@ -103,21 +106,13 @@ func Store(r *web.Request) *web.Response {
 	return responses.Created(userresponse.New(user))
 }
 
-type Relations struct {
-	Include string `json:"include"`
-}
-
-func (f *Relations) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.Include, include.Rule(relations...)))
-}
-
 func Show(r *web.Request) *web.Response {
-	var query Relations
-	if err := r.QueryInto(&query); err != nil {
-		return web.Fail(err)
+	loads, err := include.Parse(r.URL.Query().Get("include"), relations...)
+	if err != nil {
+		return web.Invalid("include", err.Error())
 	}
 
-	user, err := usecases.From(r).Users.Show.Execute(r, include.Split(query.Include))
+	user, err := usecases.From(r).Users.Show.Execute(r, loads)
 	if err != nil {
 		return web.Fail(err)
 	}

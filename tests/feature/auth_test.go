@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"regexp"
+	"strings"
 	"testing"
 
 	"go.laravel.com/db"
@@ -38,7 +39,9 @@ func (o *outbox) lastCode(t *testing.T) string {
 		t.Fatal("no whatsapp message was sent")
 	}
 
-	return sixDigits.FindString(o.messages[len(o.messages)-1])
+	_, text, _ := strings.Cut(o.messages[len(o.messages)-1], ":")
+
+	return sixDigits.FindString(text)
 }
 
 func newClient(t *testing.T) (*laraveltest.Client, *outbox) {

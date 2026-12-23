@@ -2,12 +2,9 @@
 package include
 
 import (
-	"context"
+	"errors"
 	"slices"
 	"strings"
-
-	"go.laravel.com/validation"
-	"go.laravel.com/validation/rule"
 )
 
 func Split(raw string) []string {
@@ -22,15 +19,15 @@ func Split(raw string) []string {
 	return names
 }
 
-// Rule fails the field when it names a relation outside the allowed list.
-func Rule(allowed ...string) validation.Rule {
-	return rule.Func(func(_ context.Context, field validation.Field) error {
-		for _, name := range Split(field.String()) {
-			if !slices.Contains(allowed, name) {
-				return field.Fail("The :attribute may only contain: " + strings.Join(allowed, ", ") + ".")
-			}
-		}
+// Parse returns the relations asked for, and fails on a name outside the allowed list.
+func Parse(raw string, allowed ...string) ([]string, error) {
+	names := Split(raw)
 
-		return nil
-	})
+	for _, name := range names {
+		if !slices.Contains(allowed, name) {
+			return nil, errors.New("The include may only contain: " + strings.Join(allowed, ", ") + ".")
+		}
+	}
+
+	return names, nil
 }
