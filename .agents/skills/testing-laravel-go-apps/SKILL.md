@@ -152,3 +152,7 @@ Use `client.Travel(25 * time.Hour)`, `client.TravelTo(...)`, `client.Freeze()`, 
 go test ./...
 go test ./tests/feature -run TestUsersCanCreateAPost
 ```
+
+## Local database for tests
+
+`laraveltest` creates its own `*_test_N` databases, so the connection needs `CREATEDB`. If `.env` points at a remote server that refuses (`permission denied to create database`), start a throwaway local Postgres (`initdb --locale=C`, `pg_ctl start -o "-p 54329"`) and run `DATABASE_URL=postgres://postgres@127.0.0.1:54329/corehub?sslmode=disable go test ./...`, then stop it. Use `client.Context()` (not `t.Context()`) when calling models directly in a test.

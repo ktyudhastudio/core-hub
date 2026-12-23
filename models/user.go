@@ -20,6 +20,7 @@ type User struct {
 
 	Sessions []AccessToken `json:"sessions,omitzero" model:"has_many"`
 	Devices  []FCMToken    `json:"devices,omitzero" model:"has_many"`
+	Roles    []Role        `json:"roles,omitzero" model:"belongs_to_many,table=user_has_roles"`
 }
 
 func (u User) AuthIdentifier() string {

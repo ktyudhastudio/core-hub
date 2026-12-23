@@ -49,7 +49,7 @@ func (f *UserChanges) Rules() validation.Rules {
 	)
 }
 
-var relations = []string{"sessions", "devices"}
+var relations = []string{"sessions", "devices", "roles"}
 
 type Filters struct {
 	Search   string `json:"search"`

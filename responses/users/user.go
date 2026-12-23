@@ -5,6 +5,7 @@ import (
 
 	"app/models"
 	"app/responses"
+	roleresponse "app/responses/roles"
 )
 
 type User struct {
@@ -16,8 +17,9 @@ type User struct {
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
 
-	Sessions []Session `json:"sessions,omitzero"`
-	Devices  []Device  `json:"devices,omitzero"`
+	Sessions []Session           `json:"sessions,omitzero"`
+	Devices  []Device            `json:"devices,omitzero"`
+	Roles    []roleresponse.Role `json:"roles,omitzero"`
 }
 
 type Session struct {
@@ -50,6 +52,7 @@ func New(user models.User) User {
 		UpdatedAt:       user.UpdatedAt,
 		Sessions:        loaded(user.Sessions, session),
 		Devices:         loaded(user.Devices, device),
+		Roles:           loaded(user.Roles, roleresponse.New),
 	}
 }
 
