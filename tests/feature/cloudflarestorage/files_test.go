@@ -14,7 +14,7 @@ import (
 func newClient(t *testing.T) *laraveltest.Client {
 	t.Setenv("AWS_BUCKET", "test-bucket")
 
-	return tests.New(t, laraveltest.FakeDisk("s3"))
+	return tests.Authenticated(t, laraveltest.FakeDisk("s3"))
 }
 
 func TestFilesCanBeManaged(t *testing.T) {

@@ -9,8 +9,6 @@ queryParams:
     value: ""
     description: "opsional; folder induk, kosong = root. Bisa nested: laporan/2026"
     disabled: true
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

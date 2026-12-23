@@ -18,8 +18,6 @@ queryParams:
     value: "{{cloudflareFolderName}}"
     description: "opsional; kosong = root"
     disabled: true
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

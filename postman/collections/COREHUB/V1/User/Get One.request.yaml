@@ -7,8 +7,6 @@ headers:
 pathVariables:
   - key: user
     value: "{{userId}}"
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

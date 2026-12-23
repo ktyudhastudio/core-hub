@@ -9,7 +9,7 @@ import (
 )
 
 func TestUsersCanBeManaged(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 
 	payload := map[string]string{"name": "Budi", "email": "budi@example.com", "password": "rahasia123"}
 

@@ -7,8 +7,6 @@ headers:
 pathVariables:
   - key: folder
     value: "{{cloudflareFolderName}}"
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

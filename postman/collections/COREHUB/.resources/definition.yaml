@@ -1,1 +1,6 @@
 $kind: collection
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"

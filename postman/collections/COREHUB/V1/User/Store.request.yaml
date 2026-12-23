@@ -13,8 +13,6 @@ body:
       value: "{{userEmail}}"
     - key: password
       value: "rahasia123"
-auth:
-  type: noauth
 scripts:
   - type: beforeRequest
     code: pm.environment.set("userEmail", `budi+${Date.now()}@example.com`);

@@ -35,7 +35,7 @@ func (f *fakeProvider) Status(context.Context) (whatsapp.Status, error) {
 }
 
 func TestMessageIsSent(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 	provider := &fakeProvider{}
 	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider)
 
@@ -48,7 +48,7 @@ func TestMessageIsSent(t *testing.T) {
 }
 
 func TestMessageRequiresRecipientAndText(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 	provider := &fakeProvider{}
 	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider)
 
@@ -60,7 +60,7 @@ func TestMessageRequiresRecipientAndText(t *testing.T) {
 }
 
 func TestMediaIsSent(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 	provider := &fakeProvider{}
 	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider)
 
@@ -74,7 +74,7 @@ func TestMediaIsSent(t *testing.T) {
 }
 
 func TestUnavailableProviderAnswersBadGateway(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 	provider := &fakeProvider{failed: whatsapp.ErrUnavailable}
 	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider)
 
@@ -84,7 +84,7 @@ func TestUnavailableProviderAnswersBadGateway(t *testing.T) {
 }
 
 func TestStatusReportsConnection(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Authenticated(t)
 	usecases.From(client.Context()).WhatsApp = whatsapp.New(&fakeProvider{})
 
 	client.Get("/api/v1/whatsapp/status").AssertStatus(http.StatusOK)

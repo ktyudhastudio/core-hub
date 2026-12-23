@@ -13,8 +13,6 @@ queryParams:
     value: "true"
     description: "true = termasuk file di subfolder"
     disabled: true
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

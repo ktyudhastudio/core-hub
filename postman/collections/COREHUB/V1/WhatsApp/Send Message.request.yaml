@@ -11,8 +11,6 @@ body:
       value: "{{whatsappTo}}"
     - key: message
       value: "Halo dari core-hub"
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

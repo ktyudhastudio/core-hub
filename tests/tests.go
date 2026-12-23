@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/laraveltest"
 
 	"app/bootstrap"
+	"app/database/factories"
 )
 
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
@@ -30,4 +31,11 @@ func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 	}, with...)
 
 	return laraveltest.New(t, bootstrap.Options(), with...)
+}
+
+func Authenticated(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
+	client := New(t, with...)
+	user := client.Create(factories.User)
+
+	return client.ActingAs(&user)
 }

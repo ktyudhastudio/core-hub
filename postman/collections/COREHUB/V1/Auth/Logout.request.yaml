@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/auth/logout"
+method: DELETE
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 204", () => pm.response.to.have.status(204));
+      pm.environment.set("token", "");
+    language: text/javascript
+settings: {}
+order: 3000

@@ -9,8 +9,6 @@ body:
   content:
     - key: name
       value: "{{cloudflareFolderName}}"
-auth:
-  type: noauth
 scripts:
   - type: beforeRequest
     code: pm.environment.set("cloudflareFolderName", `folder-${Date.now()}`);

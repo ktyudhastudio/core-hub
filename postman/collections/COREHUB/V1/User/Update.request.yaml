@@ -14,8 +14,6 @@ body:
       value: "Budi S"
     - key: email
       value: "{{userEmail}}"
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

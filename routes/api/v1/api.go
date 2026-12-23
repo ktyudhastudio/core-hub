@@ -1,9 +1,19 @@
 package v1
 
-import "go.laravel.com/routing"
+import (
+	"go.laravel.com/auth"
+	"go.laravel.com/routing"
+
+	"app/handlers/api/v1/auth/tokens"
+)
 
 func Register(route *routing.Router) {
-	user(route)
-	whatsapp(route)
-	cloudflareStorage(route)
+	authentication(route)
+
+	route.Middleware(auth.Via(tokens.User)).Group(func(route *routing.Router) {
+		account(route)
+		user(route)
+		whatsapp(route)
+		cloudflareStorage(route)
+	})
 }

@@ -9,8 +9,6 @@ queryParams:
     value: "1"
     description: "[int]"
     disabled: true
-auth:
-  type: noauth
 scripts:
   - type: afterResponse
     code: |-

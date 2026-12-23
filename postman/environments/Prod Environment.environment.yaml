@@ -2,6 +2,9 @@ name: Prod Environment
 values:
   - key: baseUrl
     value: https://core.ktyudha.com/api
+  - key: token
+    value: ""
+    type: secret
   - key: userId
     value: ""
   - key: userEmail
