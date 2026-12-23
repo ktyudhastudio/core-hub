@@ -146,5 +146,5 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.NoContent()
+	return responses.Deleted()
 }

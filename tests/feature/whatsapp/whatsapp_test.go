@@ -89,3 +89,9 @@ func TestStatusReportsConnection(t *testing.T) {
 
 	client.Get("/api/v1/whatsapp/status").AssertStatus(http.StatusOK)
 }
+
+func TestWhatsAppRequiresAToken(t *testing.T) {
+	client := tests.New(t)
+
+	client.GetJSON("/api/v1/whatsapp/status").AssertStatus(http.StatusUnauthorized)
+}

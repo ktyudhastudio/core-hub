@@ -9,12 +9,16 @@ import (
 
 func Register(route *routing.Router) {
 	authentication(route)
-	whatsapp(route)
 
 	route.Middleware(auth.Via(tokens.User)).Group(func(route *routing.Router) {
 		account(route)
 		fcm(route)
+		apiKeys(route)
+	})
+
+	route.Middleware(auth.Via(tokens.UserOrKey)).Group(func(route *routing.Router) {
 		user(route)
+		whatsapp(route)
 		cloudflareStorage(route)
 	})
 }

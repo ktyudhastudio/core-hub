@@ -18,8 +18,7 @@ type Form struct {
 	Whatsapp        string `json:"whatsapp"`
 	OneTimePassword string `json:"one_time_password"`
 
-	DeviceName string `json:"device_name"`
-	DeviceID   string `json:"device_id"`
+	DeviceID string `json:"device_id"`
 }
 
 func (f *Form) Rules() validation.Rules {
@@ -60,7 +59,7 @@ func Store(r *web.Request) *web.Response {
 
 	_ = rate.Clear(r, key)
 
-	device := models.AccessToken{Name: optional(form.DeviceName), DeviceID: optional(form.DeviceID)}
+	device := models.AccessToken{DeviceID: optional(form.DeviceID)}
 
 	pair, err := uc.Auth.Tokens.Issue.Execute(r, user, device)
 	if err != nil {

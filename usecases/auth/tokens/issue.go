@@ -19,25 +19,26 @@ type Issue struct {
 	RefreshLifetime time.Duration
 }
 
-// Execute signs a JWT whose jti keys a revocable row; device carries the name and device ID to keep.
+// Execute signs a JWT whose jti keys a revocable row. The token is always a user access token; device carries the device ID to keep.
 func (u Issue) Execute(ctx context.Context, user models.User, device models.AccessToken) (Pair, error) {
 	now := date.Now(ctx)
 	jti, refreshToken := str.Random(40), str.Random(40)
 
+	expiresAt := now.Add(u.AccessLifetime)
 	access := models.AccessToken{
 		UserID:    user.ID,
-		Name:      device.Name,
+		Name:      models.UserAccessToken,
 		DeviceID:  device.DeviceID,
-		Token:     hash(jti),
-		ExpiresAt: now.Add(u.AccessLifetime),
+		Token:     Hash(jti),
+		ExpiresAt: &expiresAt,
 	}
-	refresh := models.RefreshToken{Token: hash(refreshToken), ExpiresAt: now.Add(u.RefreshLifetime)}
+	refresh := models.RefreshToken{Token: Hash(refreshToken), ExpiresAt: now.Add(u.RefreshLifetime)}
 
 	if err := u.Repo.CreatePair(ctx, &access, &refresh); err != nil {
 		return Pair{}, fmt.Errorf("create token pair: %w", err)
 	}
 
-	token, err := u.Signer.Sign(jti, user.AuthIdentifier(), access.ExpiresAt)
+	token, err := u.Signer.Sign(jti, user.AuthIdentifier(), expiresAt)
 	if err != nil {
 		return Pair{}, fmt.Errorf("sign token: %w", err)
 	}

@@ -19,7 +19,7 @@ func (u Revoke) Execute(ctx context.Context, token string) error {
 		return err
 	}
 
-	access, err := u.Repo.FindByHash(ctx, hash(jti))
+	access, err := u.Repo.FindByHash(ctx, Hash(jti))
 	if err != nil {
 		return err
 	}

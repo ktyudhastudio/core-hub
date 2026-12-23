@@ -3,6 +3,7 @@ package v1
 import (
 	"go.laravel.com/routing"
 
+	"app/handlers/api/v1/auth/apikeys"
 	"app/handlers/api/v1/auth/fcm/callback"
 	"app/handlers/api/v1/auth/logout"
 	"app/handlers/api/v1/auth/me"
@@ -26,4 +27,8 @@ func account(route *routing.Router) {
 
 func fcm(route *routing.Router) {
 	route.Post("/auth/fcm/callback", callback.Store)
+}
+
+func apiKeys(route *routing.Router) {
+	route.Prefix("/auth").Name("auth.").Resource("api-keys", apikeys.Resource)
 }

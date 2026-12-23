@@ -32,17 +32,18 @@ func (Repository) FindByHash(ctx context.Context, hash string) (models.AccessTok
 	return model.Query[models.AccessToken]().Where("token", "=", hash).First(ctx)
 }
 
-func (Repository) FindUser(ctx context.Context, hash string, now time.Time) (models.User, error) {
-	access, err := model.Query[models.AccessToken]().
+func (Repository) FindActive(ctx context.Context, hash string, now time.Time) (models.AccessToken, error) {
+	return model.Query[models.AccessToken]().
 		Where("token", "=", hash).
 		WhereNull("revoked_at").
-		Where("expires_at", ">", now).
+		WhereGroup(func(q *model.Builder[models.AccessToken]) *model.Builder[models.AccessToken] {
+			return q.WhereNull("expires_at").OrWhere("expires_at", ">", now)
+		}).
 		First(ctx)
-	if err != nil {
-		return models.User{}, err
-	}
+}
 
-	return model.Query[models.User]().Find(ctx, access.UserID)
+func (Repository) FindUser(ctx context.Context, id int64) (models.User, error) {
+	return model.Query[models.User]().Find(ctx, id)
 }
 
 func (Repository) FindActiveRefresh(ctx context.Context, hash string, now time.Time) (models.RefreshToken, error) {

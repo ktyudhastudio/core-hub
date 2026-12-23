@@ -22,9 +22,10 @@ type User struct {
 
 type Session struct {
 	ID        int64      `json:"id"`
-	Name      *string    `json:"name"`
+	Name      string     `json:"name"`
+	Label     *string    `json:"label"`
 	DeviceID  *string    `json:"device_id"`
-	ExpiresAt time.Time  `json:"expires_at"`
+	ExpiresAt *time.Time `json:"expires_at"`
 	RevokedAt *time.Time `json:"revoked_at"`
 	CreatedAt time.Time  `json:"created_at"`
 }
@@ -62,7 +63,7 @@ func loaded[T, R any](items []T, resource func(T) R) []R {
 }
 
 func session(token models.AccessToken) Session {
-	return Session{ID: token.ID, Name: token.Name, DeviceID: token.DeviceID, ExpiresAt: token.ExpiresAt, RevokedAt: token.RevokedAt, CreatedAt: token.CreatedAt}
+	return Session{ID: token.ID, Name: token.Name, Label: token.Label, DeviceID: token.DeviceID, ExpiresAt: token.ExpiresAt, RevokedAt: token.RevokedAt, CreatedAt: token.CreatedAt}
 }
 
 func device(token models.FCMToken) Device {

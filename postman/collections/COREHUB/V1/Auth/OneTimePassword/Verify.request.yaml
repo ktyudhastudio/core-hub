@@ -17,9 +17,6 @@ body:
     - key: device_id
       type: text
       value: "postman-1"
-    - key: device_name
-      type: text
-      value: Postman
 auth:
   type: noauth
 scripts:

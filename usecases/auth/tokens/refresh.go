@@ -20,7 +20,7 @@ type Refresh struct {
 func (u Refresh) Execute(ctx context.Context, refreshToken string) (Pair, error) {
 	now := date.Now(ctx)
 
-	refresh, err := u.Repo.FindActiveRefresh(ctx, hash(refreshToken), now)
+	refresh, err := u.Repo.FindActiveRefresh(ctx, Hash(refreshToken), now)
 	if err != nil {
 		return Pair{}, err
 	}

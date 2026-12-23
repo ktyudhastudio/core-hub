@@ -55,7 +55,7 @@ func TestFoldersCanBeManaged(t *testing.T) {
 	client.GetJSON("/api/v1/cloudflare-storage/folders/laporan").AssertOK()
 	client.PutJSON("/api/v1/cloudflare-storage/folders/laporan", map[string]string{"name": "arsip"}).AssertOK()
 	client.GetJSON("/api/v1/cloudflare-storage/folders/laporan").AssertStatus(http.StatusNotFound)
-	client.DeleteJSON("/api/v1/cloudflare-storage/folders/arsip").AssertStatus(http.StatusNoContent)
+	client.DeleteJSON("/api/v1/cloudflare-storage/folders/arsip").AssertOK().AssertJSONPath("message", "Successfully.")
 	client.GetJSON("/api/v1/cloudflare-storage/folders/arsip").AssertStatus(http.StatusNotFound)
 }
 
@@ -78,5 +78,5 @@ func TestNestedFolders(t *testing.T) {
 	client.PutJSON(base+"/laporan", map[string]string{"name": "laporan/2026/x"}).AssertStatus(http.StatusUnprocessableEntity)
 	client.PutJSON(base+"/laporan", map[string]string{"name": "arsip"}).AssertOK()
 	client.GetJSON(base + "/arsip/2026").AssertOK()
-	client.DeleteJSON(base + "/arsip").AssertStatus(http.StatusNoContent)
+	client.DeleteJSON(base+"/arsip").AssertOK().AssertJSONPath("message", "Successfully.")
 }

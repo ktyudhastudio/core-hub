@@ -5,7 +5,10 @@ headers:
   - key: Accept
     value: application/json
 auth:
-  type: noauth
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

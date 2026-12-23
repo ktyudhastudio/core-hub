@@ -10,4 +10,6 @@ var All = []db.Migration{
 	{Name: "2026_12_23_000001_create_auth_refresh_tokens_table", Run: createAuthRefreshTokensTable},
 	{Name: "2026_12_23_000002_create_auth_one_time_passwords_table", Run: createAuthOneTimePasswordsTable},
 	{Name: "2026_12_23_000003_create_auth_fcm_tokens_table", Run: createAuthFCMTokensTable},
+	{Name: "2026_12_24_000000_add_label_to_auth_access_tokens_table", Run: addLabelToAuthAccessTokensTable},
+	{Name: "2026_12_24_000001_make_auth_access_tokens_expiry_nullable", Run: makeAuthAccessTokensExpiryNullable},
 }

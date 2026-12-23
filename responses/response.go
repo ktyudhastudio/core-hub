@@ -33,6 +33,14 @@ func Success(data any) *web.Response {
 	return web.JSON(envelope{Status: "success", Data: data})
 }
 
+// Deleted answers a removal with a message, since there is no resource left to return.
+func Deleted() *web.Response {
+	return web.JSON(struct {
+		Status  string `json:"status"`
+		Message string `json:"message"`
+	}{Status: "success", Message: "Successfully."})
+}
+
 func Created(data any) *web.Response {
 	return web.Created(envelope{Status: "success", Data: data})
 }

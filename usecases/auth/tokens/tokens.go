@@ -20,7 +20,7 @@ type Usecases struct {
 
 func New(env *config.Env) Usecases {
 	repo := tokenrepo.New()
-	signer := Signer{Secret: []byte(env.String("JWT_SECRET", env.String("APP_KEY", "")))}
+	signer := NewSigner(env)
 	issue := Issue{
 		Repo:            repo,
 		Signer:          signer,
@@ -36,6 +36,10 @@ func New(env *config.Env) Usecases {
 	}
 }
 
+func NewSigner(env *config.Env) Signer {
+	return Signer{Secret: []byte(env.String("JWT_SECRET", env.String("APP_KEY", "")))}
+}
+
 // Pair is the only moment the tokens exist in plain form; the database keeps hashes.
 type Pair struct {
 	Token        string `json:"token"`
@@ -43,7 +47,7 @@ type Pair struct {
 	ExpiresIn    int64  `json:"expires_in"`
 }
 
-func hash(token string) string {
+func Hash(token string) string {
 	sum := sha256.Sum256([]byte(token))
 
 	return hex.EncodeToString(sum[:])

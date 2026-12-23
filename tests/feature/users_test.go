@@ -25,7 +25,7 @@ func TestUsersCanBeManaged(t *testing.T) {
 
 	client.GetJSON(url).AssertOK()
 	client.PutJSON(url, map[string]string{"name": "Budi S", "email": "budi@example.com", "whatsapp": "0812-3456-7890"}).AssertOK()
-	client.DeleteJSON(url).AssertStatus(http.StatusNoContent)
+	client.DeleteJSON(url).AssertOK().AssertJSONPath("message", "Successfully.")
 	client.GetJSON(url).AssertStatus(http.StatusNotFound)
 }
 
