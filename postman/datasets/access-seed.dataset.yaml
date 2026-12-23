@@ -1,0 +1,14 @@
+type: dataset
+name: "Access seed"
+id: 4765d0e6-9b26-48ea-8e4f-523e17b45643
+data_dir: .resources
+sources:
+  - from: embedded_datasource
+    datasource:
+      name: role_permissions
+      id: 092b43f1-36ff-4d8d-9630-d3cbedcd3379
+      format: csv
+      source_type: static
+      location:
+        type: local_filesystem
+        value: .resources/role_permissions.csv

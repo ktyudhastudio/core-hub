@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/permissions/:permission"
+  method: PUT
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  pathVariables:
+    permission: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "posts read"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "message": "This action is unauthorized."
+      }

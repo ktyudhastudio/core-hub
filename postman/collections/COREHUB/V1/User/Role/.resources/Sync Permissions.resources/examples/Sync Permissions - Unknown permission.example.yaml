@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/roles/:role/permissions"
+  method: PUT
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  pathVariables:
+    role: "2"
+  body:
+    type: json
+    content: |-
+      {
+        "permission_ids": [99]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "message": "One or more permissions do not exist.",
+          "errors": {
+              "permission_ids": [
+                  "One or more permissions do not exist."
+              ]
+          }
+      }

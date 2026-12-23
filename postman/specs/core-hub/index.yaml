@@ -1,0 +1,993 @@
+openapi: 3.1.0
+info:
+  title: COREHUB API
+  version: 0.1.0
+  description: Role, permission, dan user didokumentasikan lengkap. Auth, API key, WhatsApp, dan Cloudflare Storage baru berisi
+    ringkasan (belum ada skema body).
+servers:
+- url: http://127.0.0.1:8000/api
+  description: Lokal
+tags:
+- name: Auth
+- name: API Key
+- name: User
+- name: Role
+- name: Permission
+- name: WhatsApp
+- name: Cloudflare Storage
+paths:
+  /v1/roles:
+    get:
+      tags:
+      - Role
+      summary: Daftar role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      parameters: &id006
+      - &id008
+        name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - &id009
+        name: page_limit
+        in: query
+        description: 1-100, bawaan 10
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Role'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401': &id001
+          description: Token tidak ada atau tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403': &id002
+          description: Tidak punya permission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Role
+      summary: Buat role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id003
+              type: object
+              required:
+              - name
+              properties:
+                name:
+                  type: string
+                  maxLength: 100
+                  pattern: ^[a-z0-9_-]+$
+                  description: Huruf kecil, angka, - dan _
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Role'
+        '401': *id001
+        '403': *id002
+        '422': &id005
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+      security:
+      - bearerAuth: []
+  /v1/roles/{role}:
+    get:
+      tags:
+      - Role
+      summary: Detail role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      parameters:
+      - name: role
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Role'
+        '401': *id001
+        '403': *id002
+        '404': &id004
+          description: Tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - Role
+      summary: Ubah role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      parameters:
+      - name: role
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Role'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - Role
+      summary: Hapus role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      parameters:
+      - name: role
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Dihapus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deleted'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+  /v1/roles/{role}/permissions:
+    put:
+      tags:
+      - Role
+      summary: Ganti permission milik role
+      description: Butuh permission `roles manage` (atau role `super-admin`).
+      parameters:
+      - name: role
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - permission_ids
+              properties:
+                permission_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Role'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+  /v1/permissions:
+    get:
+      tags:
+      - Permission
+      summary: Daftar permission
+      description: Butuh permission `permissions manage` (atau role `super-admin`).
+      parameters: *id006
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Permission'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Permission
+      summary: Buat permission
+      description: Butuh permission `permissions manage` (atau role `super-admin`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id007
+              type: object
+              required:
+              - name
+              properties:
+                name:
+                  type: string
+                  maxLength: 100
+                  pattern: ^[a-z0-9_-]+( [a-z0-9_-]+)+$
+                  description: Format `<objek> <aksi>`, mis. `users read`
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Permission'
+        '401': *id001
+        '403': *id002
+        '422': *id005
+      security:
+      - bearerAuth: []
+  /v1/permissions/{permission}:
+    get:
+      tags:
+      - Permission
+      summary: Detail permission
+      description: Butuh permission `permissions manage` (atau role `super-admin`).
+      parameters:
+      - name: permission
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Permission'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - Permission
+      summary: Ubah permission
+      description: Butuh permission `permissions manage` (atau role `super-admin`).
+      parameters:
+      - name: permission
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id007
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Permission'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - Permission
+      summary: Hapus permission
+      description: Butuh permission `permissions manage` (atau role `super-admin`).
+      parameters:
+      - name: permission
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Dihapus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deleted'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+  /v1/users/{user}/roles:
+    put:
+      tags:
+      - User
+      summary: Ganti role milik user
+      description: Butuh permission `users assign-roles` (atau role `super-admin`).
+      parameters:
+      - name: user
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - role_ids
+              properties:
+                role_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+  /v1/users:
+    get:
+      tags:
+      - User
+      summary: Daftar user
+      parameters:
+      - *id008
+      - *id009
+      - name: include
+        in: query
+        description: sessions, devices, roles (pisahkan dengan koma)
+        schema:
+          type: string
+      - name: search
+        in: query
+        schema:
+          type: string
+      - name: verified
+        in: query
+        schema:
+          type: string
+          enum:
+          - 'true'
+          - 'false'
+      - name: sort_by
+        in: query
+        schema:
+          type: string
+          enum:
+          - id
+          - name
+          - email
+          - created_at
+      - name: order
+        in: query
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - User
+      summary: Buat user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id010
+              type: object
+              required:
+              - name
+              - email
+              - whatsapp
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                email:
+                  type: string
+                  format: email
+                whatsapp:
+                  type: string
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401': *id001
+        '403': *id002
+        '422': *id005
+      security:
+      - bearerAuth: []
+  /v1/users/{user}:
+    get:
+      tags:
+      - User
+      summary: Detail user
+      parameters:
+      - name: user
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - User
+      summary: Ubah user
+      parameters:
+      - name: user
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id010
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - User
+      summary: Hapus user
+      parameters:
+      - name: user
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Dihapus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deleted'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+  /v1/auth/register:
+    post:
+      tags:
+      - Auth
+      summary: Daftar
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+  /v1/auth/otp/request:
+    post:
+      tags:
+      - Auth
+      summary: Minta OTP WhatsApp
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+  /v1/auth/otp/verify:
+    post:
+      tags:
+      - Auth
+      summary: Verifikasi OTP
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+  /v1/auth/refresh:
+    post:
+      tags:
+      - Auth
+      summary: Tukar refresh token
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+  /v1/auth/me:
+    get:
+      tags:
+      - Auth
+      summary: User yang sedang login
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/auth/logout:
+    post:
+      tags:
+      - Auth
+      summary: Keluar
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/auth/fcm/callback:
+    post:
+      tags:
+      - Auth
+      summary: Simpan token FCM
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/auth/api-keys:
+    get:
+      tags:
+      - API Key
+      summary: Daftar API key
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - API Key
+      summary: Buat API key
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/auth/api-keys/{api_key}:
+    get:
+      tags:
+      - API Key
+      summary: Detail API key
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: api_key
+        in: path
+        required: true
+        schema:
+          type: integer
+    put:
+      tags:
+      - API Key
+      summary: Ubah label API key
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: api_key
+        in: path
+        required: true
+        schema:
+          type: integer
+    delete:
+      tags:
+      - API Key
+      summary: Cabut API key
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: api_key
+        in: path
+        required: true
+        schema:
+          type: integer
+  /v1/whatsapp/messages:
+    post:
+      tags:
+      - WhatsApp
+      summary: Kirim pesan
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media:
+    post:
+      tags:
+      - WhatsApp
+      summary: Kirim media
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/status:
+    get:
+      tags:
+      - WhatsApp
+      summary: Status koneksi
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/cloudflare-storage/files:
+    get:
+      tags:
+      - Cloudflare Storage
+      summary: Daftar files
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Cloudflare Storage
+      summary: Buat files
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /v1/cloudflare-storage/folders:
+    get:
+      tags:
+      - Cloudflare Storage
+      summary: Daftar folders
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Cloudflare Storage
+      summary: Buat folders
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Message:
+      type: object
+      properties:
+        message:
+          type: string
+    Deleted:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        message:
+          type: string
+          example: Successfully.
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+    Pagination:
+      type: object
+      properties:
+        current_page:
+          type: integer
+          nullable: true
+        first_page_url:
+          type: string
+          nullable: true
+        from:
+          type: integer
+          nullable: true
+        last_page:
+          type: integer
+          nullable: true
+        last_page_url:
+          type: string
+          nullable: true
+        next_page_url:
+          type: string
+          nullable: true
+        path:
+          type: string
+          nullable: true
+        per_page:
+          type: integer
+          nullable: true
+        prev_page_url:
+          type: string
+          nullable: true
+        to:
+          type: integer
+          nullable: true
+        total:
+          type: integer
+          nullable: true
+    Permission:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: users read
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: editor
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        whatsapp:
+          type:
+          - string
+          - 'null'
+        email_verified_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
