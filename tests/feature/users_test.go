@@ -72,7 +72,7 @@ func TestUsersCanBeSearchedFilteredAndSorted(t *testing.T) {
 
 func TestUsersLoadTheRelationsThatAreAskedFor(t *testing.T) {
 	client, sent := newClient(t)
-	user := newUser(client)
+	user := newAdmin(t, client)
 	tokens := logIn(t, client, sent, user)
 	as := client.WithToken(tokens.token)
 

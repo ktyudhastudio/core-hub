@@ -12,7 +12,7 @@ import (
 )
 
 // permissionNames is every permission of the current features, named "<object> <action>".
-// Only roles manage, permissions manage and users assign-roles are checked by handlers today.
+// Every handler checks one of these; super-admin holds none and passes all.
 var permissionNames = []string{
 	"users read", "users create", "users update", "users delete", "users assign-roles",
 	"roles read", "roles create", "roles update", "roles delete", "roles manage",
