@@ -108,8 +108,7 @@ func TestEveryEndpointChecksItsPermission(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.method+" "+c.url, func(t *testing.T) {
-			denied := tests.WithPermissions(t, "roles read")
-			call(denied, c.method, c.url).AssertStatus(http.StatusForbidden)
+			call(tests.WithPermissions(t, "roles read"), c.method, c.url).AssertStatus(http.StatusForbidden)
 		})
 	}
 }
@@ -123,8 +122,10 @@ func call(client *laraveltest.Client, method, url string) *webtest.Response {
 }
 
 func TestAPermissionOpensItsEndpoint(t *testing.T) {
-	tests.WithPermissions(t, "users read").GetJSON("/api/v1/users").AssertOK()
-	tests.WithPermissions(t, "users read").PostJSON("/api/v1/users", map[string]any{}).AssertStatus(http.StatusForbidden)
+	client := tests.WithPermissions(t, "users read")
+
+	client.GetJSON("/api/v1/users").AssertOK()
+	client.PostJSON("/api/v1/users", map[string]any{}).AssertStatus(http.StatusForbidden)
 }
 
 func TestMeListsRolesAndPermissions(t *testing.T) {
