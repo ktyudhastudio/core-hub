@@ -47,7 +47,7 @@ func (o *outbox) lastCode(t *testing.T) string {
 func newClient(t *testing.T) (*laraveltest.Client, *outbox) {
 	client := tests.New(t)
 	sent := &outbox{}
-	usecases.From(client.Context()).WhatsApp = whatsapp.New(sent)
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(sent, 0)
 
 	return client, sent
 }

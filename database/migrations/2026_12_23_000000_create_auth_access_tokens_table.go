@@ -15,6 +15,7 @@ func createAuthAccessTokensTable(ctx context.Context) error {
 		table.String("token").Unique()
 		table.Timestamp("expires_at")
 		table.Timestamp("revoked_at").Nullable()
+		table.Timestamp("last_used_at").Nullable()
 		table.Timestamps()
 	})
 }

@@ -3,6 +3,7 @@ package folders
 import (
 	"net/http"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -10,6 +11,7 @@ import (
 
 	"app/handlers/api/v1/cloudflarestorage/failure"
 	"app/handlers/api/v1/cloudflarestorage/files"
+	"app/models"
 	"app/responses"
 	storageresponse "app/responses/cloudflarestorage"
 	"app/usecases"
@@ -36,6 +38,10 @@ func (f *FolderName) Rules() validation.Rules {
 
 // Index lists the folders inside ?folder=, or the root when it is empty.
 func Index(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-folders read")); err != nil {
+		return web.Fail(err)
+	}
+
 	parent, err := r.Query[files.Filter]()
 	if err != nil {
 		return web.Fail(err)
@@ -50,6 +56,10 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-folders create")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form FolderName
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -70,6 +80,10 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-folders read")); err != nil {
+		return web.Fail(err)
+	}
+
 	name, ok := folder(r)
 	if !ok {
 		return web.Abort(http.StatusNotFound)
@@ -85,6 +99,10 @@ func Show(r *web.Request) *web.Response {
 
 // Update renames the folder and moves its files.
 func Update(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-folders rename")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form FolderName
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -110,6 +128,10 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-folders delete")); err != nil {
+		return web.Fail(err)
+	}
+
 	name, ok := folder(r)
 	if !ok {
 		return web.Abort(http.StatusNotFound)

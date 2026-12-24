@@ -75,3 +75,7 @@ func (Repository) Revoke(ctx context.Context, accessTokenID int64, now time.Time
 		return err
 	})
 }
+
+func (Repository) Touch(ctx context.Context, access *models.AccessToken, now time.Time) error {
+	return model.Update(ctx, access, db.Values{"last_used_at": now})
+}

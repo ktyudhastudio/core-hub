@@ -3,12 +3,14 @@ package media
 import (
 	"io"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
 	"app/handlers/api/v1/whatsapp/provider"
+	"app/models"
 	"app/responses"
 	"app/usecases"
 	"app/usecases/whatsapp"
@@ -31,6 +33,10 @@ func (f *NewMedia) Rules() validation.Rules {
 }
 
 func Store(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("whatsapp send")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form NewMedia
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -48,7 +54,7 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	media := whatsapp.Media{To: form.To, Name: form.File.Name, Data: data, Caption: form.Caption}
-	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, media); err != nil {
+	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, &models.CurrentUser(r).ID, media); err != nil {
 		return provider.Fail(err)
 	}
 

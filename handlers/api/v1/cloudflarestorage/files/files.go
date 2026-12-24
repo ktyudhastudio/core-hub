@@ -1,12 +1,14 @@
 package files
 
 import (
+	"go.laravel.com/auth"
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
 	"app/handlers/api/v1/cloudflarestorage/failure"
+	"app/models"
 	"app/responses"
 	storageresponse "app/responses/cloudflarestorage"
 	"app/usecases"
@@ -45,6 +47,10 @@ func filter(r *web.Request) (Filter, error) {
 }
 
 func Index(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-files read")); err != nil {
+		return web.Fail(err)
+	}
+
 	query, err := filter(r)
 	if err != nil {
 		return web.Fail(err)
@@ -59,6 +65,10 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-files upload")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form Upload
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -80,6 +90,10 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-files read")); err != nil {
+		return web.Fail(err)
+	}
+
 	query, err := filter(r)
 	if err != nil {
 		return web.Fail(err)
@@ -96,6 +110,10 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-files replace")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form Upload
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -128,6 +146,10 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("storage-files delete")); err != nil {
+		return web.Fail(err)
+	}
+
 	query, err := filter(r)
 	if err != nil {
 		return web.Fail(err)

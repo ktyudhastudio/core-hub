@@ -46,7 +46,7 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	if code != "" {
-		if err := uc.WhatsApp.SendMessage.Execute(r, to, uc.Auth.OneTimePassword.Message(code)); err != nil {
+		if err := uc.WhatsApp.SendPrivate.Execute(r, to, uc.Auth.OneTimePassword.Message(code)); err != nil {
 			return provider.Fail(err)
 		}
 	}

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/chats"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      pm.test("paginated", () => pm.expect(pm.response.json().pagination).to.be.an("object"));
+    language: text/javascript
+settings: {}
+order: 5000

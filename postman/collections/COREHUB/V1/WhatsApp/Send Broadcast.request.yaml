@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/broadcasts"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {"recipients": ["{{userWhatsapp}}"], "message": "Halo dari core-hub"}
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 202", () => pm.response.to.have.status(202));
+      pm.environment.set("batchId", pm.response.json().data.batch_id);
+    language: text/javascript
+settings: {}
+order: 6000
