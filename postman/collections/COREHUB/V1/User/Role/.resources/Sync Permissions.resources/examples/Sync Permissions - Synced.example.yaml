@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/roles/:role/permissions"
+  method: PUT
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  pathVariables:
+    role: "2"
+  body:
+    type: json
+    content: |-
+      {
+        "permission_ids": [1]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "status": "success",
+          "data": {
+              "id": 2,
+              "name": "writer",
+              "created_at": "2026-12-23T17:22:19.01411Z",
+              "updated_at": "2026-12-23T17:22:19.017557Z",
+              "permissions": [
+                  {
+                      "id": 1,
+                      "name": "posts view",
+                      "created_at": "2026-12-23T17:22:19.008413Z",
+                      "updated_at": "2026-12-23T17:22:19.013153Z"
+                  }
+              ]
+          }
+      }

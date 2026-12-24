@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/roles"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "status": "success",
+          "data": [
+              {
+                  "id": 1,
+                  "name": "super-admin",
+                  "created_at": "2026-12-23T17:22:19.005409Z",
+                  "updated_at": "2026-12-23T17:22:19.005409Z",
+                  "permissions": []
+              },
+              {
+                  "id": 2,
+                  "name": "editor",
+                  "created_at": "2026-12-23T17:22:19.01411Z",
+                  "updated_at": "2026-12-23T17:22:19.01411Z",
+                  "permissions": []
+              }
+          ],
+          "pagination": {
+              "current_page": 1,
+              "first_page_url": "http://example.com/api/v1/roles?page=1",
+              "from": 1,
+              "last_page": 1,
+              "last_page_url": "http://example.com/api/v1/roles?page=1",
+              "next_page_url": null,
+              "path": "http://example.com/api/v1/roles",
+              "per_page": 10,
+              "prev_page_url": null,
+              "to": 2,
+              "total": 2
+          }
+      }

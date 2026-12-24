@@ -1,0 +1,4 @@
+role,permission
+super-admin,roles manage
+super-admin,permissions manage
+super-admin,users assign-roles

@@ -1,0 +1,11 @@
+version: 1
+id: ce9c9853-5e5f-4aea-85f9-695c65da9f7c
+name: COREHUB Mock
+slug: corehub-mock
+protocol: http
+port: 4010
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+    id: 01a2a3f3-e7e1-71a6-a6b9-bb10617055f1

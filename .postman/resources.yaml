@@ -4,6 +4,13 @@ cloudResources:
   environments:
     ../postman/environments/Local Environment.environment.yaml: 47705775-9a667e54-4da1-4cd5-8c42-1a96aba79ec0
     ../postman/environments/Prod Environment.environment.yaml: 47705775-ad862837-488c-4cab-a423-8a93e9102792
+  mocks:
+    ../postman/mocks/core-hub/config.yaml: ce9c9853-5e5f-4aea-85f9-695c65da9f7c
+  specs:
+    ../postman/specs/core-hub/index.yaml: 547a08e7-db7a-4c8c-a5d1-7f0092f2a99f
+resourceNameMappings:
+  specs:
+    - ../postman/specs/core-hub/index.yaml: COREHUB API
 workspace:
   id: 42e2caab-c475-4d60-8148-dd468d25f2be
   name: COREHUB

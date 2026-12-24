@@ -1,26 +1,9 @@
 package seeders
 
-import (
-	"context"
+import laravel "go.laravel.com"
 
-	laravel "go.laravel.com"
-
-	"app/database/factories"
-	"app/models"
-)
-
+// All runs in order: users are given roles, so access comes first.
 var All = []laravel.Seeder{
-	{Name: "database", Run: database, WithoutEvents: true},
-}
-
-func database(ctx context.Context) error {
-	// _, err := factories.User.CreateMany(ctx, 10)
-
-	_, err := factories.User.Create(ctx, func(user *models.User) {
-		user.Name = "Test User"
-		user.Email = "test@example.com"
-		user.Whatsapp = new("628123456789")
-	})
-
-	return err
+	{Name: "access", Run: access, WithoutEvents: true},
+	{Name: "users", Run: users, WithoutEvents: true},
 }

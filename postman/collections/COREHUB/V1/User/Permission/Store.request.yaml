@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/permissions"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{permissionName}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set("permissionName", `posts-${Date.now()} read`);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("status 201", () => pm.response.to.have.status(201));
+      const { data } = pm.response.json();
+      if (data) {
+        pm.environment.set("permissionId", data.id);
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Store.resources/examples
+order: 1000

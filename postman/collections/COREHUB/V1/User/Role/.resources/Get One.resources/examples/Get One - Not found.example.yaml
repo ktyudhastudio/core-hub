@@ -1,0 +1,19 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/roles/:role"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    role: "2"
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "message": "db: no row in roles matched the query"
+      }
