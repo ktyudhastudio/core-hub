@@ -14,6 +14,7 @@ type Usecases struct {
 	Create CreateUser
 	Update UpdateUser
 	Delete crud.Delete[models.User]
+	Grants ShowGrants
 }
 
 func New() Usecases {
@@ -26,5 +27,6 @@ func New() Usecases {
 		Create: CreateUser{Repo: repo},
 		Update: UpdateUser{Repo: repo},
 		Delete: crud.Delete[models.User]{Repo: repo},
+		Grants: ShowGrants{},
 	}
 }

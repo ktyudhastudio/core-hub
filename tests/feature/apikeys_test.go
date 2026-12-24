@@ -10,7 +10,15 @@ import (
 
 	"app/database/factories"
 	"app/models"
+	"app/tests"
 )
+
+func newAdmin(t *testing.T, client *laraveltest.Client) models.User {
+	user := client.Create(factories.User.State(factories.Whatsapp("628111222333")))
+	tests.GrantRole(t, client, &user, models.SuperAdminRole)
+
+	return user
+}
 
 func createKey(t *testing.T, as *laraveltest.Client, label string) (id int64, token string) {
 	t.Helper()
@@ -25,7 +33,7 @@ func createKey(t *testing.T, as *laraveltest.Client, label string) (id int64, to
 
 func TestAPIKeysCanBeManagedByTheirOwner(t *testing.T) {
 	client, sent := newClient(t)
-	as := client.WithToken(logIn(t, client, sent, newUser(client)).token)
+	as := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
 
 	as.PostJSON("/api/v1/auth/api-keys", map[string]any{}).AssertStatus(http.StatusUnprocessableEntity)
 	as.PostJSON("/api/v1/auth/api-keys", map[string]any{"label": "x", "expires_in_days": 5000}).
@@ -49,7 +57,7 @@ func TestAPIKeysCanBeManagedByTheirOwner(t *testing.T) {
 
 func TestAPIKeyCanBePersistent(t *testing.T) {
 	client, sent := newClient(t)
-	as := client.WithToken(logIn(t, client, sent, newUser(client)).token)
+	as := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
 
 	as.PostJSON("/api/v1/auth/api-keys", map[string]any{"label": "Permanen", "persistent": true}).
 		AssertStatus(http.StatusCreated).
@@ -65,7 +73,7 @@ func TestAPIKeyCanBePersistent(t *testing.T) {
 
 func TestAnAPIKeyIsAShortOpaqueSecret(t *testing.T) {
 	client, sent := newClient(t)
-	as := client.WithToken(logIn(t, client, sent, newUser(client)).token)
+	as := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
 
 	_, key := createKey(t, as, "Integrasi")
 
@@ -77,7 +85,7 @@ func TestAnAPIKeyIsAShortOpaqueSecret(t *testing.T) {
 
 func TestAnAPIKeyOpensResourcesButNotAccountRoutes(t *testing.T) {
 	client, sent := newClient(t)
-	as := client.WithToken(logIn(t, client, sent, newUser(client)).token)
+	as := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
 	id, key := createKey(t, as, "Integrasi")
 	withKey := client.WithToken(key)
 
@@ -92,8 +100,9 @@ func TestAnAPIKeyOpensResourcesButNotAccountRoutes(t *testing.T) {
 
 func TestAnAPIKeyBelongsToOneUser(t *testing.T) {
 	client, sent := newClient(t)
-	owner := client.WithToken(logIn(t, client, sent, newUser(client)).token)
+	owner := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
 	other := client.Create(factories.User.State(factories.Whatsapp("628999888777")))
+	tests.GrantRole(t, client, &other, models.SuperAdminRole)
 	stranger := client.WithToken(logIn(t, client, sent, other).token)
 
 	id, _ := createKey(t, owner, "Milik pemilik")
@@ -107,7 +116,7 @@ func TestAnAPIKeyBelongsToOneUser(t *testing.T) {
 
 func TestTokensKnowWhatTheyAreFor(t *testing.T) {
 	client, sent := newClient(t)
-	user := newUser(client)
+	user := newAdmin(t, client)
 	as := client.WithToken(logIn(t, client, sent, user).token)
 	createKey(t, as, "Integrasi")
 
@@ -115,4 +124,16 @@ func TestTokensKnowWhatTheyAreFor(t *testing.T) {
 		AssertJSONCount("data.sessions", 2).
 		AssertJSONFragment(map[string]string{"name": models.UserAccessToken}).
 		AssertJSONFragment(map[string]string{"name": models.APIKey})
+}
+
+func TestAPIKeyUseIsMarked(t *testing.T) {
+	client, sent := newClient(t)
+	as := client.WithToken(logIn(t, client, sent, newAdmin(t, client)).token)
+
+	id, token := createKey(t, as, "Pemakaian")
+	url := "/api/v1/auth/api-keys/" + strconv.FormatInt(id, 10)
+
+	as.GetJSON(url).AssertOK().AssertJSONPath("data.last_used_at", nil)
+	client.WithToken(token).GetJSON("/api/v1/users").AssertOK()
+	as.GetJSON(url).AssertOK().AssertJSONPathWhere("data.last_used_at", func(value string) bool { return value != "" })
 }

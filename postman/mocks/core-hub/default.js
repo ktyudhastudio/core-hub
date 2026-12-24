@@ -14,19 +14,19 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": [{ "id": 2075, "name": "editor", "created_at": "2025-08-05T09:23:07.029Z", "updated_at": "1988-12-23T18:43:11.626Z", "permissions": [{ "id": 2948, "name": "users read", "created_at": "2018-03-16T18:48:48.634Z", "updated_at": "2009-07-29T18:09:36.084Z" }, { "id": 3853, "name": "users read", "created_at": "1982-04-14T17:51:18.998Z", "updated_at": "1991-09-20T03:11:30.055Z" }] }, { "id": 7186, "name": "editor", "created_at": "1968-07-16T09:37:35.398Z", "updated_at": "1956-04-05T11:08:59.111Z", "permissions": [{ "id": 8022, "name": "users read", "created_at": "1996-02-19T08:31:16.675Z", "updated_at": "1974-01-28T01:27:26.828Z" }, { "id": 9410, "name": "users read", "created_at": "1975-11-14T05:49:19.255Z", "updated_at": "1993-11-24T02:26:50.897Z" }] }], "pagination": { "current_page": 1422, "first_page_url": "string", "from": 6091, "last_page": 8390, "last_page_url": "string", "next_page_url": "string", "path": "string", "per_page": 2439, "prev_page_url": "string", "to": 5085, "total": 9116 } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":[{"id":2857,"name":"editor","created_at":"1976-05-09T12:47:10.383Z","updated_at":"1984-01-25T21:38:32.568Z","permissions":[{"id":5602,"name":"users read","created_at":"1960-03-18T05:44:35.176Z","updated_at":"1984-06-01T13:50:05.287Z"},{"id":3167,"name":"users read","created_at":"2014-09-08T03:42:23.099Z","updated_at":"1991-09-28T05:15:17.279Z"}]},{"id":8650,"name":"editor","created_at":"2023-10-06T17:35:34.450Z","updated_at":"1954-04-03T09:41:41.717Z","permissions":[{"id":4113,"name":"users read","created_at":"1962-08-14T16:15:30.350Z","updated_at":"1963-09-16T17:21:41.306Z"},{"id":522,"name":"users read","created_at":"1948-03-31T19:47:03.540Z","updated_at":"1975-10-09T16:19:45.327Z"}]}],"pagination":{"current_page":5662,"first_page_url":"string","from":7497,"last_page":313,"last_page_url":"string","next_page_url":"string","path":"string","per_page":4144,"prev_page_url":"string","to":3074,"total":8874}}));
   }
 
   // @endpoint POST /api/v1/roles
@@ -35,25 +35,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"],"key_2":["string","string"]}}));
     }
 
     // "Dibuat" — default
-    res.writeHead(201, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7656, "name": "editor", "created_at": "2002-01-29T20:34:21.146Z", "updated_at": "1960-01-20T12:35:49.952Z", "permissions": [{ "id": 2454, "name": "users read", "created_at": "1958-01-08T10:38:56.645Z", "updated_at": "2008-11-04T18:05:16.497Z" }, { "id": 2971, "name": "users read", "created_at": "1958-08-30T14:10:17.802Z", "updated_at": "2014-12-31T09:39:24.890Z" }] } }));
+    res.writeHead(201, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":1893,"name":"editor","created_at":"2026-06-17T14:38:00.378Z","updated_at":"1972-10-10T16:34:55.181Z","permissions":[{"id":3158,"name":"users read","created_at":"1990-10-27T11:32:10.353Z","updated_at":"1982-06-29T00:37:44.206Z"},{"id":1096,"name":"users read","created_at":"2014-03-04T08:37:48.426Z","updated_at":"2012-09-02T19:54:55.922Z"}]}}));
   }
 
   // @endpoint GET /api/v1/roles/:role
@@ -62,25 +62,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7656, "name": "editor", "created_at": "2002-01-29T20:34:21.146Z", "updated_at": "1960-01-20T12:35:49.952Z", "permissions": [{ "id": 2454, "name": "users read", "created_at": "1958-01-08T10:38:56.645Z", "updated_at": "2008-11-04T18:05:16.497Z" }, { "id": 2971, "name": "users read", "created_at": "1958-08-30T14:10:17.802Z", "updated_at": "2014-12-31T09:39:24.890Z" }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":1893,"name":"editor","created_at":"2026-06-17T14:38:00.378Z","updated_at":"1972-10-10T16:34:55.181Z","permissions":[{"id":3158,"name":"users read","created_at":"1990-10-27T11:32:10.353Z","updated_at":"1982-06-29T00:37:44.206Z"},{"id":1096,"name":"users read","created_at":"2014-03-04T08:37:48.426Z","updated_at":"2012-09-02T19:54:55.922Z"}]}}));
   }
 
   // @endpoint PUT /api/v1/roles/:role
@@ -89,31 +89,31 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7656, "name": "editor", "created_at": "2002-01-29T20:34:21.146Z", "updated_at": "1960-01-20T12:35:49.952Z", "permissions": [{ "id": 2454, "name": "users read", "created_at": "1958-01-08T10:38:56.645Z", "updated_at": "2008-11-04T18:05:16.497Z" }, { "id": 2971, "name": "users read", "created_at": "1958-08-30T14:10:17.802Z", "updated_at": "2014-12-31T09:39:24.890Z" }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":1893,"name":"editor","created_at":"2026-06-17T14:38:00.378Z","updated_at":"1972-10-10T16:34:55.181Z","permissions":[{"id":3158,"name":"users read","created_at":"1990-10-27T11:32:10.353Z","updated_at":"1982-06-29T00:37:44.206Z"},{"id":1096,"name":"users read","created_at":"2014-03-04T08:37:48.426Z","updated_at":"2012-09-02T19:54:55.922Z"}]}}));
   }
 
   // @endpoint DELETE /api/v1/roles/:role
@@ -122,25 +122,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Dihapus" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "message": "Successfully." }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","message":"Successfully."}));
   }
 
   // @endpoint PUT /api/v1/roles/:role/permissions
@@ -149,31 +149,31 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7656, "name": "editor", "created_at": "2002-01-29T20:34:21.146Z", "updated_at": "1960-01-20T12:35:49.952Z", "permissions": [{ "id": 2454, "name": "users read", "created_at": "1958-01-08T10:38:56.645Z", "updated_at": "2008-11-04T18:05:16.497Z" }, { "id": 2971, "name": "users read", "created_at": "1958-08-30T14:10:17.802Z", "updated_at": "2014-12-31T09:39:24.890Z" }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":1893,"name":"editor","created_at":"2026-06-17T14:38:00.378Z","updated_at":"1972-10-10T16:34:55.181Z","permissions":[{"id":3158,"name":"users read","created_at":"1990-10-27T11:32:10.353Z","updated_at":"1982-06-29T00:37:44.206Z"},{"id":1096,"name":"users read","created_at":"2014-03-04T08:37:48.426Z","updated_at":"2012-09-02T19:54:55.922Z"}]}}));
   }
 
   // @endpoint GET /api/v1/permissions
@@ -182,19 +182,19 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": [{ "id": 3752, "name": "users read", "created_at": "1986-01-17T18:01:43.019Z", "updated_at": "2004-12-18T04:04:40.946Z" }, { "id": 2744, "name": "users read", "created_at": "2002-01-15T18:54:53.413Z", "updated_at": "2006-12-19T15:23:08.882Z" }], "pagination": { "current_page": 5679, "first_page_url": "string", "from": 2647, "last_page": 8346, "last_page_url": "string", "next_page_url": "string", "path": "string", "per_page": 964, "prev_page_url": "string", "to": 1791, "total": 9871 } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":[{"id":5457,"name":"users read","created_at":"1994-07-26T00:19:32.831Z","updated_at":"2013-11-07T08:42:38.631Z"},{"id":6022,"name":"users read","created_at":"2001-03-12T01:37:44.838Z","updated_at":"1994-03-03T16:34:17.482Z"}],"pagination":{"current_page":9080,"first_page_url":"string","from":3374,"last_page":977,"last_page_url":"string","next_page_url":"string","path":"string","per_page":1980,"prev_page_url":"string","to":4661,"total":9852}}));
   }
 
   // @endpoint POST /api/v1/permissions
@@ -203,25 +203,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "Dibuat" — default
-    res.writeHead(201, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7633, "name": "users read", "created_at": "1962-05-30T02:18:03.023Z", "updated_at": "1956-10-08T16:49:12.726Z" } }));
+    res.writeHead(201, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":7919,"name":"users read","created_at":"1956-03-04T14:56:39.952Z","updated_at":"2003-02-07T02:02:25.727Z"}}));
   }
 
   // @endpoint GET /api/v1/permissions/:permission
@@ -230,25 +230,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7633, "name": "users read", "created_at": "1962-05-30T02:18:03.023Z", "updated_at": "1956-10-08T16:49:12.726Z" } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":7919,"name":"users read","created_at":"1956-03-04T14:56:39.952Z","updated_at":"2003-02-07T02:02:25.727Z"}}));
   }
 
   // @endpoint PUT /api/v1/permissions/:permission
@@ -257,31 +257,31 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 7633, "name": "users read", "created_at": "1962-05-30T02:18:03.023Z", "updated_at": "1956-10-08T16:49:12.726Z" } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":7919,"name":"users read","created_at":"1956-03-04T14:56:39.952Z","updated_at":"2003-02-07T02:02:25.727Z"}}));
   }
 
   // @endpoint DELETE /api/v1/permissions/:permission
@@ -290,25 +290,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Dihapus" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "message": "Successfully." }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","message":"Successfully."}));
   }
 
   // @endpoint GET /api/v1/users
@@ -317,19 +317,19 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": [{ "id": 7252, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "2003-05-08T03:45:15.599Z", "created_at": "2004-01-11T18:40:14.202Z", "updated_at": "1958-10-05T18:44:08.870Z", "roles": [{ "id": 7314, "name": "editor", "created_at": "1998-01-24T17:01:01.059Z", "updated_at": "1976-06-14T15:17:28.999Z", "permissions": [{ "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }, { "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }] }, { "id": 9392, "name": "editor", "created_at": "1976-03-12T21:44:55.564Z", "updated_at": "1974-07-06T12:47:39.441Z", "permissions": [{ "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }, { "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }] }] }, { "id": 2564, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "1976-08-31T00:11:49.206Z", "created_at": "1964-11-28T19:03:18.080Z", "updated_at": "2011-02-17T09:00:21.300Z", "roles": [{ "id": 7927, "name": "editor", "created_at": "1972-09-22T13:56:45.024Z", "updated_at": "1985-10-08T15:19:39.963Z", "permissions": [{ "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }, { "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }] }, { "id": 7219, "name": "editor", "created_at": "1956-10-30T22:46:23.914Z", "updated_at": "1960-10-12T20:54:23.345Z", "permissions": [{ "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }, { "id": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "name": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "created_at": { "value": "<Error: Too many levels of nesting to fake this schema>" }, "updated_at": { "value": "<Error: Too many levels of nesting to fake this schema>" } }] }] }], "pagination": { "current_page": 2597, "first_page_url": "string", "from": 7461, "last_page": 3970, "last_page_url": "string", "next_page_url": "string", "path": "string", "per_page": 6128, "prev_page_url": "string", "to": 1683, "total": 4395 } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":[{"id":4622,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1975-11-27T18:55:40.914Z","created_at":"2005-10-27T00:19:26.055Z","updated_at":"1950-10-03T01:18:04.967Z","roles":[{"id":7114,"name":"editor","created_at":"2007-05-30T13:30:28.454Z","updated_at":"1979-12-26T05:09:01.944Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":2566,"name":"editor","created_at":"2021-11-27T18:04:02.093Z","updated_at":"1969-08-27T12:13:30.285Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]},{"id":7428,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2013-09-27T15:03:27.866Z","created_at":"1986-07-15T13:11:40.267Z","updated_at":"2023-05-30T20:23:49.840Z","roles":[{"id":8947,"name":"editor","created_at":"1987-02-17T09:04:51.590Z","updated_at":"1998-05-11T04:27:45.436Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":2566,"name":"editor","created_at":"2007-09-05T20:49:02.774Z","updated_at":"1947-11-17T21:23:47.047Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]}],"pagination":{"current_page":3182,"first_page_url":"string","from":3119,"last_page":4759,"last_page_url":"string","next_page_url":"string","path":"string","per_page":6422,"prev_page_url":"string","to":986,"total":9628}}));
   }
 
   // @endpoint POST /api/v1/users
@@ -338,25 +338,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "Dibuat" — default
-    res.writeHead(201, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 9345, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "1961-02-17T17:52:17.007Z", "created_at": "1993-09-26T14:58:14.144Z", "updated_at": "2005-09-22T19:01:28.684Z", "roles": [{ "id": 3308, "name": "editor", "created_at": "1964-10-10T01:24:04.484Z", "updated_at": "1960-11-20T10:21:03.122Z", "permissions": [{ "id": 1944, "name": "users read", "created_at": "2023-06-19T16:19:40.282Z", "updated_at": "2006-10-24T20:53:37.769Z" }, { "id": 1210, "name": "users read", "created_at": "2016-06-28T13:23:28.950Z", "updated_at": "1948-02-21T21:55:11.529Z" }] }, { "id": 5579, "name": "editor", "created_at": "1974-07-25T03:46:19.247Z", "updated_at": "1978-07-01T14:40:00.704Z", "permissions": [{ "id": 2472, "name": "users read", "created_at": "1958-05-02T21:38:39.578Z", "updated_at": "2009-02-20T09:06:56.897Z" }, { "id": 3044, "name": "users read", "created_at": "1993-05-08T09:09:01.515Z", "updated_at": "1986-07-23T16:36:10.429Z" }] }] } }));
+    res.writeHead(201, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":9754,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1964-09-01T02:01:16.440Z","created_at":"1992-06-25T04:36:38.248Z","updated_at":"2023-04-29T21:23:36.985Z","roles":[{"id":5822,"name":"editor","created_at":"1958-06-14T11:14:43.980Z","updated_at":"2012-11-25T09:10:54.447Z","permissions":[{"id":5380,"name":"users read","created_at":"1975-06-20T08:19:28.895Z","updated_at":"2006-06-15T15:55:33.545Z"},{"id":8652,"name":"users read","created_at":"1992-07-10T14:16:10.110Z","updated_at":"2003-10-03T17:18:10.170Z"}]},{"id":4572,"name":"editor","created_at":"2013-03-24T06:14:58.544Z","updated_at":"1961-08-25T12:50:37.440Z","permissions":[{"id":4821,"name":"users read","created_at":"1979-10-31T14:16:18.980Z","updated_at":"2018-01-19T21:19:11.042Z"},{"id":7137,"name":"users read","created_at":"1971-08-20T10:38:51.483Z","updated_at":"1979-04-15T18:30:04.759Z"}]}]}}));
   }
 
   // @endpoint GET /api/v1/users/:user
@@ -365,25 +365,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 9345, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "1961-02-17T17:52:17.007Z", "created_at": "1993-09-26T14:58:14.144Z", "updated_at": "2005-09-22T19:01:28.684Z", "roles": [{ "id": 3308, "name": "editor", "created_at": "1964-10-10T01:24:04.484Z", "updated_at": "1960-11-20T10:21:03.122Z", "permissions": [{ "id": 1944, "name": "users read", "created_at": "2023-06-19T16:19:40.282Z", "updated_at": "2006-10-24T20:53:37.769Z" }, { "id": 1210, "name": "users read", "created_at": "2016-06-28T13:23:28.950Z", "updated_at": "1948-02-21T21:55:11.529Z" }] }, { "id": 5579, "name": "editor", "created_at": "1974-07-25T03:46:19.247Z", "updated_at": "1978-07-01T14:40:00.704Z", "permissions": [{ "id": 2472, "name": "users read", "created_at": "1958-05-02T21:38:39.578Z", "updated_at": "2009-02-20T09:06:56.897Z" }, { "id": 3044, "name": "users read", "created_at": "1993-05-08T09:09:01.515Z", "updated_at": "1986-07-23T16:36:10.429Z" }] }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":9754,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1964-09-01T02:01:16.440Z","created_at":"1992-06-25T04:36:38.248Z","updated_at":"2023-04-29T21:23:36.985Z","roles":[{"id":5822,"name":"editor","created_at":"1958-06-14T11:14:43.980Z","updated_at":"2012-11-25T09:10:54.447Z","permissions":[{"id":5380,"name":"users read","created_at":"1975-06-20T08:19:28.895Z","updated_at":"2006-06-15T15:55:33.545Z"},{"id":8652,"name":"users read","created_at":"1992-07-10T14:16:10.110Z","updated_at":"2003-10-03T17:18:10.170Z"}]},{"id":4572,"name":"editor","created_at":"2013-03-24T06:14:58.544Z","updated_at":"1961-08-25T12:50:37.440Z","permissions":[{"id":4821,"name":"users read","created_at":"1979-10-31T14:16:18.980Z","updated_at":"2018-01-19T21:19:11.042Z"},{"id":7137,"name":"users read","created_at":"1971-08-20T10:38:51.483Z","updated_at":"1979-04-15T18:30:04.759Z"}]}]}}));
   }
 
   // @endpoint PUT /api/v1/users/:user
@@ -392,31 +392,31 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 9345, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "1961-02-17T17:52:17.007Z", "created_at": "1993-09-26T14:58:14.144Z", "updated_at": "2005-09-22T19:01:28.684Z", "roles": [{ "id": 3308, "name": "editor", "created_at": "1964-10-10T01:24:04.484Z", "updated_at": "1960-11-20T10:21:03.122Z", "permissions": [{ "id": 1944, "name": "users read", "created_at": "2023-06-19T16:19:40.282Z", "updated_at": "2006-10-24T20:53:37.769Z" }, { "id": 1210, "name": "users read", "created_at": "2016-06-28T13:23:28.950Z", "updated_at": "1948-02-21T21:55:11.529Z" }] }, { "id": 5579, "name": "editor", "created_at": "1974-07-25T03:46:19.247Z", "updated_at": "1978-07-01T14:40:00.704Z", "permissions": [{ "id": 2472, "name": "users read", "created_at": "1958-05-02T21:38:39.578Z", "updated_at": "2009-02-20T09:06:56.897Z" }, { "id": 3044, "name": "users read", "created_at": "1993-05-08T09:09:01.515Z", "updated_at": "1986-07-23T16:36:10.429Z" }] }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":9754,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1964-09-01T02:01:16.440Z","created_at":"1992-06-25T04:36:38.248Z","updated_at":"2023-04-29T21:23:36.985Z","roles":[{"id":5822,"name":"editor","created_at":"1958-06-14T11:14:43.980Z","updated_at":"2012-11-25T09:10:54.447Z","permissions":[{"id":5380,"name":"users read","created_at":"1975-06-20T08:19:28.895Z","updated_at":"2006-06-15T15:55:33.545Z"},{"id":8652,"name":"users read","created_at":"1992-07-10T14:16:10.110Z","updated_at":"2003-10-03T17:18:10.170Z"}]},{"id":4572,"name":"editor","created_at":"2013-03-24T06:14:58.544Z","updated_at":"1961-08-25T12:50:37.440Z","permissions":[{"id":4821,"name":"users read","created_at":"1979-10-31T14:16:18.980Z","updated_at":"2018-01-19T21:19:11.042Z"},{"id":7137,"name":"users read","created_at":"1971-08-20T10:38:51.483Z","updated_at":"1979-04-15T18:30:04.759Z"}]}]}}));
   }
 
   // @endpoint DELETE /api/v1/users/:user
@@ -425,25 +425,25 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Dihapus" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "message": "Successfully." }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","message":"Successfully."}));
   }
 
   // @endpoint PUT /api/v1/users/:user/roles
@@ -452,31 +452,31 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak ditemukan" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(404, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
-      res.writeHead(422, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string", "errors": { "key_0": ["string", "string"], "key_1": ["string", "string"] } }));
+      res.writeHead(422, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ "status": "success", "data": { "id": 9345, "name": "string", "email": "string", "whatsapp": "string", "email_verified_at": "1961-02-17T17:52:17.007Z", "created_at": "1993-09-26T14:58:14.144Z", "updated_at": "2005-09-22T19:01:28.684Z", "roles": [{ "id": 3308, "name": "editor", "created_at": "1964-10-10T01:24:04.484Z", "updated_at": "1960-11-20T10:21:03.122Z", "permissions": [{ "id": 1944, "name": "users read", "created_at": "2023-06-19T16:19:40.282Z", "updated_at": "2006-10-24T20:53:37.769Z" }, { "id": 1210, "name": "users read", "created_at": "2016-06-28T13:23:28.950Z", "updated_at": "1948-02-21T21:55:11.529Z" }] }, { "id": 5579, "name": "editor", "created_at": "1974-07-25T03:46:19.247Z", "updated_at": "1978-07-01T14:40:00.704Z", "permissions": [{ "id": 2472, "name": "users read", "created_at": "1958-05-02T21:38:39.578Z", "updated_at": "2009-02-20T09:06:56.897Z" }, { "id": 3044, "name": "users read", "created_at": "1993-05-08T09:09:01.515Z", "updated_at": "1986-07-23T16:36:10.429Z" }] }] } }));
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"success","data":{"id":9754,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1964-09-01T02:01:16.440Z","created_at":"1992-06-25T04:36:38.248Z","updated_at":"2023-04-29T21:23:36.985Z","roles":[{"id":5822,"name":"editor","created_at":"1958-06-14T11:14:43.980Z","updated_at":"2012-11-25T09:10:54.447Z","permissions":[{"id":5380,"name":"users read","created_at":"1975-06-20T08:19:28.895Z","updated_at":"2006-06-15T15:55:33.545Z"},{"id":8652,"name":"users read","created_at":"1992-07-10T14:16:10.110Z","updated_at":"2003-10-03T17:18:10.170Z"}]},{"id":4572,"name":"editor","created_at":"2013-03-24T06:14:58.544Z","updated_at":"1961-08-25T12:50:37.440Z","permissions":[{"id":4821,"name":"users read","created_at":"1979-10-31T14:16:18.980Z","updated_at":"2018-01-19T21:19:11.042Z"},{"id":7137,"name":"users read","created_at":"1971-08-20T10:38:51.483Z","updated_at":"1979-04-15T18:30:04.759Z"}]}]}}));
   }
 
   // @endpoint POST /api/v1/auth/register
@@ -485,18 +485,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -506,18 +506,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -527,18 +527,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -548,18 +548,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -569,18 +569,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -590,18 +590,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -611,18 +611,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -632,18 +632,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -653,18 +653,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -674,18 +674,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -695,18 +695,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -716,18 +716,39 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/messages
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/messages') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -737,18 +758,81 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/chats
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/chats') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/broadcasts
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/broadcasts') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Accepted" — default
+    res.writeHead(202, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/broadcasts/:batch_id
+  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/broadcasts\/([^/]+)$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -758,18 +842,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -779,18 +863,39 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/dashboard
+  if (req.method === 'GET' && pathname === '/api/v1/dashboard') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -800,18 +905,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -821,18 +926,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -842,18 +947,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 
@@ -863,18 +968,18 @@ const server = http.createServer((req, res) => {
 
     // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
-      res.writeHead(401, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "Tidak punya permission" — when x-mock-response-code: 403
     if (requestedStatusCode === '403') {
-      res.writeHead(403, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ "message": "string" }));
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
     }
 
     // "OK" — default
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
 

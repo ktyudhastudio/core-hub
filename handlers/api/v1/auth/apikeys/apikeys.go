@@ -1,6 +1,7 @@
 package apikeys
 
 import (
+	"go.laravel.com/auth"
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -37,6 +38,10 @@ func (f *KeyChanges) Rules() validation.Rules {
 }
 
 func Index(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("api-keys read")); err != nil {
+		return web.Fail(err)
+	}
+
 	keys, err := usecases.From(r).Auth.APIKeys.List.Execute(r, models.CurrentUser(r).ID, paging.Page(r))
 	if err != nil {
 		return web.Fail(err)
@@ -46,6 +51,10 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("api-keys create")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form NewKey
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -60,6 +69,10 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("api-keys read")); err != nil {
+		return web.Fail(err)
+	}
+
 	key, err := find(r)
 	if err != nil {
 		return web.Fail(err)
@@ -69,6 +82,10 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("api-keys update")); err != nil {
+		return web.Fail(err)
+	}
+
 	key, err := find(r)
 	if err != nil {
 		return web.Fail(err)
@@ -87,6 +104,10 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("api-keys delete")); err != nil {
+		return web.Fail(err)
+	}
+
 	key, err := find(r)
 	if err != nil {
 		return web.Fail(err)

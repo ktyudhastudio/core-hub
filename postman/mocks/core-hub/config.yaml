@@ -8,4 +8,3 @@ scenarios:
   - name: default
     path: ./default.js
     default: true
-    id: 01a2a3f3-e7e1-71a6-a6b9-bb10617055f1

@@ -11,7 +11,7 @@ import (
 )
 
 func TestUsersCanBeManaged(t *testing.T) {
-	client := tests.Authenticated(t)
+	client := tests.SuperAdmin(t)
 
 	payload := map[string]string{"name": "Budi", "email": "budi@example.com", "whatsapp": "0812-3456-7890"}
 
@@ -30,7 +30,7 @@ func TestUsersCanBeManaged(t *testing.T) {
 }
 
 func TestUsersArePaginatedByPageLimit(t *testing.T) {
-	client := tests.Authenticated(t)
+	client := tests.SuperAdmin(t)
 	client.CreateMany(4, factories.User)
 
 	client.GetJSON("/api/v1/users?page_limit=2&page=2").
@@ -48,7 +48,7 @@ func TestUsersArePaginatedByPageLimit(t *testing.T) {
 }
 
 func TestUsersCanBeSearchedFilteredAndSorted(t *testing.T) {
-	client := tests.Authenticated(t)
+	client := tests.SuperAdmin(t)
 	client.Create(factories.User.State(factories.Named("Budi Santoso"), factories.Whatsapp("628111000111")))
 	client.Create(factories.User.State(factories.Named("Agus Salim"), factories.Whatsapp("628222000222"), factories.Unverified))
 

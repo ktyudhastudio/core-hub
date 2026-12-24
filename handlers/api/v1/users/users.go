@@ -1,6 +1,7 @@
 package users
 
 import (
+	"go.laravel.com/auth"
 	"go.laravel.com/model"
 	"go.laravel.com/routing"
 	"go.laravel.com/validation"
@@ -68,6 +69,10 @@ func (f *Filters) Rules() validation.Rules {
 }
 
 func Index(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("users read")); err != nil {
+		return web.Fail(err)
+	}
+
 	var filters Filters
 	if err := r.QueryInto(&filters); err != nil {
 		return web.Fail(err)
@@ -93,6 +98,10 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("users create")); err != nil {
+		return web.Fail(err)
+	}
+
 	var form NewUser
 	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
@@ -107,6 +116,10 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("users read")); err != nil {
+		return web.Fail(err)
+	}
+
 	loads, err := include.Parse(r.URL.Query().Get("include"), relations...)
 	if err != nil {
 		return web.Invalid("include", err.Error())
@@ -121,6 +134,10 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("users update")); err != nil {
+		return web.Fail(err)
+	}
+
 	user, err := usecases.From(r).Users.Find.Execute(r)
 	if err != nil {
 		return web.Fail(err)
@@ -139,6 +156,10 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
+	if err := auth.Authorize(r, models.HasPermission("users delete")); err != nil {
+		return web.Fail(err)
+	}
+
 	user, err := usecases.From(r).Users.Find.Execute(r)
 	if err != nil {
 		return web.Fail(err)

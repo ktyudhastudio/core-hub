@@ -6,7 +6,9 @@ import (
 	"testing"
 
 	"go.laravel.com/db"
+	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
+	"go.laravel.com/webtest"
 
 	"app/database/factories"
 	"app/models"
@@ -83,4 +85,58 @@ func TestRolePermissionsGrantAccess(t *testing.T) {
 
 	client.GetJSON("/api/v1/roles").AssertOK()
 	client.GetJSON("/api/v1/permissions").AssertStatus(http.StatusForbidden)
+}
+
+func TestEveryEndpointChecksItsPermission(t *testing.T) {
+	cases := []struct {
+		method, url, permission string
+	}{
+		{http.MethodGet, "/api/v1/users", "users read"},
+		{http.MethodGet, "/api/v1/dashboard", "dashboard read"},
+		{http.MethodGet, "/api/v1/whatsapp/chats", "whatsapp read"},
+		{http.MethodGet, "/api/v1/whatsapp/messages", "whatsapp read"},
+		{http.MethodGet, "/api/v1/whatsapp/broadcasts/abc", "whatsapp read"},
+		{http.MethodGet, "/api/v1/whatsapp/status", "whatsapp status"},
+		{http.MethodPost, "/api/v1/whatsapp/messages", "whatsapp send"},
+		{http.MethodPost, "/api/v1/whatsapp/media", "whatsapp send"},
+		{http.MethodPost, "/api/v1/whatsapp/broadcasts", "whatsapp broadcast"},
+		{http.MethodGet, "/api/v1/cloudflare-storage/files", "storage-files read"},
+		{http.MethodPost, "/api/v1/cloudflare-storage/files", "storage-files upload"},
+		{http.MethodGet, "/api/v1/cloudflare-storage/folders", "storage-folders read"},
+		{http.MethodPost, "/api/v1/cloudflare-storage/folders", "storage-folders create"},
+	}
+
+	for _, c := range cases {
+		t.Run(c.method+" "+c.url, func(t *testing.T) {
+			denied := tests.WithPermissions(t, "roles read")
+			call(denied, c.method, c.url).AssertStatus(http.StatusForbidden)
+		})
+	}
+}
+
+func call(client *laraveltest.Client, method, url string) *webtest.Response {
+	if method == http.MethodPost {
+		return client.PostJSON(url, map[string]any{})
+	}
+
+	return client.GetJSON(url)
+}
+
+func TestAPermissionOpensItsEndpoint(t *testing.T) {
+	tests.WithPermissions(t, "users read").GetJSON("/api/v1/users").AssertOK()
+	tests.WithPermissions(t, "users read").PostJSON("/api/v1/users", map[string]any{}).AssertStatus(http.StatusForbidden)
+}
+
+func TestMeListsRolesAndPermissions(t *testing.T) {
+	client := tests.WithPermissions(t, "users read", "whatsapp send")
+	client.GetJSON("/api/v1/auth/me").AssertOK().
+		AssertJSONPath("data.roles.0", "tester").
+		AssertJSONCount("data.permissions", 2).
+		AssertJSONPath("data.permissions.0", "users read").
+		AssertJSONPath("data.is_super_admin", false)
+
+	admin := tests.SuperAdmin(t)
+	admin.GetJSON("/api/v1/auth/me").AssertOK().
+		AssertJSONPath("data.roles.0", models.SuperAdminRole).
+		AssertJSONPath("data.is_super_admin", true)
 }
