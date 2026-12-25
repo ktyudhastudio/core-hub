@@ -18,7 +18,7 @@ var permissionNames = []string{
 	"roles read", "roles create", "roles update", "roles delete", "roles manage",
 	"permissions read", "permissions create", "permissions update", "permissions delete", "permissions manage",
 	"api-keys read", "api-keys create", "api-keys update", "api-keys delete",
-	"whatsapp send", "whatsapp broadcast", "whatsapp status",
+	"whatsapp read", "whatsapp send", "whatsapp broadcast", "whatsapp status",
 	"storage-files read", "storage-files upload", "storage-files replace", "storage-files delete",
 	"storage-folders read", "storage-folders create", "storage-folders rename", "storage-folders delete",
 	"dashboard read",

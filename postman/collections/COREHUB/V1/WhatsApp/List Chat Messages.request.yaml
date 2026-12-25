@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/chats/{{chat_jid}}/messages"
+method: GET
+queryParams:
+  - key: limit
+    value: "30"
+    description: "[int] maks 100"
+    disabled: true
+  - key: before
+    value: ""
+    description: "[string] isi dengan next_before halaman sebelumnya"
+    disabled: true
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test("messages and next_before", () => {
+        pm.expect(body.data).to.be.an("array");
+        pm.expect(body).to.have.property("next_before");
+      });
+    language: text/javascript
+settings: {}
+order: 5000

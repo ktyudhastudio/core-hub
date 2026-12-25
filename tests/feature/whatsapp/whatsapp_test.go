@@ -2,6 +2,7 @@ package whatsapp_test
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/url"
 	"testing"
@@ -15,9 +16,22 @@ import (
 
 // fakeProvider stands in for the WhatsApp provider, so these tests never depend on which one is used.
 type fakeProvider struct {
-	texts  []string
-	media  []whatsapp.Media
-	failed error
+	texts    []string
+	media    []whatsapp.Media
+	failed   error
+	chats    whatsapp.Chats
+	messages whatsapp.ChatMessages
+	asked    string
+}
+
+func (f *fakeProvider) ListChats(_ context.Context, search string, page, limit int) (whatsapp.Chats, error) {
+	f.asked = fmt.Sprintf("%s|%d|%d", search, page, limit)
+	return f.chats, f.failed
+}
+
+func (f *fakeProvider) ListMessages(_ context.Context, jid string, limit int, before string) (whatsapp.ChatMessages, error) {
+	f.asked = fmt.Sprintf("%s|%d|%s", jid, limit, before)
+	return f.messages, f.failed
 }
 
 func (f *fakeProvider) SendText(_ context.Context, to, text string) error {
@@ -134,4 +148,68 @@ func TestDashboardCountsTheApp(t *testing.T) {
 	client.GetJSON("/api/v1/dashboard").AssertOK().
 		AssertJSONPath("data.totals.users", 1).
 		AssertJSONPath("data.whatsapp.connected", true)
+}
+
+func TestChatsAreListedWithPagination(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	text := "halo"
+	provider := &fakeProvider{chats: whatsapp.Chats{Total: 45, Items: []whatsapp.Chat{
+		{JID: "628@s.whatsapp.net", UnreadCount: 2, LastMessage: &whatsapp.LastMessage{ID: "m1", FromMe: true, Type: "text", Text: &text}},
+		{JID: "120@g.us", IsGroup: true},
+	}}}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.GetJSON("/api/v1/whatsapp/chats?search=bud&page=2&page_limit=20").
+		AssertOK().
+		AssertJSONPath("data.0.jid", "628@s.whatsapp.net").
+		AssertJSONPath("data.0.unread_count", 2).
+		AssertJSONPath("data.0.last_message.from_me", true).
+		AssertJSONPath("data.0.last_message.text", "halo").
+		AssertJSONPath("data.1.is_group", true).
+		AssertJSONPath("data.1.last_message", nil).
+		AssertJSONPath("pagination.total", 45).
+		AssertJSONPath("pagination.current_page", 2).
+		AssertJSONPath("pagination.per_page", 20).
+		AssertJSONPath("pagination.last_page", 3)
+
+	if provider.asked != "bud|2|20" {
+		t.Fatalf("asked = %q", provider.asked)
+	}
+}
+
+func TestMessagesCarryTheNextCursor(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	next := "m1"
+	provider := &fakeProvider{messages: whatsapp.ChatMessages{NextBefore: &next, Items: []whatsapp.ChatMessage{
+		{ID: "m2", JID: "628@s.whatsapp.net", Type: "text"},
+	}}}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.GetJSON("/api/v1/whatsapp/chats/628@s.whatsapp.net/messages?limit=5&before=m9").
+		AssertOK().
+		AssertJSONPath("data.0.id", "m2").
+		AssertJSONPath("next_before", "m1")
+
+	if provider.asked != "628@s.whatsapp.net|5|m9" {
+		t.Fatalf("asked = %q", provider.asked)
+	}
+
+	provider.messages.NextBefore = nil
+	client.GetJSON("/api/v1/whatsapp/chats/628@s.whatsapp.net/messages").AssertOK().AssertJSONPath("next_before", nil)
+}
+
+func TestChatsNeedTheReadPermission(t *testing.T) {
+	client := tests.WithPermissions(t, "whatsapp send")
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(&fakeProvider{}, 0)
+
+	client.GetJSON("/api/v1/whatsapp/chats").AssertStatus(http.StatusForbidden)
+	client.GetJSON("/api/v1/whatsapp/chats/628@s.whatsapp.net/messages").AssertStatus(http.StatusForbidden)
+}
+
+func TestChatsAnswerBadGatewayWhenTheProviderIsDown(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(&fakeProvider{failed: whatsapp.ErrUnavailable}, 0)
+
+	client.GetJSON("/api/v1/whatsapp/chats").AssertStatus(http.StatusBadGateway)
+	client.GetJSON("/api/v1/whatsapp/chats/628@s.whatsapp.net/messages").AssertStatus(http.StatusBadGateway)
 }

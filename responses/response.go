@@ -105,3 +105,12 @@ func pathOf(link string) string {
 func Accepted(message string) *web.Response {
 	return web.JSON(map[string]string{"status": "success", "message": message}).WithStatus(http.StatusAccepted)
 }
+
+// WithNextBefore answers a page of items read newest first; next_before is the cursor for older ones, null at the end.
+func WithNextBefore(data any, nextBefore *string) *web.Response {
+	return web.JSON(struct {
+		Status     string  `json:"status"`
+		Data       any     `json:"data"`
+		NextBefore *string `json:"next_before"`
+	}{Status: "success", Data: data, NextBefore: nextBefore})
+}
