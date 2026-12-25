@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/chats"
+method: GET
+queryParams:
+  - key: search
+    value: ""
+    description: "[string] nama, jid, atau teks pesan terakhir"
+    disabled: true
+  - key: page
+    value: "1"
+    description: "[int] halaman"
+    disabled: true
+  - key: page_limit
+    value: "20"
+    description: "[int] jumlah per halaman, maks 100"
+    disabled: true
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test("chats and pagination", () => {
+        pm.expect(body.data).to.be.an("array");
+        pm.expect(body.pagination.total).to.be.a("number");
+      });
+      if (body.data.length) pm.environment.set("chat_jid", body.data[0].jid);
+    language: text/javascript
+settings: {}
+order: 4000

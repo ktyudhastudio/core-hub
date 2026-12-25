@@ -851,6 +851,42 @@ paths:
         '403': *id002
       security:
       - bearerAuth: []
+  /v1/whatsapp/chats:
+    get:
+      tags:
+      - WhatsApp
+      summary: Daftar chat dari WhatsApp (tanpa disimpan; permission whatsapp read)
+      parameters:
+      - {name: search, in: query, schema: {type: string}}
+      - {name: page, in: query, schema: {type: integer}}
+      - {name: page_limit, in: query, schema: {type: integer}}
+      responses:
+        '200':
+          description: 'data [{jid,name,is_group,unread_count,last_message|null,updated_at}] + pagination'
+        '401': *id001
+        '403': *id002
+        '502':
+          description: Provider tidak terjangkau atau chat store tidak tersedia
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chats/{jid}/messages:
+    get:
+      tags:
+      - WhatsApp
+      summary: Pesan satu chat, terbaru dulu (permission whatsapp read)
+      parameters:
+      - {name: jid, in: path, required: true, schema: {type: string}}
+      - {name: limit, in: query, schema: {type: integer}}
+      - {name: before, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: 'data [{id,jid,from_me,sender_jid,push_name,type,text,caption,file_name,mimetype,status,timestamp,quoted_id}] + next_before (string|null, sibling of data)'
+        '401': *id001
+        '403': *id002
+        '502':
+          description: Provider tidak terjangkau atau chat store tidak tersedia
+      security:
+      - bearerAuth: []
   /v1/whatsapp/status:
     get:
       tags:

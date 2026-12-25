@@ -10,6 +10,7 @@ import (
 	"mime"
 	"net/url"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -67,6 +68,95 @@ func (b Baileys) Status(ctx context.Context) (whatsapp.Status, error) {
 	return whatsapp.Status{Connected: body.Data.Connected}, nil
 }
 
+type chatJSON struct {
+	JID         string  `json:"jid"`
+	Name        *string `json:"name"`
+	IsGroup     bool    `json:"isGroup"`
+	UnreadCount int     `json:"unreadCount"`
+	LastMessage *struct {
+		ID        string    `json:"id"`
+		FromMe    bool      `json:"fromMe"`
+		Type      string    `json:"type"`
+		Text      *string   `json:"text"`
+		FileName  *string   `json:"fileName"`
+		Status    *string   `json:"status"`
+		Timestamp time.Time `json:"timestamp"`
+	} `json:"lastMessage"`
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+func (b Baileys) ListChats(ctx context.Context, search string, page, limit int) (whatsapp.Chats, error) {
+	query := url.Values{"page": {strconv.Itoa(page)}, "limit": {strconv.Itoa(limit)}}
+	if search != "" {
+		query.Set("search", search)
+	}
+
+	res, err := b.request().Get(ctx, "/api/v1/chats?"+query.Encode())
+	if err != nil {
+		return whatsapp.Chats{}, describe(err)
+	}
+
+	var body struct {
+		Data  []chatJSON `json:"data"`
+		Total int        `json:"total"`
+	}
+	if err := json.Unmarshal(res.Body, &body); err != nil {
+		return whatsapp.Chats{}, fmt.Errorf("read whatsapp chats: %w", err)
+	}
+
+	chats := whatsapp.Chats{Items: make([]whatsapp.Chat, len(body.Data)), Total: body.Total}
+	for i, c := range body.Data {
+		chats.Items[i] = whatsapp.Chat{JID: c.JID, Name: c.Name, IsGroup: c.IsGroup, UnreadCount: c.UnreadCount, UpdatedAt: c.UpdatedAt}
+		if m := c.LastMessage; m != nil {
+			chats.Items[i].LastMessage = &whatsapp.LastMessage{ID: m.ID, FromMe: m.FromMe, Type: m.Type, Text: m.Text, FileName: m.FileName, Status: m.Status, Timestamp: m.Timestamp}
+		}
+	}
+
+	return chats, nil
+}
+
+func (b Baileys) ListMessages(ctx context.Context, chat string, limit int, before string) (whatsapp.ChatMessages, error) {
+	query := url.Values{"limit": {strconv.Itoa(limit)}}
+	if before != "" {
+		query.Set("before", before)
+	}
+
+	res, err := b.request().Get(ctx, "/api/v1/chats/"+url.PathEscape(chat)+"/messages?"+query.Encode())
+	if err != nil {
+		return whatsapp.ChatMessages{}, describe(err)
+	}
+
+	var body struct {
+		Data []struct {
+			ID        string    `json:"id"`
+			JID       string    `json:"jid"`
+			FromMe    bool      `json:"fromMe"`
+			SenderJID *string   `json:"senderJid"`
+			PushName  *string   `json:"pushName"`
+			Type      string    `json:"type"`
+			Text      *string   `json:"text"`
+			Caption   *string   `json:"caption"`
+			FileName  *string   `json:"fileName"`
+			Mimetype  *string   `json:"mimetype"`
+			Status    *string   `json:"status"`
+			Timestamp time.Time `json:"timestamp"`
+			QuotedID  *string   `json:"quotedId"`
+		} `json:"data"`
+		NextBefore *string `json:"nextBefore"`
+	}
+	if err := json.Unmarshal(res.Body, &body); err != nil {
+		return whatsapp.ChatMessages{}, fmt.Errorf("read whatsapp messages: %w", err)
+	}
+
+	messages := whatsapp.ChatMessages{Items: make([]whatsapp.ChatMessage, len(body.Data)), NextBefore: body.NextBefore}
+	for i, m := range body.Data {
+		messages.Items[i] = whatsapp.ChatMessage{ID: m.ID, JID: m.JID, FromMe: m.FromMe, SenderJID: m.SenderJID, PushName: m.PushName, Type: m.Type,
+			Text: m.Text, Caption: m.Caption, FileName: m.FileName, Mimetype: m.Mimetype, Status: m.Status, Timestamp: m.Timestamp, QuotedID: m.QuotedID}
+	}
+
+	return messages, nil
+}
+
 func (b Baileys) request() *httpclient.Client {
 	return httpclient.BaseURL(b.URL).Timeout(2 * time.Minute).EnsureSuccessful()
 }
@@ -101,7 +191,7 @@ func describe(err error) error {
 
 	switch {
 	case errors.As(err, &status) && status.Response.Status == 503:
-		return fmt.Errorf("%w: not connected to WhatsApp", whatsapp.ErrUnavailable)
+		return fmt.Errorf("%w: not connected to WhatsApp or its chat store is unavailable", whatsapp.ErrUnavailable)
 	case errors.As(err, &status):
 		return fmt.Errorf("whatsapp provider returned HTTP %d: %s", status.Response.Status, text.Truncate(status.Response.Text(), 200))
 	case errors.As(err, &conn):
