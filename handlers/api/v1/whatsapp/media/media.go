@@ -54,7 +54,7 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	media := whatsapp.Media{To: form.To, Name: form.File.Name, Data: data, Caption: form.Caption}
-	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, &models.CurrentUser(r).ID, media); err != nil {
+	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, media); err != nil {
 		return provider.Fail(err)
 	}
 

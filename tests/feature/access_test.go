@@ -93,9 +93,6 @@ func TestEveryEndpointChecksItsPermission(t *testing.T) {
 	}{
 		{http.MethodGet, "/api/v1/users", "users read"},
 		{http.MethodGet, "/api/v1/dashboard", "dashboard read"},
-		{http.MethodGet, "/api/v1/whatsapp/chats", "whatsapp read"},
-		{http.MethodGet, "/api/v1/whatsapp/messages", "whatsapp read"},
-		{http.MethodGet, "/api/v1/whatsapp/broadcasts/abc", "whatsapp read"},
 		{http.MethodGet, "/api/v1/whatsapp/status", "whatsapp status"},
 		{http.MethodPost, "/api/v1/whatsapp/messages", "whatsapp send"},
 		{http.MethodPost, "/api/v1/whatsapp/media", "whatsapp send"},

@@ -7,15 +7,13 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/queue"
+	"go.laravel.com/str"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
 	"app/jobs"
 	"app/models"
-	"app/responses"
-	whatsappresponse "app/responses/whatsapp"
-	"app/usecases"
 )
 
 type NewBroadcast struct {
@@ -43,36 +41,14 @@ func Store(r *web.Request) *web.Response {
 
 	recipients := unique(form.Recipients)
 
-	batchID, err := usecases.From(r).WhatsApp.CreateBroadcast.Execute(r, models.CurrentUser(r).ID, recipients, form.Message)
-	if err != nil {
-		return web.Fail(err)
-	}
+	batchID := str.UUID()
 
-	if _, err := queue.Dispatch(r, jobs.SendBroadcast{BatchID: batchID}); err != nil {
+	if _, err := queue.Dispatch(r, jobs.SendBroadcast{BatchID: batchID, Recipients: recipients, Message: form.Message}); err != nil {
 		return web.Fail(err)
 	}
 
 	return web.JSON(map[string]any{"status": "success", "data": map[string]any{"batch_id": batchID, "total": len(recipients)}}).
 		WithStatus(http.StatusAccepted)
-}
-
-// Show reports a broadcast's progress from the message log.
-func Show(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, models.HasPermission("whatsapp read")); err != nil {
-		return web.Fail(err)
-	}
-
-	batchID := r.PathValue("broadcast")
-
-	rows, err := usecases.From(r).WhatsApp.ShowBroadcast.Execute(r, batchID)
-	if err != nil {
-		return web.Fail(err)
-	}
-	if len(rows) == 0 {
-		return web.Abortf(http.StatusNotFound, "Broadcast not found.")
-	}
-
-	return responses.Success(whatsappresponse.NewBroadcast(batchID, rows))
 }
 
 func unique(values []string) []string {
