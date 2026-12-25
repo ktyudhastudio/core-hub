@@ -80,3 +80,13 @@ func TestNestedFolders(t *testing.T) {
 	client.GetJSON(base + "/arsip/2026").AssertOK()
 	client.DeleteJSON(base+"/arsip").AssertOK().AssertJSONPath("message", "Successfully.")
 }
+
+func TestUploadCanBeSignedForTheBucket(t *testing.T) {
+	client := newClient(t)
+
+	client.PostJSON("/api/v1/cloudflare-storage/uploads", map[string]string{"folder": "laporan", "extension": "webp"}).
+		AssertStatus(http.StatusOK)
+
+	client.PostJSON("/api/v1/cloudflare-storage/uploads", map[string]string{"name": "../x"}).
+		AssertStatus(http.StatusUnprocessableEntity)
+}

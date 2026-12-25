@@ -2,6 +2,8 @@ package files
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"path"
 	"time"
 
@@ -20,6 +22,10 @@ func (u Find) Execute(ctx context.Context, folder, name string) (File, error) {
 	key := u.KeyOf(folder, name)
 
 	meta, err := disk.Stat(ctx, key)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		// Through Cloudflare the first HEAD of a freshly uploaded object answers 403; the next one succeeds.
+		meta, err = disk.Stat(ctx, key)
+	}
 	if err != nil {
 		return File{}, err
 	}

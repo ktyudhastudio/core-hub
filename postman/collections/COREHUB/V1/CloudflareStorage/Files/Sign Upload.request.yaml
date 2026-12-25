@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/cloudflare-storage/uploads"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "folder": "{{cloudflareFolderName}}",
+      "extension": "png"
+    }
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      const { data } = pm.response.json();
+      if (data) {
+        pm.environment.set("cloudflareFileName", data.name);
+      }
+    language: text/javascript
+settings: {}
+order: 1500

@@ -15,19 +15,21 @@ type File struct {
 }
 
 type Usecases struct {
-	List    List
-	Find    Find
-	Store   Store
-	Replace Replace
-	Delete  Delete
+	List       List
+	Find       Find
+	Store      Store
+	Replace    Replace
+	SignUpload SignUpload
+	Delete     Delete
 }
 
 func New(access bucket.Access) Usecases {
 	return Usecases{
-		List:    List{access},
-		Find:    Find{access},
-		Store:   Store{access},
-		Replace: Replace{access},
-		Delete:  Delete{access},
+		List:       List{access},
+		Find:       Find{access},
+		Store:      Store{access},
+		Replace:    Replace{access},
+		SignUpload: SignUpload{access},
+		Delete:     Delete{access},
 	}
 }

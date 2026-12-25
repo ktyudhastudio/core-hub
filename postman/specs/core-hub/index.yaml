@@ -1973,6 +1973,57 @@ paths:
         '403': *id002
       security:
       - bearerAuth: []
+  /v1/cloudflare-storage/uploads:
+    post:
+      tags:
+      - Cloudflare Storage
+      summary: Presigned URL untuk upload langsung ke bucket
+      description: Klien mengirim file dengan method dan headers yang dikembalikan ke url
+        (tanpa token aplikasi). Isi name untuk menimpa file yang ada; kosong membuat
+        nama acak dengan extension.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                folder:
+                  type: string
+                name:
+                  type: string
+                extension:
+                  type: string
+                  example: webp
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      url:
+                        type: string
+                      method:
+                        type: string
+                        example: PUT
+                      headers:
+                        type: object
+                        additionalProperties:
+                          type: string
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Unprocessable Entity
+      security:
+      - bearerAuth: []
   /v1/cloudflare-storage/folders:
     get:
       tags:
