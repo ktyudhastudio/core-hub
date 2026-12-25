@@ -17,7 +17,7 @@ scripts:
   - type: afterResponse
     code: |-
       pm.test("status 202", () => pm.response.to.have.status(202));
-      pm.environment.set("batchId", pm.response.json().data.batch_id);
+      pm.test("batch id", () => pm.expect(pm.response.json().data.batch_id).to.be.a("string"));
     language: text/javascript
 settings: {}
 order: 6000

@@ -27,25 +27,9 @@ func createAccessTables(ctx context.Context) error {
 		return err
 	}
 
-	err = schema.Create(ctx, "user_has_roles", func(table *schema.Blueprint) {
+	return schema.Create(ctx, "user_has_roles", func(table *schema.Blueprint) {
 		table.ForeignID("user_id").Constrained().CascadeOnDelete()
 		table.ForeignID("role_id").Constrained().CascadeOnDelete()
 		table.Unique("user_id", "role_id")
-	})
-	if err != nil {
-		return err
-	}
-
-	return schema.Create(ctx, "whatsapp_messages", func(table *schema.Blueprint) {
-		table.ID()
-		table.ForeignID("user_id").Nullable().Constrained().NullOnDelete()
-		table.String("to").Index()
-		table.String("kind")
-		table.Text("body").Nullable()
-		table.String("file_name").Nullable()
-		table.String("status").Index()
-		table.Text("error").Nullable()
-		table.String("batch_id").Nullable().Index()
-		table.Timestamps()
 	})
 }
