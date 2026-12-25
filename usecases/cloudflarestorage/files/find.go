@@ -24,8 +24,11 @@ func (u Find) Execute(ctx context.Context, folder, name string) (File, error) {
 		return File{}, err
 	}
 
-	// The bucket may have no public URL; the file is still valid then.
-	url, _ := disk.URL(ctx, key)
+	// A private bucket answers AccessDenied to the plain URL, so sign one; fall back to the public URL.
+	url, err := disk.TemporaryURL(ctx, key, time.Hour)
+	if err != nil {
+		url, _ = disk.URL(ctx, key)
+	}
 
 	return File{
 		Folder:       folder,
