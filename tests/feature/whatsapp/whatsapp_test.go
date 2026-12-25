@@ -2,6 +2,8 @@ package whatsapp_test
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -22,6 +24,13 @@ type fakeProvider struct {
 	chats    whatsapp.Chats
 	messages whatsapp.ChatMessages
 	asked    string
+	forwards []whatsapp.Request
+	reply    whatsapp.Reply
+}
+
+func (f *fakeProvider) Forward(_ context.Context, req whatsapp.Request) (whatsapp.Reply, error) {
+	f.forwards = append(f.forwards, req)
+	return f.reply, f.failed
 }
 
 func (f *fakeProvider) ListChats(_ context.Context, search string, page, limit int) (whatsapp.Chats, error) {
@@ -213,3 +222,72 @@ func TestChatsAnswerBadGatewayWhenTheProviderIsDown(t *testing.T) {
 	client.GetJSON("/api/v1/whatsapp/chats").AssertStatus(http.StatusBadGateway)
 	client.GetJSON("/api/v1/whatsapp/chats/628@s.whatsapp.net/messages").AssertStatus(http.StatusBadGateway)
 }
+
+func TestGatewayForwardsMethodPathQueryAndBody(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	provider := &fakeProvider{reply: whatsapp.Reply{
+		Data:  json.RawMessage(`{"subject":"Tim","size":3}`),
+		Extra: map[string]json.RawMessage{"message": json.RawMessage(`"ok"`)},
+	}}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.PatchJSON("/api/v1/whatsapp/groups/123@g.us/subject?x=1", map[string]string{"subject": "Tim"}).
+		AssertOK().
+		AssertJSONPath("status", "success").
+		AssertJSONPath("data.subject", "Tim").
+		AssertJSONPath("message", "ok")
+
+	if len(provider.forwards) != 1 {
+		t.Fatalf("forwards = %v", provider.forwards)
+	}
+	got := provider.forwards[0]
+	if got.Method != "PATCH" || got.Path != "/groups/123@g.us/subject" || got.Query.Get("x") != "1" || string(got.Body) != `{"subject":"Tim"}` {
+		t.Fatalf("forwarded = %+v body=%s", got, got.Body)
+	}
+}
+
+func TestGatewayMapsProviderPathNames(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	provider := &fakeProvider{}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.Delete("/api/v1/whatsapp/broadcast-lists/123@broadcast").AssertOK()
+	client.GetJSON("/api/v1/whatsapp/connection").AssertOK().AssertJSONPath("status", "success")
+
+	if provider.forwards[0].Method != "DELETE" || provider.forwards[0].Path != "/broadcast/list/123@broadcast" || provider.forwards[1].Path != "/connection" {
+		t.Fatalf("forwards = %+v", provider.forwards)
+	}
+}
+
+func TestGatewayAnswers422WithTheProvidersMessage(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	provider := &fakeProvider{failed: &whatsapp.Rejected{Status: 400, Message: "jid is required"}}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.PostJSON("/api/v1/whatsapp/chat/read", map[string]string{}).
+		AssertStatus(http.StatusUnprocessableEntity).
+		AssertJSONPath("message", "jid is required")
+}
+
+func TestGatewayAnswers502WhenTheProviderIsUnavailable(t *testing.T) {
+	client := tests.SuperAdmin(t)
+	provider := &fakeProvider{failed: fmt.Errorf("%w: down", whatsapp.ErrUnavailable)}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.GetJSON("/api/v1/whatsapp/groups").AssertStatus(http.StatusBadGateway)
+}
+
+func TestGatewayDoesNotForwardWithoutPermission(t *testing.T) {
+	client := tests.WithPermissions(t, "whatsapp-groups read")
+	provider := &fakeProvider{}
+	usecases.From(client.Context()).WhatsApp = whatsapp.New(provider, 0)
+
+	client.GetJSON("/api/v1/whatsapp/groups").AssertOK()
+	client.PostJSON("/api/v1/whatsapp/groups", map[string]string{}).AssertStatus(http.StatusForbidden)
+
+	if len(provider.forwards) != 1 {
+		t.Fatalf("forwards = %+v", provider.forwards)
+	}
+}
+
+var _ = errors.New

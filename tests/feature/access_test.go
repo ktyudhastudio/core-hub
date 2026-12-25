@@ -99,6 +99,21 @@ func TestEveryEndpointChecksItsPermission(t *testing.T) {
 		{http.MethodPost, "/api/v1/whatsapp/messages", "whatsapp send"},
 		{http.MethodPost, "/api/v1/whatsapp/media", "whatsapp send"},
 		{http.MethodPost, "/api/v1/whatsapp/broadcasts", "whatsapp broadcast"},
+		{http.MethodPost, "/api/v1/whatsapp/messages/edit", "whatsapp send"},
+		{http.MethodPost, "/api/v1/whatsapp/media/sticker", "whatsapp send"},
+		{http.MethodPost, "/api/v1/whatsapp/social/react", "whatsapp send"},
+		{http.MethodPost, "/api/v1/whatsapp/chat/read", "whatsapp-chats manage"},
+		{http.MethodGet, "/api/v1/whatsapp/groups", "whatsapp-groups read"},
+		{http.MethodGet, "/api/v1/whatsapp/groups/123@g.us", "whatsapp-groups read"},
+		{http.MethodPost, "/api/v1/whatsapp/groups", "whatsapp-groups manage"},
+		{http.MethodPatch, "/api/v1/whatsapp/groups/123@g.us/subject", "whatsapp-groups manage"},
+		{http.MethodGet, "/api/v1/whatsapp/privacy/settings", "whatsapp-privacy read"},
+		{http.MethodPatch, "/api/v1/whatsapp/privacy/last-seen", "whatsapp-privacy manage"},
+		{http.MethodPost, "/api/v1/whatsapp/status-updates", "whatsapp broadcast"},
+		{http.MethodDelete, "/api/v1/whatsapp/broadcast-lists/123@broadcast", "whatsapp broadcast"},
+		{http.MethodPost, "/api/v1/whatsapp/calls/reject", "whatsapp-calls manage"},
+		{http.MethodGet, "/api/v1/whatsapp/connection", "whatsapp-connection manage"},
+		{http.MethodPost, "/api/v1/whatsapp/connection/logout", "whatsapp-connection manage"},
 		{http.MethodGet, "/api/v1/cloudflare-storage/files", "storage-files read"},
 		{http.MethodPost, "/api/v1/cloudflare-storage/files", "storage-files upload"},
 		{http.MethodGet, "/api/v1/cloudflare-storage/folders", "storage-folders read"},
@@ -113,8 +128,13 @@ func TestEveryEndpointChecksItsPermission(t *testing.T) {
 }
 
 func call(client *laraveltest.Client, method, url string) *webtest.Response {
-	if method == http.MethodPost {
+	switch method {
+	case http.MethodPost:
 		return client.PostJSON(url, map[string]any{})
+	case http.MethodPatch:
+		return client.PatchJSON(url, map[string]any{})
+	case http.MethodDelete:
+		return client.Delete(url)
 	}
 
 	return client.GetJSON(url)

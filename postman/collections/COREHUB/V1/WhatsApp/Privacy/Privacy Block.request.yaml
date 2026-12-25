@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/privacy/block"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {"jid": "123456789@g.us"}
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("not forbidden", () => pm.expect(pm.response.code).to.not.eql(403));
+    language: text/javascript
+settings: {}
+order: 1000

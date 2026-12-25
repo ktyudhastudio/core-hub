@@ -899,6 +899,1032 @@ paths:
         '403': *id002
       security:
       - bearerAuth: []
+  /v1/whatsapp/messages/delete:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /messages/delete (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/messages/edit:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /messages/edit (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/messages/poll:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /messages/poll (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media/image:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /media/image (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media/video:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /media/video (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media/audio:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /media/audio (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media/document:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /media/document (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/media/sticker:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /media/sticker (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/react:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/react (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/react/remove:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/react/remove (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/location:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/location (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/contact:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/contact (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/group-invite:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/group-invite (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/pin:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/pin (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/social/unpin:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /social/unpin (permission whatsapp send)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/read:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/read (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/archive:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/archive (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/mute:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/mute (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/pin:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/pin (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/delete:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/delete (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/presence:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/presence (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/chat/presence/subscribe:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /chat/presence/subscribe (permission whatsapp-chats manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /groups (permission whatsapp-groups read)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups (permission whatsapp-groups manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/join:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups/join (permission whatsapp-groups manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/invite-info/{code}:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /groups/invite-info/{code} (permission whatsapp-groups read)"
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /groups/{jid} (permission whatsapp-groups read)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/participants:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups/{jid}/participants (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/subject:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /groups/{jid}/subject (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/description:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /groups/{jid}/description (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/setting:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /groups/{jid}/setting (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/member-add-mode:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /groups/{jid}/member-add-mode (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/ephemeral:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /groups/{jid}/ephemeral (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/leave:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups/{jid}/leave (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/invite-link:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /groups/{jid}/invite-link (permission whatsapp-groups read)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/invite-link/revoke:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups/{jid}/invite-link/revoke (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/groups/{jid}/join-requests:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /groups/{jid}/join-requests (permission whatsapp-groups read)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /groups/{jid}/join-requests (permission whatsapp-groups manage)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/block:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /privacy/block (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/unblock:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /privacy/unblock (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/settings:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /privacy/settings (permission whatsapp-privacy read)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/blocklist:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /privacy/blocklist (permission whatsapp-privacy read)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/last-seen:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/last-seen (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/online:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/online (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/profile-picture:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/profile-picture (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/status:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/status (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/read-receipts:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/read-receipts (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/groups-add:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/groups-add (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/calls:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/calls (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/messages:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/messages (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/privacy/disappearing-mode:
+    patch:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys PATCH /privacy/disappearing-mode (permission whatsapp-privacy manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/status-updates:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /broadcast/status (permission whatsapp broadcast)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/broadcast-lists/send:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /broadcast/list/send (permission whatsapp broadcast)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/broadcast-lists/{jid}:
+    delete:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys DELETE /broadcast/list/{jid} (permission whatsapp broadcast)"
+      parameters:
+      - name: jid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/calls/reject:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /calls/reject (permission whatsapp-calls manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/connection:
+    get:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys GET /connection (permission whatsapp-connection manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/connection/pairing-code:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /connection/pairing-code (permission whatsapp-connection manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/connection/logout:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /connection/logout (permission whatsapp-connection manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/connection/reconnect:
+    post:
+      tags:
+      - WhatsApp
+      summary: "Diteruskan ke Baileys POST /connection/reconnect (permission whatsapp-connection manage)"
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Ditolak Baileys (pesan Baileys)
+        '502':
+          description: Baileys tidak terjangkau / belum terhubung
+      security:
+      - bearerAuth: []
   /v1/cloudflare-storage/files:
     get:
       tags:

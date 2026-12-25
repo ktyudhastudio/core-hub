@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/groups/invite-info/INVITECODE"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("not forbidden", () => pm.expect(pm.response.code).to.not.eql(403));
+    language: text/javascript
+settings: {}
+order: 4000

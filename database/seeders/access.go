@@ -19,6 +19,8 @@ var permissionNames = []string{
 	"permissions read", "permissions create", "permissions update", "permissions delete", "permissions manage",
 	"api-keys read", "api-keys create", "api-keys update", "api-keys delete",
 	"whatsapp read", "whatsapp send", "whatsapp broadcast", "whatsapp status",
+	"whatsapp-chats manage", "whatsapp-groups read", "whatsapp-groups manage", "whatsapp-privacy read", "whatsapp-privacy manage",
+	"whatsapp-connection manage", "whatsapp-calls manage",
 	"storage-files read", "storage-files upload", "storage-files replace", "storage-files delete",
 	"storage-folders read", "storage-folders create", "storage-folders rename", "storage-folders delete",
 	"dashboard read",
@@ -32,7 +34,7 @@ func isReadOnly(name string) bool {
 var rolePermissions = map[string]func(string) bool{
 	models.SuperAdminRole: func(string) bool { return true },
 	"admin": func(name string) bool {
-		return !strings.HasSuffix(name, " manage") && !strings.HasPrefix(name, "roles ") && !strings.HasPrefix(name, "permissions ")
+		return !strings.HasPrefix(name, "roles ") && !strings.HasPrefix(name, "permissions ")
 	},
 	"editor": func(name string) bool {
 		return isReadOnly(name) || slices.Contains([]string{"whatsapp send", "whatsapp broadcast", "storage-files upload", "storage-files replace", "storage-folders create"}, name)

@@ -34,6 +34,10 @@ func (o *outbox) ListMessages(context.Context, string, int, string) (whatsapp.Ch
 	return whatsapp.ChatMessages{}, nil
 }
 
+func (o *outbox) Forward(context.Context, whatsapp.Request) (whatsapp.Reply, error) {
+	return whatsapp.Reply{}, nil
+}
+
 func (o *outbox) Status(context.Context) (whatsapp.Status, error) {
 	return whatsapp.Status{Connected: true}, nil
 }
