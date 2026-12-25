@@ -10,3 +10,6 @@ values:
     type: secret
   - key: userWhatsapp
     value: "628123456789"
+  - key: webhookSecret
+    value: ""
+    type: secret

@@ -25,11 +25,16 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	messages, err := uc.Chats.MessageStats.Execute(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
 	// A provider that is down must not break the dashboard, so connected is then null.
 	var connected *bool
 	if status, err := uc.WhatsApp.Status.Execute(r); err == nil {
 		connected = &status.Connected
 	}
 
-	return responses.Success(dashboardresponse.New(result, connected))
+	return responses.Success(dashboardresponse.New(result, messages, connected))
 }

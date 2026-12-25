@@ -2,11 +2,9 @@ package chats
 
 import (
 	"go.laravel.com/auth"
-	"go.laravel.com/pagination"
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"app/handlers/api/v1/whatsapp/provider"
 	"app/models"
 	"app/responses"
 	whatsappresponse "app/responses/whatsapp"
@@ -23,10 +21,10 @@ func Index(r *web.Request) *web.Response {
 
 	page := paging.Page(r)
 
-	chats, err := usecases.From(r).WhatsApp.ListChats.Execute(r, r.URL.Query().Get("search"), page.Number, page.Size)
+	chats, err := usecases.From(r).Chats.ListChats.Execute(r, page, r.URL.Query().Get("search"))
 	if err != nil {
-		return provider.Fail(err)
+		return web.Fail(err)
 	}
 
-	return responses.Paginated(pagination.New(chats.Items, chats.Total, page), whatsappresponse.NewChat)
+	return responses.Paginated(chats, whatsappresponse.NewChat)
 }

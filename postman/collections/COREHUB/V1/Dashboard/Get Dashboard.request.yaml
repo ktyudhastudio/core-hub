@@ -14,6 +14,11 @@ scripts:
     code: |-
       pm.test("status 200", () => pm.response.to.have.status(200));
       pm.test("shape", () => pm.expect(pm.response.json().data.totals).to.have.property("users"));
+      pm.test("whatsapp message stats", () => {
+        const w = pm.response.json().data.whatsapp;
+        pm.expect(w).to.include.keys("connected", "messages_today", "messages_total", "incoming_today", "outgoing_today", "failed_total");
+        pm.expect(w.messages_per_day).to.have.length(14);
+      });
     language: text/javascript
 settings: {}
 order: 1000

@@ -6,10 +6,12 @@ import (
 
 	"app/handlers/api/v1/auth/tokens"
 	"app/handlers/api/v1/dashboard"
+	webhook "app/handlers/api/v1/webhooks/whatsapp"
 )
 
 func Register(route *routing.Router) {
 	authentication(route)
+	route.Post("/webhooks/whatsapp", webhook.Store)
 
 	route.Middleware(auth.Via(tokens.User)).Group(func(route *routing.Router) {
 		account(route)
