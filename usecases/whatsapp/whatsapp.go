@@ -79,6 +79,8 @@ type Repository interface {
 	SendText(ctx context.Context, to, text string) error
 	SendMedia(ctx context.Context, media Media) error
 	Status(ctx context.Context) (Status, error)
+	// Forward passes any other provider feature through as is; see Request.
+	Forward(ctx context.Context, req Request) (Reply, error)
 }
 
 type Usecases struct {
@@ -87,6 +89,7 @@ type Usecases struct {
 	Status           GetStatus
 	ListChats        ListChats
 	ListMessages     ListMessages
+	Forward          Forward
 	DeliverBroadcast DeliverBroadcast
 }
 
@@ -98,6 +101,7 @@ func New(repo Repository, pause time.Duration) Usecases {
 		Status:           GetStatus{Repo: repo},
 		ListChats:        ListChats{Repo: repo},
 		ListMessages:     ListMessages{Repo: repo},
+		Forward:          Forward{Repo: repo},
 		DeliverBroadcast: DeliverBroadcast{Repo: repo, Pause: pause},
 	}
 }

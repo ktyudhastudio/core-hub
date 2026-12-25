@@ -3,6 +3,7 @@
 package whatsapp
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -155,6 +156,53 @@ func (b Baileys) ListMessages(ctx context.Context, chat string, limit int, befor
 	}
 
 	return messages, nil
+}
+
+// Forward sends the call to Baileys as is. A 4xx comes back as *whatsapp.Rejected with Baileys' own message.
+func (b Baileys) Forward(ctx context.Context, req whatsapp.Request) (whatsapp.Reply, error) {
+	client := b.request()
+	if len(req.Body) > 0 {
+		client = client.Body(req.Body, req.ContentType)
+	}
+	if len(req.Query) > 0 {
+		client = client.Query(req.Query)
+	}
+
+	res, err := client.Send(ctx, req.Method, "/api/v1"+req.Path)
+	if err != nil {
+		var status *httpclient.StatusError
+		if errors.As(err, &status) && status.Response.Status >= 400 && status.Response.Status < 500 {
+			return whatsapp.Reply{}, &whatsapp.Rejected{Status: status.Response.Status, Message: rejection(status.Response.Body)}
+		}
+		return whatsapp.Reply{}, describe(err)
+	}
+
+	var body map[string]json.RawMessage
+	if err := json.Unmarshal(res.Body, &body); err != nil {
+		return whatsapp.Reply{}, fmt.Errorf("read whatsapp response: %w", err)
+	}
+
+	reply := whatsapp.Reply{Data: body["data"], Extra: map[string]json.RawMessage{}}
+	for key, value := range body {
+		if key != "data" && key != "success" && key != "status" {
+			reply.Extra[key] = value
+		}
+	}
+
+	return reply, nil
+}
+
+// rejection reads Baileys' error message ({success:false, message, error:{message}}).
+func rejection(body []byte) string {
+	var e struct {
+		Message string `json:"message"`
+		Error   struct {
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	_ = json.Unmarshal(body, &e)
+
+	return cmp.Or(e.Error.Message, e.Message, "invalid request")
 }
 
 func (b Baileys) request() *httpclient.Client {

@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":3152,"name":"editor","created_at":"2018-06-29T20:24:07.612Z","updated_at":"1947-04-29T22:53:58.956Z","permissions":[{"id":7941,"name":"users read","created_at":"2022-11-18T21:39:47.028Z","updated_at":"2011-04-04T12:44:49.053Z"},{"id":5940,"name":"users read","created_at":"2014-02-20T19:19:10.706Z","updated_at":"2025-05-19T09:19:31.492Z"}]},{"id":1907,"name":"editor","created_at":"1971-07-16T09:07:13.839Z","updated_at":"2016-10-24T11:39:04.856Z","permissions":[{"id":1675,"name":"users read","created_at":"2011-09-29T23:21:39.635Z","updated_at":"1954-06-01T22:56:54.106Z"},{"id":6267,"name":"users read","created_at":"1989-04-06T03:34:49.514Z","updated_at":"2005-07-15T17:04:07.974Z"}]}],"pagination":{"current_page":4117,"first_page_url":"string","from":344,"last_page":8985,"last_page_url":"string","next_page_url":"string","path":"string","per_page":3370,"prev_page_url":"string","to":8381,"total":8799}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":9458,"name":"editor","created_at":"1967-07-12T23:16:57.143Z","updated_at":"1961-06-15T08:19:35.316Z","permissions":[{"id":85,"name":"users read","created_at":"1981-04-16T17:57:41.827Z","updated_at":"1958-03-20T10:58:51.078Z"},{"id":1177,"name":"users read","created_at":"2022-04-22T11:44:51.110Z","updated_at":"1948-09-21T17:35:58.897Z"}]},{"id":4363,"name":"editor","created_at":"2019-03-28T03:40:10.266Z","updated_at":"1986-05-16T03:26:57.369Z","permissions":[{"id":7667,"name":"users read","created_at":"2009-03-02T17:53:20.849Z","updated_at":"1999-04-30T22:17:45.714Z"},{"id":9232,"name":"users read","created_at":"1997-09-27T00:25:10.870Z","updated_at":"1995-11-10T00:16:39.600Z"}]}],"pagination":{"current_page":7648,"first_page_url":"string","from":681,"last_page":1728,"last_page_url":"string","next_page_url":"string","path":"string","per_page":6099,"prev_page_url":"string","to":3821,"total":3174}}));
   }
 
   // @endpoint POST /api/v1/roles
@@ -48,12 +48,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"],"key_2":["string","string"],"key_3":["string","string"],"key_4":["string","string"]}}));
     }
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":2697,"name":"editor","created_at":"1978-12-28T19:52:54.696Z","updated_at":"1970-05-01T08:06:22.965Z","permissions":[{"id":7760,"name":"users read","created_at":"1982-09-18T18:39:15.578Z","updated_at":"1988-01-25T10:51:12.162Z"},{"id":4898,"name":"users read","created_at":"2007-05-17T09:57:30.614Z","updated_at":"2002-11-22T07:22:30.821Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":7574,"name":"editor","created_at":"1998-08-19T02:55:57.904Z","updated_at":"1950-05-07T15:17:45.432Z","permissions":[{"id":9640,"name":"users read","created_at":"2023-09-11T02:52:59.629Z","updated_at":"1955-06-26T10:48:12.932Z"},{"id":5194,"name":"users read","created_at":"2026-04-06T03:41:44.163Z","updated_at":"2003-10-14T09:09:05.209Z"}]}}));
   }
 
   // @endpoint GET /api/v1/roles/:role
@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":2697,"name":"editor","created_at":"1978-12-28T19:52:54.696Z","updated_at":"1970-05-01T08:06:22.965Z","permissions":[{"id":7760,"name":"users read","created_at":"1982-09-18T18:39:15.578Z","updated_at":"1988-01-25T10:51:12.162Z"},{"id":4898,"name":"users read","created_at":"2007-05-17T09:57:30.614Z","updated_at":"2002-11-22T07:22:30.821Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":7574,"name":"editor","created_at":"1998-08-19T02:55:57.904Z","updated_at":"1950-05-07T15:17:45.432Z","permissions":[{"id":9640,"name":"users read","created_at":"2023-09-11T02:52:59.629Z","updated_at":"1955-06-26T10:48:12.932Z"},{"id":5194,"name":"users read","created_at":"2026-04-06T03:41:44.163Z","updated_at":"2003-10-14T09:09:05.209Z"}]}}));
   }
 
   // @endpoint PUT /api/v1/roles/:role
@@ -113,7 +113,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":2697,"name":"editor","created_at":"1978-12-28T19:52:54.696Z","updated_at":"1970-05-01T08:06:22.965Z","permissions":[{"id":7760,"name":"users read","created_at":"1982-09-18T18:39:15.578Z","updated_at":"1988-01-25T10:51:12.162Z"},{"id":4898,"name":"users read","created_at":"2007-05-17T09:57:30.614Z","updated_at":"2002-11-22T07:22:30.821Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":7574,"name":"editor","created_at":"1998-08-19T02:55:57.904Z","updated_at":"1950-05-07T15:17:45.432Z","permissions":[{"id":9640,"name":"users read","created_at":"2023-09-11T02:52:59.629Z","updated_at":"1955-06-26T10:48:12.932Z"},{"id":5194,"name":"users read","created_at":"2026-04-06T03:41:44.163Z","updated_at":"2003-10-14T09:09:05.209Z"}]}}));
   }
 
   // @endpoint DELETE /api/v1/roles/:role
@@ -173,7 +173,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":2697,"name":"editor","created_at":"1978-12-28T19:52:54.696Z","updated_at":"1970-05-01T08:06:22.965Z","permissions":[{"id":7760,"name":"users read","created_at":"1982-09-18T18:39:15.578Z","updated_at":"1988-01-25T10:51:12.162Z"},{"id":4898,"name":"users read","created_at":"2007-05-17T09:57:30.614Z","updated_at":"2002-11-22T07:22:30.821Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":7574,"name":"editor","created_at":"1998-08-19T02:55:57.904Z","updated_at":"1950-05-07T15:17:45.432Z","permissions":[{"id":9640,"name":"users read","created_at":"2023-09-11T02:52:59.629Z","updated_at":"1955-06-26T10:48:12.932Z"},{"id":5194,"name":"users read","created_at":"2026-04-06T03:41:44.163Z","updated_at":"2003-10-14T09:09:05.209Z"}]}}));
   }
 
   // @endpoint GET /api/v1/permissions
@@ -194,7 +194,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":2431,"name":"users read","created_at":"1959-09-25T21:30:09.999Z","updated_at":"2008-08-10T07:57:55.625Z"},{"id":5257,"name":"users read","created_at":"2022-01-20T21:34:13.145Z","updated_at":"1973-02-20T04:23:47.908Z"}],"pagination":{"current_page":7693,"first_page_url":"string","from":2657,"last_page":1979,"last_page_url":"string","next_page_url":"string","path":"string","per_page":6941,"prev_page_url":"string","to":2125,"total":5242}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":4025,"name":"users read","created_at":"1967-03-28T03:49:52.382Z","updated_at":"1970-06-12T17:04:51.698Z"},{"id":5104,"name":"users read","created_at":"1997-04-10T02:01:59.951Z","updated_at":"2021-03-31T12:15:13.180Z"}],"pagination":{"current_page":9059,"first_page_url":"string","from":8319,"last_page":3071,"last_page_url":"string","next_page_url":"string","path":"string","per_page":3388,"prev_page_url":"string","to":3288,"total":967}}));
   }
 
   // @endpoint POST /api/v1/permissions
@@ -221,7 +221,7 @@ const server = http.createServer((req, res) => {
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":1778,"name":"users read","created_at":"2011-01-27T12:34:08.020Z","updated_at":"1998-03-04T00:05:26.525Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":8066,"name":"users read","created_at":"2007-02-17T02:59:48.929Z","updated_at":"2004-02-05T09:19:06.010Z"}}));
   }
 
   // @endpoint GET /api/v1/permissions/:permission
@@ -248,7 +248,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":1778,"name":"users read","created_at":"2011-01-27T12:34:08.020Z","updated_at":"1998-03-04T00:05:26.525Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":8066,"name":"users read","created_at":"2007-02-17T02:59:48.929Z","updated_at":"2004-02-05T09:19:06.010Z"}}));
   }
 
   // @endpoint PUT /api/v1/permissions/:permission
@@ -281,7 +281,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":1778,"name":"users read","created_at":"2011-01-27T12:34:08.020Z","updated_at":"1998-03-04T00:05:26.525Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":8066,"name":"users read","created_at":"2007-02-17T02:59:48.929Z","updated_at":"2004-02-05T09:19:06.010Z"}}));
   }
 
   // @endpoint DELETE /api/v1/permissions/:permission
@@ -329,7 +329,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":2006,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1990-04-16T01:04:10.955Z","created_at":"2020-08-23T02:41:11.665Z","updated_at":"1950-04-07T08:37:33.066Z","roles":[{"id":5396,"name":"editor","created_at":"1996-08-05T05:10:36.705Z","updated_at":"1963-11-15T06:28:05.286Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":1734,"name":"editor","created_at":"1984-09-23T02:27:02.781Z","updated_at":"2007-11-23T09:39:24.068Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]},{"id":5064,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2023-06-02T13:39:19.289Z","created_at":"2009-06-08T13:16:31.118Z","updated_at":"1972-09-07T20:32:14.689Z","roles":[{"id":1118,"name":"editor","created_at":"1947-12-25T03:24:22.786Z","updated_at":"1990-06-14T11:05:42.577Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":7219,"name":"editor","created_at":"1987-11-16T19:33:40.557Z","updated_at":"2021-05-25T20:20:57.396Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]}],"pagination":{"current_page":6975,"first_page_url":"string","from":8533,"last_page":4265,"last_page_url":"string","next_page_url":"string","path":"string","per_page":6436,"prev_page_url":"string","to":1009,"total":944}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":3717,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2021-11-17T14:06:07.408Z","created_at":"2022-12-25T21:55:32.919Z","updated_at":"1959-09-07T04:14:30.437Z","roles":[{"id":1684,"name":"editor","created_at":"1996-07-23T11:19:40.761Z","updated_at":"1999-11-19T07:05:50.564Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":2091,"name":"editor","created_at":"1951-09-26T12:10:08.293Z","updated_at":"2025-09-22T19:17:19.067Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]},{"id":4769,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1983-04-15T09:23:21.738Z","created_at":"1980-02-08T20:45:00.409Z","updated_at":"2019-06-07T13:18:57.058Z","roles":[{"id":1218,"name":"editor","created_at":"2019-01-22T18:02:15.410Z","updated_at":"2026-09-29T16:12:58.860Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":9398,"name":"editor","created_at":"2012-04-14T01:40:46.491Z","updated_at":"2011-07-02T15:51:42.312Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]}],"pagination":{"current_page":9545,"first_page_url":"string","from":5015,"last_page":838,"last_page_url":"string","next_page_url":"string","path":"string","per_page":1031,"prev_page_url":"string","to":9112,"total":6163}}));
   }
 
   // @endpoint POST /api/v1/users
@@ -356,7 +356,7 @@ const server = http.createServer((req, res) => {
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9349,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2025-09-20T16:34:47.537Z","created_at":"1980-07-04T03:57:12.684Z","updated_at":"2020-11-16T01:08:49.941Z","roles":[{"id":4871,"name":"editor","created_at":"2015-09-21T05:21:37.125Z","updated_at":"1970-05-02T06:47:50.406Z","permissions":[{"id":2354,"name":"users read","created_at":"1991-04-04T19:56:55.198Z","updated_at":"2000-12-30T10:37:11.984Z"},{"id":6886,"name":"users read","created_at":"2008-09-10T18:00:44.169Z","updated_at":"1988-05-14T22:12:07.104Z"}]},{"id":1905,"name":"editor","created_at":"2009-12-12T02:54:14.389Z","updated_at":"1985-08-11T16:41:14.868Z","permissions":[{"id":986,"name":"users read","created_at":"2004-09-08T07:49:21.663Z","updated_at":"1956-07-17T00:08:56.866Z"},{"id":2789,"name":"users read","created_at":"1952-09-15T08:20:28.876Z","updated_at":"1963-11-23T18:45:21.838Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":9992,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2010-09-11T01:38:24.979Z","created_at":"2000-06-28T11:31:55.172Z","updated_at":"1988-01-21T16:37:08.903Z","roles":[{"id":5113,"name":"editor","created_at":"2003-10-19T15:53:49.715Z","updated_at":"2021-04-01T01:14:45.505Z","permissions":[{"id":4698,"name":"users read","created_at":"1966-05-23T20:27:30.247Z","updated_at":"1970-11-15T12:57:06.562Z"},{"id":6880,"name":"users read","created_at":"1967-06-24T18:35:10.931Z","updated_at":"2014-01-02T11:01:39.708Z"}]},{"id":3828,"name":"editor","created_at":"2020-08-05T14:33:14.359Z","updated_at":"1998-03-21T04:01:42.672Z","permissions":[{"id":9908,"name":"users read","created_at":"1966-03-27T03:57:03.611Z","updated_at":"1966-04-10T08:05:22.481Z"},{"id":82,"name":"users read","created_at":"1960-12-16T13:07:02.347Z","updated_at":"1983-01-12T08:09:20.142Z"}]}]}}));
   }
 
   // @endpoint GET /api/v1/users/:user
@@ -383,7 +383,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9349,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2025-09-20T16:34:47.537Z","created_at":"1980-07-04T03:57:12.684Z","updated_at":"2020-11-16T01:08:49.941Z","roles":[{"id":4871,"name":"editor","created_at":"2015-09-21T05:21:37.125Z","updated_at":"1970-05-02T06:47:50.406Z","permissions":[{"id":2354,"name":"users read","created_at":"1991-04-04T19:56:55.198Z","updated_at":"2000-12-30T10:37:11.984Z"},{"id":6886,"name":"users read","created_at":"2008-09-10T18:00:44.169Z","updated_at":"1988-05-14T22:12:07.104Z"}]},{"id":1905,"name":"editor","created_at":"2009-12-12T02:54:14.389Z","updated_at":"1985-08-11T16:41:14.868Z","permissions":[{"id":986,"name":"users read","created_at":"2004-09-08T07:49:21.663Z","updated_at":"1956-07-17T00:08:56.866Z"},{"id":2789,"name":"users read","created_at":"1952-09-15T08:20:28.876Z","updated_at":"1963-11-23T18:45:21.838Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":9992,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2010-09-11T01:38:24.979Z","created_at":"2000-06-28T11:31:55.172Z","updated_at":"1988-01-21T16:37:08.903Z","roles":[{"id":5113,"name":"editor","created_at":"2003-10-19T15:53:49.715Z","updated_at":"2021-04-01T01:14:45.505Z","permissions":[{"id":4698,"name":"users read","created_at":"1966-05-23T20:27:30.247Z","updated_at":"1970-11-15T12:57:06.562Z"},{"id":6880,"name":"users read","created_at":"1967-06-24T18:35:10.931Z","updated_at":"2014-01-02T11:01:39.708Z"}]},{"id":3828,"name":"editor","created_at":"2020-08-05T14:33:14.359Z","updated_at":"1998-03-21T04:01:42.672Z","permissions":[{"id":9908,"name":"users read","created_at":"1966-03-27T03:57:03.611Z","updated_at":"1966-04-10T08:05:22.481Z"},{"id":82,"name":"users read","created_at":"1960-12-16T13:07:02.347Z","updated_at":"1983-01-12T08:09:20.142Z"}]}]}}));
   }
 
   // @endpoint PUT /api/v1/users/:user
@@ -416,7 +416,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9349,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2025-09-20T16:34:47.537Z","created_at":"1980-07-04T03:57:12.684Z","updated_at":"2020-11-16T01:08:49.941Z","roles":[{"id":4871,"name":"editor","created_at":"2015-09-21T05:21:37.125Z","updated_at":"1970-05-02T06:47:50.406Z","permissions":[{"id":2354,"name":"users read","created_at":"1991-04-04T19:56:55.198Z","updated_at":"2000-12-30T10:37:11.984Z"},{"id":6886,"name":"users read","created_at":"2008-09-10T18:00:44.169Z","updated_at":"1988-05-14T22:12:07.104Z"}]},{"id":1905,"name":"editor","created_at":"2009-12-12T02:54:14.389Z","updated_at":"1985-08-11T16:41:14.868Z","permissions":[{"id":986,"name":"users read","created_at":"2004-09-08T07:49:21.663Z","updated_at":"1956-07-17T00:08:56.866Z"},{"id":2789,"name":"users read","created_at":"1952-09-15T08:20:28.876Z","updated_at":"1963-11-23T18:45:21.838Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":9992,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2010-09-11T01:38:24.979Z","created_at":"2000-06-28T11:31:55.172Z","updated_at":"1988-01-21T16:37:08.903Z","roles":[{"id":5113,"name":"editor","created_at":"2003-10-19T15:53:49.715Z","updated_at":"2021-04-01T01:14:45.505Z","permissions":[{"id":4698,"name":"users read","created_at":"1966-05-23T20:27:30.247Z","updated_at":"1970-11-15T12:57:06.562Z"},{"id":6880,"name":"users read","created_at":"1967-06-24T18:35:10.931Z","updated_at":"2014-01-02T11:01:39.708Z"}]},{"id":3828,"name":"editor","created_at":"2020-08-05T14:33:14.359Z","updated_at":"1998-03-21T04:01:42.672Z","permissions":[{"id":9908,"name":"users read","created_at":"1966-03-27T03:57:03.611Z","updated_at":"1966-04-10T08:05:22.481Z"},{"id":82,"name":"users read","created_at":"1960-12-16T13:07:02.347Z","updated_at":"1983-01-12T08:09:20.142Z"}]}]}}));
   }
 
   // @endpoint DELETE /api/v1/users/:user
@@ -476,7 +476,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9349,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2025-09-20T16:34:47.537Z","created_at":"1980-07-04T03:57:12.684Z","updated_at":"2020-11-16T01:08:49.941Z","roles":[{"id":4871,"name":"editor","created_at":"2015-09-21T05:21:37.125Z","updated_at":"1970-05-02T06:47:50.406Z","permissions":[{"id":2354,"name":"users read","created_at":"1991-04-04T19:56:55.198Z","updated_at":"2000-12-30T10:37:11.984Z"},{"id":6886,"name":"users read","created_at":"2008-09-10T18:00:44.169Z","updated_at":"1988-05-14T22:12:07.104Z"}]},{"id":1905,"name":"editor","created_at":"2009-12-12T02:54:14.389Z","updated_at":"1985-08-11T16:41:14.868Z","permissions":[{"id":986,"name":"users read","created_at":"2004-09-08T07:49:21.663Z","updated_at":"1956-07-17T00:08:56.866Z"},{"id":2789,"name":"users read","created_at":"1952-09-15T08:20:28.876Z","updated_at":"1963-11-23T18:45:21.838Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":9992,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2010-09-11T01:38:24.979Z","created_at":"2000-06-28T11:31:55.172Z","updated_at":"1988-01-21T16:37:08.903Z","roles":[{"id":5113,"name":"editor","created_at":"2003-10-19T15:53:49.715Z","updated_at":"2021-04-01T01:14:45.505Z","permissions":[{"id":4698,"name":"users read","created_at":"1966-05-23T20:27:30.247Z","updated_at":"1970-11-15T12:57:06.562Z"},{"id":6880,"name":"users read","created_at":"1967-06-24T18:35:10.931Z","updated_at":"2014-01-02T11:01:39.708Z"}]},{"id":3828,"name":"editor","created_at":"2020-08-05T14:33:14.359Z","updated_at":"1998-03-21T04:01:42.672Z","permissions":[{"id":9908,"name":"users read","created_at":"1966-03-27T03:57:03.611Z","updated_at":"1966-04-10T08:05:22.481Z"},{"id":82,"name":"users read","created_at":"1960-12-16T13:07:02.347Z","updated_at":"1983-01-12T08:09:20.142Z"}]}]}}));
   }
 
   // @endpoint POST /api/v1/auth/register
@@ -752,6 +752,105 @@ const server = http.createServer((req, res) => {
     return res.end("");
   }
 
+  // @endpoint POST /api/v1/whatsapp/messages/delete
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/messages/delete') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/messages/edit
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/messages/edit') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/messages/poll
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/messages/poll') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
   // @endpoint POST /api/v1/whatsapp/broadcasts
   if (req.method === 'POST' && pathname === '/api/v1/whatsapp/broadcasts') {
     const requestedStatusCode = req.headers['x-mock-response-code'];
@@ -790,6 +889,171 @@ const server = http.createServer((req, res) => {
     }
 
     // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/media/image
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/media/image') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/media/video
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/media/video') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/media/audio
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/media/audio') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/media/document
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/media/document') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/media/sticker
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/media/sticker') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
     res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
@@ -865,6 +1129,1689 @@ const server = http.createServer((req, res) => {
     }
 
     // "OK" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/react
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/react') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/react/remove
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/react/remove') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/location
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/location') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/contact
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/contact') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/group-invite
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/group-invite') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/pin
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/pin') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/social/unpin
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/social/unpin') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/read
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/read') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/archive
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/archive') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/mute
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/mute') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/pin
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/pin') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/delete
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/delete') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/presence
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/presence') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/chat/presence/subscribe
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/chat/presence/subscribe') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/groups
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/groups') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/groups') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups/join
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/groups/join') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/groups/invite-info/:code
+  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/groups\/invite-info\/([^/]+)$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/groups/:jid
+  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups/:jid/participants
+  if (req.method === 'POST' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/participants$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/groups/:jid/subject
+  if (req.method === 'PATCH' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/subject$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/groups/:jid/description
+  if (req.method === 'PATCH' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/description$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/groups/:jid/setting
+  if (req.method === 'PATCH' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/setting$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/groups/:jid/member-add-mode
+  if (req.method === 'PATCH' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/member-add-mode$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/groups/:jid/ephemeral
+  if (req.method === 'PATCH' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/ephemeral$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups/:jid/leave
+  if (req.method === 'POST' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/leave$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/groups/:jid/invite-link
+  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/invite-link$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups/:jid/invite-link/revoke
+  if (req.method === 'POST' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/invite-link\/revoke$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/groups/:jid/join-requests
+  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/join-requests$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/groups/:jid/join-requests
+  if (req.method === 'POST' && /^\/api\/v1\/whatsapp\/groups\/([^/]+)\/join-requests$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/privacy/block
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/privacy/block') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/privacy/unblock
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/privacy/unblock') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/privacy/settings
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/privacy/settings') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/privacy/blocklist
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/privacy/blocklist') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/last-seen
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/last-seen') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/online
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/online') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/profile-picture
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/profile-picture') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/status
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/status') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/read-receipts
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/read-receipts') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/groups-add
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/groups-add') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/calls
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/calls') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/messages
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/messages') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint PATCH /api/v1/whatsapp/privacy/disappearing-mode
+  if (req.method === 'PATCH' && pathname === '/api/v1/whatsapp/privacy/disappearing-mode') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/status-updates
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/status-updates') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/broadcast-lists/send
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/broadcast-lists/send') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint DELETE /api/v1/whatsapp/broadcast-lists/:jid
+  if (req.method === 'DELETE' && /^\/api\/v1\/whatsapp\/broadcast-lists\/([^/]+)$/.test(pathname)) {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/calls/reject
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/calls/reject') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint GET /api/v1/whatsapp/connection
+  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/connection') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/connection/pairing-code
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/connection/pairing-code') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/connection/logout
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/connection/logout') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
+    res.writeHead(200, {"Content-Type":"text/plain"});
+    return res.end("");
+  }
+
+  // @endpoint POST /api/v1/whatsapp/connection/reconnect
+  if (req.method === 'POST' && pathname === '/api/v1/whatsapp/connection/reconnect') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Tidak punya permission" — when x-mock-response-code: 403
+    if (requestedStatusCode === '403') {
+      res.writeHead(403, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"message":"string"}));
+    }
+
+    // "Ditolak Baileys (pesan Baileys)" — when x-mock-response-code: 422
+    if (requestedStatusCode === '422') {
+      res.writeHead(422, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "Baileys tidak terjangkau / belum terhubung" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"text/plain"});
+      return res.end("");
+    }
+
+    // "OK (data dari Baileys apa adanya)" — default
     res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }

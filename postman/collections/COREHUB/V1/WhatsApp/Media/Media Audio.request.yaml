@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/media/audio"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: jid
+      type: text
+      value: "{{userWhatsapp}}"
+    - key: file
+      type: file
+      src: ""
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("not forbidden", () => pm.expect(pm.response.code).to.not.eql(403));
+    language: text/javascript
+settings: {}
+order: 3000
