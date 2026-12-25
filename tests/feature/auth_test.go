@@ -26,14 +26,6 @@ func (o *outbox) SendText(_ context.Context, to, text string) error {
 	return nil
 }
 func (o *outbox) SendMedia(context.Context, whatsapp.Media) error { return nil }
-func (o *outbox) ListChats(context.Context, string, int, int) (whatsapp.Chats, error) {
-	return whatsapp.Chats{}, nil
-}
-
-func (o *outbox) ListMessages(context.Context, string, int, string) (whatsapp.ChatMessages, error) {
-	return whatsapp.ChatMessages{}, nil
-}
-
 func (o *outbox) Forward(context.Context, whatsapp.Request) (whatsapp.Reply, error) {
 	return whatsapp.Reply{}, nil
 }

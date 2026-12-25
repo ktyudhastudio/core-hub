@@ -14,6 +14,7 @@ tags:
 - name: Role
 - name: Permission
 - name: WhatsApp
+- name: Webhooks
 - name: Cloudflare Storage
 paths:
   /v1/roles:
@@ -831,7 +832,7 @@ paths:
     get:
       tags:
       - Dashboard
-      summary: Ringkasan dashboard (totals users/roles/permissions/api_keys_active, whatsapp.connected)
+      summary: Ringkasan dashboard (totals users/roles/permissions/api_keys_active, whatsapp.connected, messages_today/messages_total/incoming_today/outgoing_today/failed_total, messages_per_day 14 hari UTC)
       responses:
         '200':
           description: OK
@@ -855,7 +856,7 @@ paths:
     get:
       tags:
       - WhatsApp
-      summary: Daftar chat dari WhatsApp (tanpa disimpan; permission whatsapp read)
+      summary: Daftar chat dari database core-hub (diisi webhook whatsapp-baileys; permission whatsapp read)
       parameters:
       - {name: search, in: query, schema: {type: string}}
       - {name: page, in: query, schema: {type: integer}}
@@ -865,8 +866,6 @@ paths:
           description: 'data [{jid,name,is_group,unread_count,last_message|null,updated_at}] + pagination'
         '401': *id001
         '403': *id002
-        '502':
-          description: Provider tidak terjangkau atau chat store tidak tersedia
       security:
       - bearerAuth: []
   /v1/whatsapp/chats/{jid}/messages:
@@ -880,13 +879,39 @@ paths:
       - {name: before, in: query, schema: {type: string}}
       responses:
         '200':
-          description: 'data [{id,jid,from_me,sender_jid,push_name,type,text,caption,file_name,mimetype,status,timestamp,quoted_id}] + next_before (string|null, sibling of data)'
+          description: 'data [{id,jid,from_me,sender_jid,push_name,type,text,caption,file_name,mimetype,status,timestamp,quoted_id}] + next_before (cursor opaque string|null, sibling of data; kirim kembali sebagai ?before=)'
+        '422':
+          description: before bukan cursor yang valid
         '401': *id001
         '403': *id002
-        '502':
-          description: Provider tidak terjangkau atau chat store tidak tersedia
       security:
       - bearerAuth: []
+  /v1/webhooks/whatsapp:
+    post:
+      tags:
+      - Webhooks
+      summary: "Webhook whatsapp-baileys (tanpa auth user; HMAC). Header X-Webhook-Id, X-Webhook-Timestamp (unix detik, toleransi 5 menit), X-Webhook-Signature = hex HMAC-SHA256(WHATSAPP_WEBHOOK_SECRET, timestamp + '.' + body mentah)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, event, data]
+              properties:
+                id: {type: string, format: uuid}
+                event: {type: string, enum: [message.upsert, message.status, chat.upsert, chat.delete, chat.read, contact.update]}
+                occurredAt: {type: string, format: date-time}
+                data: {type: object}
+      responses:
+        '202':
+          description: 'Diterima ({status: success}); event tak dikenal diabaikan'
+        '401':
+          description: Tanda tangan salah atau timestamp di luar toleransi
+        '422':
+          description: Bentuk event tidak valid
+        '503':
+          description: WHATSAPP_WEBHOOK_SECRET kosong, webhook mati
   /v1/whatsapp/status:
     get:
       tags:

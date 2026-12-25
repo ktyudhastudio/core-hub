@@ -2,16 +2,18 @@
 package messages
 
 import (
+	"errors"
+	"net/http"
 	"strconv"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/web"
 
-	"app/handlers/api/v1/whatsapp/provider"
 	"app/models"
 	"app/responses"
 	whatsappresponse "app/responses/whatsapp"
 	"app/usecases"
+	"app/usecases/chats"
 )
 
 const (
@@ -30,9 +32,12 @@ func Index(r *web.Request) *web.Response {
 		limit = defaultLimit
 	}
 
-	messages, err := usecases.From(r).WhatsApp.ListMessages.Execute(r, r.PathValue("jid"), min(limit, maxLimit), query.Get("before"))
+	messages, err := usecases.From(r).Chats.ListMessages.Execute(r, r.PathValue("jid"), min(limit, maxLimit), query.Get("before"))
+	if errors.Is(err, chats.ErrInvalidCursor) {
+		return web.JSON(map[string]string{"status": "error", "message": "before is not a valid cursor"}).WithStatus(http.StatusUnprocessableEntity)
+	}
 	if err != nil {
-		return provider.Fail(err)
+		return web.Fail(err)
 	}
 
 	return responses.WithNextBefore(responses.Collection(messages.Items, whatsappresponse.NewMessage), messages.NextBefore)

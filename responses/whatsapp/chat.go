@@ -4,7 +4,8 @@ package whatsapp
 import (
 	"time"
 
-	"app/usecases/whatsapp"
+	"app/models"
+	"app/usecases/chats"
 )
 
 type LastMessage struct {
@@ -26,7 +27,7 @@ type Chat struct {
 	UpdatedAt   time.Time    `json:"updated_at"`
 }
 
-func NewChat(c whatsapp.Chat) Chat {
+func NewChat(c chats.Chat) Chat {
 	chat := Chat{JID: c.JID, Name: c.Name, IsGroup: c.IsGroup, UnreadCount: c.UnreadCount, UpdatedAt: c.UpdatedAt}
 	if m := c.LastMessage; m != nil {
 		chat.LastMessage = &LastMessage{ID: m.ID, FromMe: m.FromMe, Type: m.Type, Text: m.Text, FileName: m.FileName, Status: m.Status, Timestamp: m.Timestamp}
@@ -51,7 +52,7 @@ type Message struct {
 	QuotedID  *string   `json:"quoted_id"`
 }
 
-func NewMessage(m whatsapp.ChatMessage) Message {
-	return Message{ID: m.ID, JID: m.JID, FromMe: m.FromMe, SenderJID: m.SenderJID, PushName: m.PushName, Type: m.Type, Text: m.Text,
-		Caption: m.Caption, FileName: m.FileName, Mimetype: m.Mimetype, Status: m.Status, Timestamp: m.Timestamp, QuotedID: m.QuotedID}
+func NewMessage(m models.WhatsAppMessage) Message {
+	return Message{ID: m.MessageID, JID: m.JID, FromMe: m.FromMe, SenderJID: m.SenderJID, PushName: m.PushName, Type: m.Type, Text: m.Text,
+		Caption: m.Caption, FileName: m.FileName, Mimetype: m.Mimetype, Status: m.Status, Timestamp: m.MessageAt, QuotedID: m.QuotedID}
 }

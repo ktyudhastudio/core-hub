@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/webhooks/whatsapp"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {"id":"{{webhookId}}","event":"message.upsert","occurredAt":"2026-12-25T01:00:00.000Z","data":{"id":"3EB0POSTMAN1","jid":"628123456789@s.whatsapp.net","fromMe":false,"senderJid":null,"pushName":"Budi","type":"text","text":"Halo dari Postman","caption":null,"fileName":null,"mimetype":null,"status":null,"timestamp":"2026-12-25T01:00:00.000Z","quotedId":null,"isNew":true}}
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Isi environment webhookSecret dengan WHATSAPP_WEBHOOK_SECRET. Tanda tangan = hex HMAC-SHA256 dari "<timestamp>.<body mentah>".
+      const id = pm.variables.replaceIn("{{$guid}}");
+      pm.environment.set("webhookId", id);
+      const timestamp = String(Math.floor(Date.now() / 1000));
+      const body = pm.variables.replaceIn(pm.request.body.raw);
+      const signature = CryptoJS.HmacSHA256(`${timestamp}.${body}`, pm.environment.get("webhookSecret")).toString(CryptoJS.enc.Hex);
+      pm.request.headers.upsert({ key: "X-Webhook-Id", value: id });
+      pm.request.headers.upsert({ key: "X-Webhook-Timestamp", value: timestamp });
+      pm.request.headers.upsert({ key: "X-Webhook-Signature", value: signature });
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("status 202", () => pm.response.to.have.status(202));
+      pm.test("success", () => pm.expect(pm.response.json().status).to.eql("success"));
+    language: text/javascript
+settings: {}
+order: 1000
