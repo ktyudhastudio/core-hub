@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":7411,"name":"editor","created_at":"1987-04-07T17:42:12.650Z","updated_at":"2018-11-03T13:46:09.023Z","permissions":[{"id":7398,"name":"users read","created_at":"1980-04-30T15:25:52.870Z","updated_at":"1951-04-19T14:02:00.256Z"},{"id":8819,"name":"users read","created_at":"2007-02-15T20:26:55.991Z","updated_at":"1993-08-12T12:07:15.703Z"}]},{"id":1704,"name":"editor","created_at":"1967-09-11T14:55:11.244Z","updated_at":"1961-11-10T05:51:01.412Z","permissions":[{"id":1311,"name":"users read","created_at":"2006-11-25T21:55:38.033Z","updated_at":"1957-08-30T21:31:09.840Z"},{"id":2669,"name":"users read","created_at":"2021-10-02T23:10:54.576Z","updated_at":"2025-05-25T23:50:02.929Z"}]}],"pagination":{"current_page":9639,"first_page_url":"string","from":657,"last_page":7072,"last_page_url":"string","next_page_url":"string","path":"string","per_page":4673,"prev_page_url":"string","to":3251,"total":901}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":4058,"name":"editor","created_at":"1954-08-03T02:39:25.906Z","updated_at":"1961-05-29T13:41:18.736Z","permissions":[{"id":3095,"name":"users read","created_at":"2007-04-11T07:30:43.303Z","updated_at":"1979-03-03T17:01:50.960Z"},{"id":4780,"name":"users read","created_at":"2019-09-25T02:24:11.418Z","updated_at":"1986-01-02T02:58:02.414Z"}]},{"id":5902,"name":"editor","created_at":"1962-06-22T11:49:33.494Z","updated_at":"1963-04-04T19:24:48.242Z","permissions":[{"id":8716,"name":"users read","created_at":"1948-09-07T16:21:41.588Z","updated_at":"2026-03-30T08:37:59.609Z"},{"id":8253,"name":"users read","created_at":"1974-09-13T12:01:52.092Z","updated_at":"1963-08-01T12:38:57.706Z"}]}],"pagination":{"current_page":1416,"first_page_url":"string","from":4013,"last_page":6607,"last_page_url":"string","next_page_url":"string","path":"string","per_page":2731,"prev_page_url":"string","to":8367,"total":5677}}));
   }
 
   // @endpoint POST /api/v1/roles
@@ -48,12 +48,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
     }
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5779,"name":"editor","created_at":"1947-09-28T09:36:31.925Z","updated_at":"1955-06-05T08:45:41.051Z","permissions":[{"id":5698,"name":"users read","created_at":"1985-10-03T21:22:25.919Z","updated_at":"1972-05-04T07:46:37.969Z"},{"id":8138,"name":"users read","created_at":"2013-02-03T09:40:23.879Z","updated_at":"1953-09-24T19:38:15.731Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":1319,"name":"editor","created_at":"1979-12-22T22:37:49.783Z","updated_at":"1979-01-20T20:48:02.397Z","permissions":[{"id":1901,"name":"users read","created_at":"1948-10-10T00:31:57.269Z","updated_at":"2001-02-22T14:55:39.227Z"},{"id":4116,"name":"users read","created_at":"2002-07-14T11:22:18.494Z","updated_at":"1973-06-22T22:43:42.030Z"}]}}));
   }
 
   // @endpoint GET /api/v1/roles/:role
@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5779,"name":"editor","created_at":"1947-09-28T09:36:31.925Z","updated_at":"1955-06-05T08:45:41.051Z","permissions":[{"id":5698,"name":"users read","created_at":"1985-10-03T21:22:25.919Z","updated_at":"1972-05-04T07:46:37.969Z"},{"id":8138,"name":"users read","created_at":"2013-02-03T09:40:23.879Z","updated_at":"1953-09-24T19:38:15.731Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":1319,"name":"editor","created_at":"1979-12-22T22:37:49.783Z","updated_at":"1979-01-20T20:48:02.397Z","permissions":[{"id":1901,"name":"users read","created_at":"1948-10-10T00:31:57.269Z","updated_at":"2001-02-22T14:55:39.227Z"},{"id":4116,"name":"users read","created_at":"2002-07-14T11:22:18.494Z","updated_at":"1973-06-22T22:43:42.030Z"}]}}));
   }
 
   // @endpoint PUT /api/v1/roles/:role
@@ -108,12 +108,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5779,"name":"editor","created_at":"1947-09-28T09:36:31.925Z","updated_at":"1955-06-05T08:45:41.051Z","permissions":[{"id":5698,"name":"users read","created_at":"1985-10-03T21:22:25.919Z","updated_at":"1972-05-04T07:46:37.969Z"},{"id":8138,"name":"users read","created_at":"2013-02-03T09:40:23.879Z","updated_at":"1953-09-24T19:38:15.731Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":1319,"name":"editor","created_at":"1979-12-22T22:37:49.783Z","updated_at":"1979-01-20T20:48:02.397Z","permissions":[{"id":1901,"name":"users read","created_at":"1948-10-10T00:31:57.269Z","updated_at":"2001-02-22T14:55:39.227Z"},{"id":4116,"name":"users read","created_at":"2002-07-14T11:22:18.494Z","updated_at":"1973-06-22T22:43:42.030Z"}]}}));
   }
 
   // @endpoint DELETE /api/v1/roles/:role
@@ -168,12 +168,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5779,"name":"editor","created_at":"1947-09-28T09:36:31.925Z","updated_at":"1955-06-05T08:45:41.051Z","permissions":[{"id":5698,"name":"users read","created_at":"1985-10-03T21:22:25.919Z","updated_at":"1972-05-04T07:46:37.969Z"},{"id":8138,"name":"users read","created_at":"2013-02-03T09:40:23.879Z","updated_at":"1953-09-24T19:38:15.731Z"}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":1319,"name":"editor","created_at":"1979-12-22T22:37:49.783Z","updated_at":"1979-01-20T20:48:02.397Z","permissions":[{"id":1901,"name":"users read","created_at":"1948-10-10T00:31:57.269Z","updated_at":"2001-02-22T14:55:39.227Z"},{"id":4116,"name":"users read","created_at":"2002-07-14T11:22:18.494Z","updated_at":"1973-06-22T22:43:42.030Z"}]}}));
   }
 
   // @endpoint GET /api/v1/permissions
@@ -194,7 +194,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":6476,"name":"users read","created_at":"1988-03-12T09:09:59.115Z","updated_at":"1959-08-08T18:29:14.106Z"},{"id":8578,"name":"users read","created_at":"2014-02-05T17:59:26.241Z","updated_at":"2020-05-22T02:02:04.859Z"}],"pagination":{"current_page":4591,"first_page_url":"string","from":5,"last_page":8802,"last_page_url":"string","next_page_url":"string","path":"string","per_page":6026,"prev_page_url":"string","to":7744,"total":7176}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":879,"name":"users read","created_at":"1982-06-01T20:22:56.056Z","updated_at":"1953-03-04T09:05:29.948Z"},{"id":4,"name":"users read","created_at":"1948-11-15T15:14:19.321Z","updated_at":"2019-03-18T16:10:21.569Z"}],"pagination":{"current_page":5844,"first_page_url":"string","from":4635,"last_page":5297,"last_page_url":"string","next_page_url":"string","path":"string","per_page":4580,"prev_page_url":"string","to":5455,"total":284}}));
   }
 
   // @endpoint POST /api/v1/permissions
@@ -216,12 +216,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9007,"name":"users read","created_at":"2007-05-29T07:44:42.818Z","updated_at":"1966-10-04T02:18:38.383Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":478,"name":"users read","created_at":"1953-02-10T09:43:02.061Z","updated_at":"2009-03-24T12:46:26.795Z"}}));
   }
 
   // @endpoint GET /api/v1/permissions/:permission
@@ -248,7 +248,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9007,"name":"users read","created_at":"2007-05-29T07:44:42.818Z","updated_at":"1966-10-04T02:18:38.383Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":478,"name":"users read","created_at":"1953-02-10T09:43:02.061Z","updated_at":"2009-03-24T12:46:26.795Z"}}));
   }
 
   // @endpoint PUT /api/v1/permissions/:permission
@@ -276,12 +276,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":9007,"name":"users read","created_at":"2007-05-29T07:44:42.818Z","updated_at":"1966-10-04T02:18:38.383Z"}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":478,"name":"users read","created_at":"1953-02-10T09:43:02.061Z","updated_at":"2009-03-24T12:46:26.795Z"}}));
   }
 
   // @endpoint DELETE /api/v1/permissions/:permission
@@ -329,7 +329,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":[{"id":3245,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1997-03-26T21:33:17.603Z","created_at":"1985-11-19T05:06:03.131Z","updated_at":"2013-12-21T21:24:18.017Z","roles":[{"id":1001,"name":"editor","created_at":"2011-01-17T16:03:18.983Z","updated_at":"1981-11-13T14:56:33.840Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":9841,"name":"editor","created_at":"1977-10-31T02:07:06.901Z","updated_at":"1947-04-19T16:08:04.018Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]},{"id":627,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2012-09-26T15:39:18.086Z","created_at":"1947-05-22T18:39:49.087Z","updated_at":"2019-03-04T07:58:22.761Z","roles":[{"id":18,"name":"editor","created_at":"1974-12-12T09:20:25.016Z","updated_at":"1977-09-20T08:34:46.412Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":3734,"name":"editor","created_at":"2009-05-13T01:46:38.475Z","updated_at":"1972-10-04T11:44:41.419Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]}],"pagination":{"current_page":4371,"first_page_url":"string","from":7495,"last_page":8367,"last_page_url":"string","next_page_url":"string","path":"string","per_page":7842,"prev_page_url":"string","to":7705,"total":1639}}));
+    return res.end(JSON.stringify({"status":"success","data":[{"id":5692,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2001-11-01T08:09:06.052Z","created_at":"2006-07-15T05:34:29.652Z","updated_at":"1986-01-10T09:27:07.764Z","roles":[{"id":6198,"name":"editor","created_at":"1972-07-06T12:00:04.324Z","updated_at":"1976-05-03T16:37:36.257Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":6349,"name":"editor","created_at":"2008-09-08T01:23:28.622Z","updated_at":"2017-03-25T18:54:33.217Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]},{"id":6468,"name":"string","email":"string","whatsapp":"string","email_verified_at":"1999-04-03T10:44:12.720Z","created_at":"2009-06-17T13:17:31.431Z","updated_at":"1966-11-12T18:19:27.768Z","roles":[{"id":1793,"name":"editor","created_at":"1964-07-06T22:18:59.815Z","updated_at":"1965-06-08T03:31:31.848Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]},{"id":6508,"name":"editor","created_at":"1969-07-02T10:49:33.488Z","updated_at":"1992-07-12T00:31:30.346Z","permissions":[{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}},{"id":{"value":"<Error: Too many levels of nesting to fake this schema>"},"name":{"value":"<Error: Too many levels of nesting to fake this schema>"},"created_at":{"value":"<Error: Too many levels of nesting to fake this schema>"},"updated_at":{"value":"<Error: Too many levels of nesting to fake this schema>"}}]}]}],"pagination":{"current_page":6854,"first_page_url":"string","from":2422,"last_page":2589,"last_page_url":"string","next_page_url":"string","path":"string","per_page":2714,"prev_page_url":"string","to":2333,"total":1821}}));
   }
 
   // @endpoint POST /api/v1/users
@@ -351,12 +351,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "Dibuat" — default
     res.writeHead(201, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5582,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2006-12-04T22:19:58.066Z","created_at":"1994-11-02T22:55:11.217Z","updated_at":"2025-05-29T23:34:10.737Z","roles":[{"id":3837,"name":"editor","created_at":"1995-02-05T17:05:54.601Z","updated_at":"2014-06-22T06:11:09.902Z","permissions":[{"id":7072,"name":"users read","created_at":"1981-03-23T01:47:29.905Z","updated_at":"1997-04-14T12:44:35.679Z"},{"id":869,"name":"users read","created_at":"1954-12-25T07:37:26.231Z","updated_at":"1982-07-31T21:37:09.437Z"}]},{"id":3369,"name":"editor","created_at":"1959-10-11T08:44:25.815Z","updated_at":"1973-12-16T08:17:22.127Z","permissions":[{"id":3393,"name":"users read","created_at":"2020-09-23T07:01:59.168Z","updated_at":"1998-06-10T05:23:39.513Z"},{"id":3039,"name":"users read","created_at":"2020-02-05T02:20:04.788Z","updated_at":"1959-07-07T06:07:17.114Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":2541,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2016-07-03T14:22:10.377Z","created_at":"1958-04-03T10:56:30.722Z","updated_at":"1984-02-14T11:03:43.775Z","roles":[{"id":5113,"name":"editor","created_at":"1997-08-13T10:31:37.635Z","updated_at":"2006-08-09T20:12:50.515Z","permissions":[{"id":2843,"name":"users read","created_at":"1996-07-22T20:55:29.571Z","updated_at":"1974-09-09T02:32:28.809Z"},{"id":3411,"name":"users read","created_at":"1960-04-28T01:06:15.933Z","updated_at":"1977-09-24T13:21:35.655Z"}]},{"id":1567,"name":"editor","created_at":"1958-04-26T09:08:06.864Z","updated_at":"2026-05-27T14:46:40.418Z","permissions":[{"id":5693,"name":"users read","created_at":"1977-12-23T15:58:31.699Z","updated_at":"1951-04-30T14:36:16.654Z"},{"id":548,"name":"users read","created_at":"1963-06-11T16:34:23.581Z","updated_at":"2010-09-30T03:09:58.005Z"}]}]}}));
   }
 
   // @endpoint GET /api/v1/users/:user
@@ -383,7 +383,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5582,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2006-12-04T22:19:58.066Z","created_at":"1994-11-02T22:55:11.217Z","updated_at":"2025-05-29T23:34:10.737Z","roles":[{"id":3837,"name":"editor","created_at":"1995-02-05T17:05:54.601Z","updated_at":"2014-06-22T06:11:09.902Z","permissions":[{"id":7072,"name":"users read","created_at":"1981-03-23T01:47:29.905Z","updated_at":"1997-04-14T12:44:35.679Z"},{"id":869,"name":"users read","created_at":"1954-12-25T07:37:26.231Z","updated_at":"1982-07-31T21:37:09.437Z"}]},{"id":3369,"name":"editor","created_at":"1959-10-11T08:44:25.815Z","updated_at":"1973-12-16T08:17:22.127Z","permissions":[{"id":3393,"name":"users read","created_at":"2020-09-23T07:01:59.168Z","updated_at":"1998-06-10T05:23:39.513Z"},{"id":3039,"name":"users read","created_at":"2020-02-05T02:20:04.788Z","updated_at":"1959-07-07T06:07:17.114Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":2541,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2016-07-03T14:22:10.377Z","created_at":"1958-04-03T10:56:30.722Z","updated_at":"1984-02-14T11:03:43.775Z","roles":[{"id":5113,"name":"editor","created_at":"1997-08-13T10:31:37.635Z","updated_at":"2006-08-09T20:12:50.515Z","permissions":[{"id":2843,"name":"users read","created_at":"1996-07-22T20:55:29.571Z","updated_at":"1974-09-09T02:32:28.809Z"},{"id":3411,"name":"users read","created_at":"1960-04-28T01:06:15.933Z","updated_at":"1977-09-24T13:21:35.655Z"}]},{"id":1567,"name":"editor","created_at":"1958-04-26T09:08:06.864Z","updated_at":"2026-05-27T14:46:40.418Z","permissions":[{"id":5693,"name":"users read","created_at":"1977-12-23T15:58:31.699Z","updated_at":"1951-04-30T14:36:16.654Z"},{"id":548,"name":"users read","created_at":"1963-06-11T16:34:23.581Z","updated_at":"2010-09-30T03:09:58.005Z"}]}]}}));
   }
 
   // @endpoint PUT /api/v1/users/:user
@@ -411,12 +411,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5582,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2006-12-04T22:19:58.066Z","created_at":"1994-11-02T22:55:11.217Z","updated_at":"2025-05-29T23:34:10.737Z","roles":[{"id":3837,"name":"editor","created_at":"1995-02-05T17:05:54.601Z","updated_at":"2014-06-22T06:11:09.902Z","permissions":[{"id":7072,"name":"users read","created_at":"1981-03-23T01:47:29.905Z","updated_at":"1997-04-14T12:44:35.679Z"},{"id":869,"name":"users read","created_at":"1954-12-25T07:37:26.231Z","updated_at":"1982-07-31T21:37:09.437Z"}]},{"id":3369,"name":"editor","created_at":"1959-10-11T08:44:25.815Z","updated_at":"1973-12-16T08:17:22.127Z","permissions":[{"id":3393,"name":"users read","created_at":"2020-09-23T07:01:59.168Z","updated_at":"1998-06-10T05:23:39.513Z"},{"id":3039,"name":"users read","created_at":"2020-02-05T02:20:04.788Z","updated_at":"1959-07-07T06:07:17.114Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":2541,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2016-07-03T14:22:10.377Z","created_at":"1958-04-03T10:56:30.722Z","updated_at":"1984-02-14T11:03:43.775Z","roles":[{"id":5113,"name":"editor","created_at":"1997-08-13T10:31:37.635Z","updated_at":"2006-08-09T20:12:50.515Z","permissions":[{"id":2843,"name":"users read","created_at":"1996-07-22T20:55:29.571Z","updated_at":"1974-09-09T02:32:28.809Z"},{"id":3411,"name":"users read","created_at":"1960-04-28T01:06:15.933Z","updated_at":"1977-09-24T13:21:35.655Z"}]},{"id":1567,"name":"editor","created_at":"1958-04-26T09:08:06.864Z","updated_at":"2026-05-27T14:46:40.418Z","permissions":[{"id":5693,"name":"users read","created_at":"1977-12-23T15:58:31.699Z","updated_at":"1951-04-30T14:36:16.654Z"},{"id":548,"name":"users read","created_at":"1963-06-11T16:34:23.581Z","updated_at":"2010-09-30T03:09:58.005Z"}]}]}}));
   }
 
   // @endpoint DELETE /api/v1/users/:user
@@ -471,12 +471,12 @@ const server = http.createServer((req, res) => {
     // "Validasi gagal" — when x-mock-response-code: 422
     if (requestedStatusCode === '422') {
       res.writeHead(422, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"]}}));
+      return res.end(JSON.stringify({"message":"string","errors":{"key_0":["string","string"],"key_1":["string","string"]}}));
     }
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"success","data":{"id":5582,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2006-12-04T22:19:58.066Z","created_at":"1994-11-02T22:55:11.217Z","updated_at":"2025-05-29T23:34:10.737Z","roles":[{"id":3837,"name":"editor","created_at":"1995-02-05T17:05:54.601Z","updated_at":"2014-06-22T06:11:09.902Z","permissions":[{"id":7072,"name":"users read","created_at":"1981-03-23T01:47:29.905Z","updated_at":"1997-04-14T12:44:35.679Z"},{"id":869,"name":"users read","created_at":"1954-12-25T07:37:26.231Z","updated_at":"1982-07-31T21:37:09.437Z"}]},{"id":3369,"name":"editor","created_at":"1959-10-11T08:44:25.815Z","updated_at":"1973-12-16T08:17:22.127Z","permissions":[{"id":3393,"name":"users read","created_at":"2020-09-23T07:01:59.168Z","updated_at":"1998-06-10T05:23:39.513Z"},{"id":3039,"name":"users read","created_at":"2020-02-05T02:20:04.788Z","updated_at":"1959-07-07T06:07:17.114Z"}]}]}}));
+    return res.end(JSON.stringify({"status":"success","data":{"id":2541,"name":"string","email":"string","whatsapp":"string","email_verified_at":"2016-07-03T14:22:10.377Z","created_at":"1958-04-03T10:56:30.722Z","updated_at":"1984-02-14T11:03:43.775Z","roles":[{"id":5113,"name":"editor","created_at":"1997-08-13T10:31:37.635Z","updated_at":"2006-08-09T20:12:50.515Z","permissions":[{"id":2843,"name":"users read","created_at":"1996-07-22T20:55:29.571Z","updated_at":"1974-09-09T02:32:28.809Z"},{"id":3411,"name":"users read","created_at":"1960-04-28T01:06:15.933Z","updated_at":"1977-09-24T13:21:35.655Z"}]},{"id":1567,"name":"editor","created_at":"1958-04-26T09:08:06.864Z","updated_at":"2026-05-27T14:46:40.418Z","permissions":[{"id":5693,"name":"users read","created_at":"1977-12-23T15:58:31.699Z","updated_at":"1951-04-30T14:36:16.654Z"},{"id":548,"name":"users read","created_at":"1963-06-11T16:34:23.581Z","updated_at":"2010-09-30T03:09:58.005Z"}]}]}}));
   }
 
   // @endpoint POST /api/v1/auth/register
@@ -1054,54 +1054,6 @@ const server = http.createServer((req, res) => {
     }
 
     // "OK (data dari Baileys apa adanya)" — default
-    res.writeHead(200, {"Content-Type":"text/plain"});
-    return res.end("");
-  }
-
-  // @endpoint GET /api/v1/whatsapp/chats
-  if (req.method === 'GET' && pathname === '/api/v1/whatsapp/chats') {
-    const requestedStatusCode = req.headers['x-mock-response-code'];
-
-    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
-    if (requestedStatusCode === '401') {
-      res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string"}));
-    }
-
-    // "Tidak punya permission" — when x-mock-response-code: 403
-    if (requestedStatusCode === '403') {
-      res.writeHead(403, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string"}));
-    }
-
-    // "data [{jid,name,is_group,unread_count,last_message|null,updated_at}] + pagination" — default
-    res.writeHead(200, {"Content-Type":"text/plain"});
-    return res.end("");
-  }
-
-  // @endpoint GET /api/v1/whatsapp/chats/:jid/messages
-  if (req.method === 'GET' && /^\/api\/v1\/whatsapp\/chats\/([^/]+)\/messages$/.test(pathname)) {
-    const requestedStatusCode = req.headers['x-mock-response-code'];
-
-    // "Token tidak ada atau tidak valid" — when x-mock-response-code: 401
-    if (requestedStatusCode === '401') {
-      res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string"}));
-    }
-
-    // "Tidak punya permission" — when x-mock-response-code: 403
-    if (requestedStatusCode === '403') {
-      res.writeHead(403, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"message":"string"}));
-    }
-
-    // "before bukan cursor yang valid" — when x-mock-response-code: 422
-    if (requestedStatusCode === '422') {
-      res.writeHead(422, {"Content-Type":"text/plain"});
-      return res.end("");
-    }
-
-    // "data [{id,jid,from_me,sender_jid,push_name,type,text,caption,file_name,mimetype,status,timestamp,quoted_id}] + next_before (cursor opaque string|null, sibling of data; kirim kembali sebagai ?before=)" — default
     res.writeHead(200, {"Content-Type":"text/plain"});
     return res.end("");
   }
@@ -2831,33 +2783,6 @@ const server = http.createServer((req, res) => {
     return res.end("");
   }
 
-  // @endpoint POST /api/v1/webhooks/whatsapp
-  if (req.method === 'POST' && pathname === '/api/v1/webhooks/whatsapp') {
-    const requestedStatusCode = req.headers['x-mock-response-code'];
-
-    // "Tanda tangan salah atau timestamp di luar toleransi" — when x-mock-response-code: 401
-    if (requestedStatusCode === '401') {
-      res.writeHead(401, {"Content-Type":"text/plain"});
-      return res.end("");
-    }
-
-    // "Bentuk event tidak valid" — when x-mock-response-code: 422
-    if (requestedStatusCode === '422') {
-      res.writeHead(422, {"Content-Type":"text/plain"});
-      return res.end("");
-    }
-
-    // "WHATSAPP_WEBHOOK_SECRET kosong, webhook mati" — when x-mock-response-code: 503
-    if (requestedStatusCode === '503') {
-      res.writeHead(503, {"Content-Type":"text/plain"});
-      return res.end("");
-    }
-
-    // "Diterima ({status: success}); event tak dikenal diabaikan" — default
-    res.writeHead(202, {"Content-Type":"text/plain"});
-    return res.end("");
-  }
-
   // @endpoint GET /api/v1/cloudflare-storage/files
   if (req.method === 'GET' && pathname === '/api/v1/cloudflare-storage/files') {
     const requestedStatusCode = req.headers['x-mock-response-code'];
@@ -2924,7 +2849,7 @@ const server = http.createServer((req, res) => {
 
     // "OK" — default
     res.writeHead(200, {"Content-Type":"application/json"});
-    return res.end(JSON.stringify({"status":"string","data":{"name":"string","url":"string","method":"PUT","headers":{"key_0":"string","key_1":"string"}}}));
+    return res.end(JSON.stringify({"status":"string","data":{"name":"string","url":"string","method":"PUT","headers":{"key_0":"string","key_1":"string","key_2":"string","key_3":"string"}}}));
   }
 
   // @endpoint GET /api/v1/cloudflare-storage/folders
