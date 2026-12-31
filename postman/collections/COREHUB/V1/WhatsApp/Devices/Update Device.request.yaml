@@ -5,13 +5,17 @@ headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "name": "CS 2",
-      "enabled": true,
-      "is_default": false
-    }
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: CS 2
+    - key: enabled
+      type: text
+      value: "true"
+    - key: is_default
+      type: text
+      value: "false"
 auth:
   type: bearer
   credentials:

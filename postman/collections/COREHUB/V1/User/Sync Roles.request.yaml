@@ -10,11 +10,11 @@ pathVariables:
   - key: user
     value: "{{userId}}"
 body:
-  type: json
-  content: |-
-    {
-      "role_ids": [{{roleId}}]
-    }
+  type: formdata
+  content:
+    - key: role_ids[0]
+      type: text
+      value: "{{roleId}}"
 auth:
   type: bearer
   credentials:

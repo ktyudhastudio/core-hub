@@ -5,9 +5,14 @@ headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {"recipients": ["{{userWhatsapp}}"], "message": "Halo dari core-hub"}
+  type: formdata
+  content:
+    - key: recipients[0]
+      type: text
+      value: "{{userWhatsapp}}"
+    - key: message
+      type: text
+      value: Halo dari core-hub
 auth:
   type: bearer
   credentials:

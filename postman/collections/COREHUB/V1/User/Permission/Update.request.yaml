@@ -10,11 +10,11 @@ pathVariables:
   - key: permission
     value: "{{permissionId}}"
 body:
-  type: json
-  content: |-
-    {
-      "name": "{{permissionName}}"
-    }
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: "{{permissionName}}"
 auth:
   type: bearer
   credentials:

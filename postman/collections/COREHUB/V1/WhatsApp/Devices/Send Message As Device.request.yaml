@@ -5,12 +5,14 @@ headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "to": "{{userWhatsapp}}",
-      "message": "Halo dari device ini"
-    }
+  type: formdata
+  content:
+    - key: to
+      type: text
+      value: "{{userWhatsapp}}"
+    - key: message
+      type: text
+      value: Halo dari device ini
 auth:
   type: bearer
   credentials:

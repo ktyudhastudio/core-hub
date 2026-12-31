@@ -5,11 +5,11 @@ headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "name": "CS 2"
-    }
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: CS 2
 auth:
   type: bearer
   credentials:
