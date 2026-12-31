@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/broadcast-lists/send"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/broadcast-lists/send"
 method: POST
 headers:
   - key: Accept

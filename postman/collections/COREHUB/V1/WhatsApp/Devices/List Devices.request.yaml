@@ -13,6 +13,10 @@ scripts:
   - type: afterResponse
     code: |-
       pm.test("status 200", () => pm.response.to.have.status(200));
+      if (pm.response.code === 200 && !pm.environment.get("whatsappDeviceId")) {
+        const device = pm.response.json().data.find((d) => d.is_default);
+        if (device) pm.environment.set("whatsappDeviceId", device.id);
+      }
     language: text/javascript
 settings: {}
 order: 2000

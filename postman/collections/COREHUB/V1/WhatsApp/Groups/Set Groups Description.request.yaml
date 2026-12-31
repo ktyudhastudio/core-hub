@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/groups/123456789@g.us/description"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/groups/123456789@g.us/description"
 method: PATCH
 headers:
   - key: Accept

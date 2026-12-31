@@ -1,13 +1,9 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/connection/logout"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/connection/logout"
 method: POST
 headers:
   - key: Accept
     value: application/json
-body:
-  type: json
-  content: |-
-    {"jid": "123456789@g.us"}
 auth:
   type: bearer
   credentials:

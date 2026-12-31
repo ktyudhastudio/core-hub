@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/connection/pairing-code"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/connection/pairing-code"
 method: POST
 headers:
   - key: Accept
@@ -7,7 +7,7 @@ headers:
 body:
   type: json
   content: |-
-    {"jid": "123456789@g.us"}
+    {"phone": "6281234567890"}
 auth:
   type: bearer
   credentials:

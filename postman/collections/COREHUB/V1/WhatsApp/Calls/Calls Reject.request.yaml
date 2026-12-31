@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/calls/reject"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/calls/reject"
 method: POST
 headers:
   - key: Accept

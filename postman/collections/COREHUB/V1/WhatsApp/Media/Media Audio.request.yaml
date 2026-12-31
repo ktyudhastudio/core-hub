@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/media/audio"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/media/audio"
 method: POST
 headers:
   - key: Accept
