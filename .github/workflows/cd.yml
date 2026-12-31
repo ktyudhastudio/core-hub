@@ -94,6 +94,11 @@ jobs:
             BatchMode yes
           EOF
 
+      - name: Check the SSH login
+        run: |
+          ssh -F "$SSH_CONFIG" server true ||
+            { echo "::error::SSH login failed: check the DEPLOY_HOST, DEPLOY_USER and DEPLOY_SSH_KEY secrets of this environment"; exit 1; }
+
       # Mencegah stage terpasang di folder production, atau sebaliknya.
       - name: Check the target folder
         env:
