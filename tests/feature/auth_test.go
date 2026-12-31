@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"uuid"
 
 	"go.laravel.com/db"
 	"go.laravel.com/laraveltest"
@@ -21,7 +22,7 @@ type login struct{ token, refresh string }
 
 type outbox struct{ messages []string }
 
-func (o *outbox) SendText(_ context.Context, to, text string) error {
+func (o *outbox) SendText(_ context.Context, _ uuid.UUID, to, text string) error {
 	o.messages = append(o.messages, to+":"+text)
 	return nil
 }
@@ -30,7 +31,7 @@ func (o *outbox) Forward(context.Context, whatsapp.Request) (whatsapp.Reply, err
 	return whatsapp.Reply{}, nil
 }
 
-func (o *outbox) Status(context.Context) (whatsapp.Status, error) {
+func (o *outbox) Status(context.Context, uuid.UUID) (whatsapp.Status, error) {
 	return whatsapp.Status{Connected: true}, nil
 }
 

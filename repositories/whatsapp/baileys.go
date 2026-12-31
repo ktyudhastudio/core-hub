@@ -13,11 +13,13 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+	"uuid"
 
 	"go.laravel.com/config"
 	"go.laravel.com/httpclient"
 
 	"app/usecases/whatsapp"
+	"app/usecases/whatsappdevices"
 	"app/utils/helpers/phone"
 	"app/utils/helpers/text"
 )
@@ -27,16 +29,19 @@ type Baileys struct {
 	URL string
 }
 
-var _ whatsapp.Repository = Baileys{}
+var (
+	_ whatsapp.Repository      = Baileys{}
+	_ whatsappdevices.Provider = Baileys{}
+)
 
 func NewBaileys(env *config.Env) Baileys {
 	return Baileys{URL: env.String("WHATSAPP_URL", "")}
 }
 
-func (b Baileys) SendText(ctx context.Context, to, text string) error {
+func (b Baileys) SendText(ctx context.Context, device uuid.UUID, to, text string) error {
 	_, err := b.request().
 		JSON(map[string]string{"jid": jid(to), "text": text}).
-		Post(ctx, "/api/v1/messages/text")
+		Post(ctx, devicePath(device)+"/messages/text")
 	return describe(err)
 }
 
@@ -46,12 +51,12 @@ func (b Baileys) SendMedia(ctx context.Context, media whatsapp.Media) error {
 	_, err := b.request().
 		Attach("file", httpclient.AttachData(media.Data, media.Name)).
 		Form(url.Values{"jid": {jid(media.To)}, "caption": {media.Caption}, "fileName": {media.Name}, "mimetype": {mimetype}}).
-		Post(ctx, "/api/v1/media/"+mediaKind(mimetype))
+		Post(ctx, devicePath(media.Device)+"/media/"+mediaKind(mimetype))
 	return describe(err)
 }
 
-func (b Baileys) Status(ctx context.Context) (whatsapp.Status, error) {
-	res, err := b.request().Get(ctx, "/api/v1/status")
+func (b Baileys) Status(ctx context.Context, device uuid.UUID) (whatsapp.Status, error) {
+	res, err := b.request().Get(ctx, devicePath(device)+"/status")
 	if err != nil {
 		return whatsapp.Status{}, describe(err)
 	}
@@ -78,7 +83,7 @@ func (b Baileys) Forward(ctx context.Context, req whatsapp.Request) (whatsapp.Re
 		client = client.Query(req.Query)
 	}
 
-	res, err := client.Send(ctx, req.Method, "/api/v1"+req.Path)
+	res, err := client.Send(ctx, req.Method, devicePath(req.Device)+req.Path)
 	if err != nil {
 		var status *httpclient.StatusError
 		if errors.As(err, &status) && status.Response.Status >= 400 && status.Response.Status < 500 {
@@ -100,6 +105,21 @@ func (b Baileys) Forward(ctx context.Context, req whatsapp.Request) (whatsapp.Re
 	}
 
 	return reply, nil
+}
+
+// SyncDevices has the provider compare its running devices with ours now.
+func (b Baileys) SyncDevices(ctx context.Context) error {
+	_, err := b.request().Timeout(5*time.Second).Post(ctx, "/api/v1/devices/sync")
+	return describe(err)
+}
+
+func (b Baileys) RemoveDevice(ctx context.Context, device uuid.UUID) error {
+	_, err := b.request().Timeout(30*time.Second).Delete(ctx, devicePath(device))
+	return describe(err)
+}
+
+func devicePath(device uuid.UUID) string {
+	return "/api/v1/devices/" + device.String()
 }
 
 // rejection reads Baileys' error message ({success:false, message, error:{message}}).
@@ -149,7 +169,7 @@ func describe(err error) error {
 
 	switch {
 	case errors.As(err, &status) && status.Response.Status == 503:
-		return fmt.Errorf("%w: not connected to WhatsApp or its chat store is unavailable", whatsapp.ErrUnavailable)
+		return fmt.Errorf("%w: the device is not running or not connected to WhatsApp", whatsapp.ErrUnavailable)
 	case errors.As(err, &status):
 		return fmt.Errorf("whatsapp provider returned HTTP %d: %s", status.Response.Status, text.Truncate(status.Response.Text(), 200))
 	case errors.As(err, &conn):

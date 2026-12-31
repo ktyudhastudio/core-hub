@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"testing"
+	"uuid"
 
 	"go.laravel.com/webtest"
 
@@ -18,6 +19,7 @@ import (
 
 // fakeProvider stands in for the WhatsApp provider, so these tests never depend on which one is used.
 type fakeProvider struct {
+	devices  []uuid.UUID
 	texts    []string
 	media    []whatsapp.Media
 	failed   error
@@ -30,7 +32,8 @@ func (f *fakeProvider) Forward(_ context.Context, req whatsapp.Request) (whatsap
 	return f.reply, f.failed
 }
 
-func (f *fakeProvider) SendText(_ context.Context, to, text string) error {
+func (f *fakeProvider) SendText(_ context.Context, device uuid.UUID, to, text string) error {
+	f.devices = append(f.devices, device)
 	f.texts = append(f.texts, to+":"+text)
 	return f.failed
 }
@@ -40,7 +43,7 @@ func (f *fakeProvider) SendMedia(_ context.Context, media whatsapp.Media) error 
 	return f.failed
 }
 
-func (f *fakeProvider) Status(context.Context) (whatsapp.Status, error) {
+func (f *fakeProvider) Status(context.Context, uuid.UUID) (whatsapp.Status, error) {
 	return whatsapp.Status{Connected: true}, f.failed
 }
 

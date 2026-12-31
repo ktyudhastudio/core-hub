@@ -5,10 +5,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
+	"uuid"
 )
 
 // Request is a call passed on to the provider unchanged: its path, query and body are the provider's own.
 type Request struct {
+	Device      uuid.UUID
 	Method      string
 	Path        string
 	Query       url.Values

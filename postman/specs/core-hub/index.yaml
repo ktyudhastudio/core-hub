@@ -3,7 +3,8 @@ info:
   title: COREHUB API
   version: 0.1.0
   description: Role, permission, dan user didokumentasikan lengkap. Auth, API key, WhatsApp, dan Cloudflare Storage baru berisi
-    ringkasan (belum ada skema body).
+    ringkasan (belum ada skema body). Setiap path `/v1/whatsapp/...` memakai device default dan juga tersedia per device
+    di `/v1/whatsapp/devices/{device}/...`.
 servers:
 - url: http://127.0.0.1:8000/api
   description: Lokal
@@ -1889,6 +1890,221 @@ paths:
           description: Baileys tidak terjangkau / belum terhubung
       security:
       - bearerAuth: []
+  /v1/whatsapp/devices:
+    get:
+      tags:
+      - WhatsApp
+      summary: Daftar device (satu device = satu nomor)
+      description: Butuh permission `whatsapp-devices read` (atau role `super-admin`).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WhatsAppDevice'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - WhatsApp
+      summary: Tambah device; QR-nya muncul di /v1/whatsapp/devices/{device}/connection
+      description: Butuh permission `whatsapp-devices manage` (atau role `super-admin`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              properties:
+                name:
+                  type: string
+                  example: CS 2
+                is_default:
+                  type: boolean
+                  example: false
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/WhatsAppDevice'
+        '401': *id001
+        '403': *id002
+        '422': *id005
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/devices/{device}:
+    get:
+      tags:
+      - WhatsApp
+      summary: Detail device
+      description: Butuh permission `whatsapp-devices read` (atau role `super-admin`).
+      parameters:
+      - name: device
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/WhatsAppDevice'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+      security:
+      - bearerAuth: []
+    patch:
+      tags:
+      - WhatsApp
+      summary: Ubah device (nama, aktif/nonaktif, jadikan default)
+      description: Butuh permission `whatsapp-devices manage` (atau role `super-admin`).
+      parameters:
+      - name: device
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: CS 2
+                enabled:
+                  type: boolean
+                  example: true
+                is_default:
+                  type: boolean
+                  example: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/WhatsAppDevice'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '422': *id005
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - WhatsApp
+      summary: Putuskan nomor dari WhatsApp lalu hapus device
+      description: Butuh permission `whatsapp-devices manage` (atau role `super-admin`).
+      parameters:
+      - name: device
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Dihapus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deleted'
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '502':
+          description: Baileys tidak terjangkau; device tidak dihapus
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/devices/{device}/messages:
+    post:
+      tags:
+      - WhatsApp
+      summary: Kirim pesan sebagai device tertentu
+      description: Butuh permission `whatsapp send` (atau role `super-admin`).
+      parameters:
+      - name: device
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '502':
+          description: Device tidak berjalan / belum terhubung
+      security:
+      - bearerAuth: []
+  /v1/whatsapp/devices/{device}/connection:
+    get:
+      tags:
+      - WhatsApp
+      summary: Status koneksi dan QR sebuah device
+      description: Butuh permission `whatsapp-connection manage` (atau role `super-admin`).
+      parameters:
+      - name: device
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK (data dari Baileys apa adanya)
+        '401': *id001
+        '403': *id002
+        '404': *id004
+        '502':
+          description: Device tidak berjalan
+      security:
+      - bearerAuth: []
   /v1/cloudflare-storage/files:
     get:
       tags:
@@ -2053,6 +2269,40 @@ components:
         total:
           type: integer
           nullable: true
+    WhatsAppDevice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: CS 2
+        jid:
+          type:
+          - string
+          - 'null'
+          example: 6281234567890:12@s.whatsapp.net
+        status:
+          type: string
+          enum:
+          - connecting
+          - open
+          - close
+          - logged_out
+          example: open
+        enabled:
+          type: boolean
+          example: true
+        is_default:
+          type: boolean
+          example: false
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
     Permission:
       type: object
       properties:

@@ -13,4 +13,6 @@ var All = []db.Migration{
 	{Name: "2026_12_24_000000_add_label_to_auth_access_tokens_table", Run: addLabelToAuthAccessTokensTable},
 	{Name: "2026_12_24_000001_make_auth_access_tokens_expiry_nullable", Run: makeAuthAccessTokensExpiryNullable},
 	{Name: "2026_12_24_000002_create_access_tables", Run: createAccessTables},
+	{Name: "2026_12_31_000000_create_whatsapp_devices_table", Run: createWhatsAppDevicesTable},
+	{Name: "2026_12_31_000001_create_whatsapp_auth_keys_table", Run: createWhatsAppAuthKeysTable},
 }

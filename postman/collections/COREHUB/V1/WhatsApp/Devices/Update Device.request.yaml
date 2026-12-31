@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}"
+method: PATCH
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "CS 2",
+      "enabled": true,
+      "is_default": false
+    }
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 4000

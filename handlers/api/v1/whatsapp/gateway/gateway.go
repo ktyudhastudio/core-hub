@@ -25,12 +25,18 @@ func Forward(method, path, permission string) func(*web.Request) *web.Response {
 			return web.Fail(err)
 		}
 
+		device, err := provider.Device(r)
+		if err != nil {
+			return provider.Fail(err)
+		}
+
 		body, err := io.ReadAll(r.Body)
 		if err != nil {
 			return web.Fail(err)
 		}
 
 		reply, err := usecases.From(r).WhatsApp.Forward.Execute(r, whatsapp.Request{
+			Device:      device.ID,
 			Method:      method,
 			Path:        fill(path, r),
 			Query:       r.URL.Query(),

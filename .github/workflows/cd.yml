@@ -1,45 +1,16 @@
-name: Deploy
+name: CD
 
+# Hanya lewat GitHub Release: pre-release (vX.Y.Z-rc.N) ke stage, release biasa (vX.Y.Z) ke production.
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  release:
+    types: [published]
 
 env:
   IMAGE: ghcr.io/ktyudhastudio/core-hub
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/laravel
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - name: Prepare environment
-        run: |
-          cp .env.example .env
-          go run . key:generate
-      - name: Format
-        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
-      - name: Vet
-        run: go vet ./...
-      - name: Test
-        run: go test ./...
+    uses: ./.github/workflows/ci.yml
 
   build:
     needs: test
@@ -49,6 +20,24 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = true ]; then
+            pattern='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
+          else
+            pattern='^v[0-9]+\.[0-9]+\.[0-9]+$'
+            git merge-base --is-ancestor HEAD origin/main ||
+              { echo "::error::a production release must be tagged on main"; exit 1; }
+          fi
+          [[ "$TAG" =~ $pattern ]] ||
+            { echo "::error::tag $TAG does not match $pattern"; exit 1; }
+
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
@@ -61,15 +50,17 @@ jobs:
           context: .
           platforms: linux/arm64
           push: true
-          tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ github.event.release.tag_name }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   deploy:
     needs: build
     runs-on: self-hosted
+    environment: ${{ github.event.release.prerelease && 'stage' || 'production' }}
+    concurrency:
+      group: deploy-${{ github.event.release.prerelease && 'stage' || 'production' }}
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: read
@@ -103,6 +94,14 @@ jobs:
             BatchMode yes
           EOF
 
+      # Mencegah stage terpasang di folder production, atau sebaliknya.
+      - name: Check the target folder
+        env:
+          EXPECTED: ${{ github.event.release.prerelease && 'stage' || 'production' }}
+        run: |
+          ssh -F "$SSH_CONFIG" server "grep -Eq '^DEPLOY_ENV=\"?$EXPECTED\"?[[:space:]]*$' '$DEPLOY_PATH/.env'" ||
+            { echo "::error::$DEPLOY_PATH/.env on the server must contain DEPLOY_ENV=$EXPECTED"; exit 1; }
+
       - name: Copy files
         run: |
           scp -F "$SSH_CONFIG" docker-compose.yml "server:$DEPLOY_PATH/docker-compose.yml"
@@ -117,10 +116,16 @@ jobs:
             ssh -F "$SSH_CONFIG" server "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
 
       - name: Pull and restart
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           ssh -F "$SSH_CONFIG" server bash -s <<EOF
           set -e
           cd '$DEPLOY_PATH'
+          # Disimpan di .env server supaya perintah make di server memakai versi yang sama.
+          sed -i '/^IMAGE_TAG=/d' .env
+          [ -z "\$(tail -c1 .env)" ] || echo >> .env
+          echo 'IMAGE_TAG=$TAG' >> .env
           docker compose pull
           docker compose up -d --remove-orphans
           docker image prune -f

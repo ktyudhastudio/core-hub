@@ -2,7 +2,6 @@ package messages
 
 import (
 	"go.laravel.com/auth"
-	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -12,8 +11,6 @@ import (
 	"app/responses"
 	"app/usecases"
 )
-
-var Resource = routing.Resource{Store: Store}
 
 type NewMessage struct {
 	To      string `json:"to"`
@@ -37,7 +34,12 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := usecases.From(r).WhatsApp.SendMessage.Execute(r, form.To, form.Message); err != nil {
+	device, err := provider.Device(r)
+	if err != nil {
+		return provider.Fail(err)
+	}
+
+	if err := usecases.From(r).WhatsApp.SendMessage.Execute(r, device.ID, form.To, form.Message); err != nil {
 		return provider.Fail(err)
 	}
 

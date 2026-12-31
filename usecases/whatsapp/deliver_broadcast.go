@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"math/rand/v2"
 	"time"
+	"uuid"
 )
 
 type DeliverBroadcast struct {
@@ -14,7 +15,7 @@ type DeliverBroadcast struct {
 
 // Execute sends the message to every recipient one after another, pausing between sends.
 // A failed recipient is only logged and the rest still go out; only a cancelled context stops early.
-func (u DeliverBroadcast) Execute(ctx context.Context, batchID string, recipients []string, text string) error {
+func (u DeliverBroadcast) Execute(ctx context.Context, device uuid.UUID, batchID string, recipients []string, text string) error {
 	for i, to := range recipients {
 		if i > 0 {
 			if err := u.wait(ctx); err != nil {
@@ -22,7 +23,7 @@ func (u DeliverBroadcast) Execute(ctx context.Context, batchID string, recipient
 			}
 		}
 
-		if err := u.Repo.SendText(ctx, to, text); err != nil {
+		if err := u.Repo.SendText(ctx, device, to, text); err != nil {
 			slog.WarnContext(ctx, "whatsapp broadcast send failed", "batch_id", batchID, "to", to, "error", err)
 		}
 	}
