@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"time"
+	"uuid"
 )
 
 // ErrUnavailable means the provider could not be reached or is not connected to WhatsApp.
@@ -14,6 +15,7 @@ var ErrUnavailable = errors.New("whatsapp provider unavailable")
 
 // Media is a file to send. To is a phone number (0812…, +62812…) or a chat or group id.
 type Media struct {
+	Device  uuid.UUID
 	To      string
 	Name    string
 	Data    []byte
@@ -25,10 +27,11 @@ type Status struct {
 	Connected bool
 }
 
+// Repository is a WhatsApp provider; every call acts as one device, that is one WhatsApp number.
 type Repository interface {
-	SendText(ctx context.Context, to, text string) error
+	SendText(ctx context.Context, device uuid.UUID, to, text string) error
 	SendMedia(ctx context.Context, media Media) error
-	Status(ctx context.Context) (Status, error)
+	Status(ctx context.Context, device uuid.UUID) (Status, error)
 	// Forward passes any other provider feature through as is; see Request.
 	Forward(ctx context.Context, req Request) (Reply, error)
 }

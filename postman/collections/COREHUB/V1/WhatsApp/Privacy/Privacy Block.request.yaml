@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/privacy/block"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/privacy/block"
 method: POST
 headers:
   - key: Accept

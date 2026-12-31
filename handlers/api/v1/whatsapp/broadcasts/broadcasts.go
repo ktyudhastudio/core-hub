@@ -12,6 +12,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/handlers/api/v1/whatsapp/provider"
 	"app/jobs"
 	"app/models"
 )
@@ -39,11 +40,16 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	device, err := provider.Device(r)
+	if err != nil {
+		return provider.Fail(err)
+	}
+
 	recipients := unique(form.Recipients)
 
 	batchID := str.UUID()
 
-	if _, err := queue.Dispatch(r, jobs.SendBroadcast{BatchID: batchID, Recipients: recipients, Message: form.Message}); err != nil {
+	if _, err := queue.Dispatch(r, jobs.SendBroadcast{DeviceID: device.ID, BatchID: batchID, Recipients: recipients, Message: form.Message}); err != nil {
 		return web.Fail(err)
 	}
 

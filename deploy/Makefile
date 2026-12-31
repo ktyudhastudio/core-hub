@@ -1,4 +1,4 @@
-# Dipasang otomatis ke server sebagai Makefile (lihat .github/workflows/deploy.yml).
+# Dipasang otomatis ke server sebagai Makefile (lihat .github/workflows/cd.yml).
 .DEFAULT_GOAL := help
 .PHONY: help ps up down restart pull logs app-logs queue-logs queue-scale queue-restart migrate cmd
 

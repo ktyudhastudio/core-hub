@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/broadcast-lists/123456789@g.us"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/broadcast-lists/123456789@g.us"
 method: DELETE
 headers:
   - key: Accept

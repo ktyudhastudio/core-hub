@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/privacy/online"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/privacy/online"
 method: PATCH
 headers:
   - key: Accept

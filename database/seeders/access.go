@@ -19,6 +19,7 @@ var permissionNames = []string{
 	"permissions read", "permissions create", "permissions update", "permissions delete", "permissions manage",
 	"api-keys read", "api-keys create", "api-keys update", "api-keys delete",
 	"whatsapp read", "whatsapp send", "whatsapp broadcast", "whatsapp status",
+	"whatsapp-devices read", "whatsapp-devices manage",
 	"whatsapp-chats manage", "whatsapp-groups read", "whatsapp-groups manage", "whatsapp-privacy read", "whatsapp-privacy manage",
 	"whatsapp-connection manage", "whatsapp-calls manage",
 	"storage-files read", "storage-files upload", "storage-files replace", "storage-files delete",

@@ -4,7 +4,6 @@ import (
 	"io"
 
 	"go.laravel.com/auth"
-	"go.laravel.com/routing"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -15,8 +14,6 @@ import (
 	"app/usecases"
 	"app/usecases/whatsapp"
 )
-
-var Resource = routing.Resource{Store: Store}
 
 type NewMedia struct {
 	To      string      `json:"to"`
@@ -42,6 +39,11 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	device, err := provider.Device(r)
+	if err != nil {
+		return provider.Fail(err)
+	}
+
 	file, err := form.File.Open()
 	if err != nil {
 		return web.Fail(err)
@@ -53,7 +55,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	media := whatsapp.Media{To: form.To, Name: form.File.Name, Data: data, Caption: form.Caption}
+	media := whatsapp.Media{Device: device.ID, To: form.To, Name: form.File.Name, Data: data, Caption: form.Caption}
 	if err := usecases.From(r).WhatsApp.SendMedia.Execute(r, media); err != nil {
 		return provider.Fail(err)
 	}

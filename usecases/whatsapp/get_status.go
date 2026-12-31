@@ -1,9 +1,12 @@
 package whatsapp
 
-import "context"
+import (
+	"context"
+	"uuid"
+)
 
 type GetStatus struct{ Repo Repository }
 
-func (u GetStatus) Execute(ctx context.Context) (Status, error) {
-	return u.Repo.Status(ctx)
+func (u GetStatus) Execute(ctx context.Context, device uuid.UUID) (Status, error) {
+	return u.Repo.Status(ctx, device)
 }

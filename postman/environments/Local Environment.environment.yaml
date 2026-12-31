@@ -10,6 +10,5 @@ values:
     type: secret
   - key: userWhatsapp
     value: "628123456789"
-  - key: webhookSecret
+  - key: whatsappDeviceId
     value: ""
-    type: secret

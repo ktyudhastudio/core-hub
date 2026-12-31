@@ -5,12 +5,14 @@ headers:
   - key: Accept
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "folder": "{{cloudflareFolderName}}",
-      "extension": "png"
-    }
+  type: formdata
+  content:
+    - key: folder
+      type: text
+      value: "{{cloudflareFolderName}}"
+    - key: extension
+      type: text
+      value: png
 auth:
   type: bearer
   credentials:

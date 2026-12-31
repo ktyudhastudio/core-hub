@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/chat/read"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/chat/read"
 method: POST
 headers:
   - key: Accept

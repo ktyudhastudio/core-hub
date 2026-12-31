@@ -4,8 +4,7 @@ import (
 	"go.laravel.com/routing"
 
 	"app/handlers/api/v1/whatsapp/broadcasts"
-	"app/handlers/api/v1/whatsapp/chats"
-	chatmessages "app/handlers/api/v1/whatsapp/chats/messages"
+	"app/handlers/api/v1/whatsapp/devices"
 	"app/handlers/api/v1/whatsapp/gateway"
 	"app/handlers/api/v1/whatsapp/media"
 	"app/handlers/api/v1/whatsapp/messages"
@@ -77,16 +76,23 @@ var passthrough = []struct{ method, path, provider, permission string }{
 }
 
 func whatsapp(route *routing.Router) {
-	route.Resource("whatsapp/messages", messages.Resource)
-	route.Post("/whatsapp/broadcasts", broadcasts.Store)
-	route.Resource("whatsapp/media", media.Resource)
-	route.Resource("whatsapp/chats", chats.Resource)
-	route.Get("/whatsapp/chats/{jid}/messages", chatmessages.Index)
-	route.Resource("whatsapp/status", status.Resource)
+	route = route.Where("device", routing.UUID)
+	route.Prefix("/whatsapp").Name("whatsapp.").Resource("devices", devices.Resource)
+
+	// Every feature acts as the device in the path; the paths without one act as the default device.
+	whatsappFeatures(route, "/whatsapp")
+	whatsappFeatures(route, "/whatsapp/devices/{device}")
+}
+
+func whatsappFeatures(route *routing.Router, prefix string) {
+	route.Post(prefix+"/messages", messages.Store)
+	route.Post(prefix+"/broadcasts", broadcasts.Store)
+	route.Post(prefix+"/media", media.Store)
+	route.Get(prefix+"/status", status.Index)
 
 	for _, p := range passthrough {
 		handler := gateway.Forward(p.method, p.provider, p.permission)
-		path := "/whatsapp" + p.path
+		path := prefix + p.path
 
 		switch p.method {
 		case "GET":

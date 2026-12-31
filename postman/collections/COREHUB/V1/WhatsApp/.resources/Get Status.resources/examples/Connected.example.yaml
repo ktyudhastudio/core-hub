@@ -1,7 +1,7 @@
 $kind: http-example
 name: Connected
 request:
-  url: "{{baseUrl}}/v1/whatsapp/status"
+  url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/status"
   method: GET
   headers:
     - key: Accept

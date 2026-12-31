@@ -7,11 +7,11 @@ headers:
   - key: Content-Type
     value: application/json
 body:
-  type: json
-  content: |-
-    {
-      "name": "{{permissionName}}"
-    }
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: "{{permissionName}}"
 auth:
   type: bearer
   credentials:

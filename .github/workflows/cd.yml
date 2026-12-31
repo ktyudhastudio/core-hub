@@ -1,0 +1,141 @@
+name: CD
+
+# Hanya lewat GitHub Release: pre-release (vX.Y.Z-rc.N) ke stage, release biasa (vX.Y.Z) ke production.
+on:
+  release:
+    types: [published]
+
+env:
+  IMAGE: ghcr.io/ktyudhastudio/core-hub
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = true ]; then
+            pattern='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
+          else
+            pattern='^v[0-9]+\.[0-9]+\.[0-9]+$'
+            git merge-base --is-ancestor HEAD origin/main ||
+              { echo "::error::a production release must be tagged on main"; exit 1; }
+          fi
+          [[ "$TAG" =~ $pattern ]] ||
+            { echo "::error::tag $TAG does not match $pattern"; exit 1; }
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.event.release.tag_name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    environment: ${{ github.event.release.prerelease && 'stage' || 'production' }}
+    concurrency:
+      group: deploy-${{ github.event.release.prerelease && 'stage' || 'production' }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+    env:
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docker-compose.yml
+            deploy/Makefile
+          sparse-checkout-cone-mode: false
+
+      - name: Setup SSH
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          export SSH_CONFIG="$RUNNER_TEMP/ssh_config"
+          echo "SSH_CONFIG=$SSH_CONFIG" >> "$GITHUB_ENV"
+          install -m 600 /dev/null "$RUNNER_TEMP/ssh_key"
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/ssh_key"
+          ssh-keyscan -H "$SSH_HOST" > "$RUNNER_TEMP/known_hosts" 2>/dev/null
+          cat > "$SSH_CONFIG" <<EOF
+          Host server
+            HostName $SSH_HOST
+            User $SSH_USER
+            IdentityFile $RUNNER_TEMP/ssh_key
+            UserKnownHostsFile $RUNNER_TEMP/known_hosts
+            BatchMode yes
+          EOF
+
+      - name: Check the SSH login
+        run: |
+          ssh -F "$SSH_CONFIG" server true ||
+            { echo "::error::SSH login failed: check the DEPLOY_HOST, DEPLOY_USER and DEPLOY_SSH_KEY secrets of this environment"; exit 1; }
+
+      # Mencegah stage terpasang di folder production, atau sebaliknya.
+      - name: Check the target folder
+        env:
+          EXPECTED: ${{ github.event.release.prerelease && 'stage' || 'production' }}
+        run: |
+          ssh -F "$SSH_CONFIG" server "grep -Eq '^DEPLOY_ENV=\"?$EXPECTED\"?[[:space:]]*$' '$DEPLOY_PATH/.env'" ||
+            { echo "::error::$DEPLOY_PATH/.env on the server must contain DEPLOY_ENV=$EXPECTED"; exit 1; }
+
+      - name: Copy files
+        run: |
+          scp -F "$SSH_CONFIG" docker-compose.yml "server:$DEPLOY_PATH/docker-compose.yml"
+          scp -F "$SSH_CONFIG" deploy/Makefile "server:$DEPLOY_PATH/Makefile"
+
+      - name: Login to GHCR
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" |
+            ssh -F "$SSH_CONFIG" server "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+
+      - name: Pull and restart
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          ssh -F "$SSH_CONFIG" server bash -s <<EOF
+          set -e
+          cd '$DEPLOY_PATH'
+          # Disimpan di .env server supaya perintah make di server memakai versi yang sama.
+          sed -i '/^IMAGE_TAG=/d' .env
+          [ -z "\$(tail -c1 .env)" ] || echo >> .env
+          echo 'IMAGE_TAG=$TAG' >> .env
+          docker compose pull
+          docker compose up -d --remove-orphans
+          docker image prune -f
+          EOF
+
+      - name: Cleanup
+        if: always()
+        run: rm -f "$RUNNER_TEMP/ssh_key" "$SSH_CONFIG" "$RUNNER_TEMP/known_hosts"

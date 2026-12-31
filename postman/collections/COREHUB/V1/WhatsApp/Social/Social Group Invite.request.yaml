@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/v1/whatsapp/social/group-invite"
+url: "{{baseUrl}}/v1/whatsapp/devices/{{whatsappDeviceId}}/social/group-invite"
 method: POST
 headers:
   - key: Accept
