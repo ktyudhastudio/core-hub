@@ -3,7 +3,7 @@
 -include .postman/.env
 
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-deploy docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean release-stage release-prod releases
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-deploy docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean release-stage release-prod release-remove releases
 
 LARAVEL ?= go run .
 
@@ -79,23 +79,42 @@ migration: ## Buat migrasi: make migration NAME=create_posts_table
 
 ##@ Release
 
-release-stage: ## Deploy stage dari origin/develop: make release-stage VERSION=v0.1.0-rc.1
-	@$(call release,develop,^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$$,v0.1.0-rc.1,--prerelease)
+release-stage: ## Release to stage from origin/develop: make release-stage VERSION=v0.1.0-rc.1
+	@$(call release,stage,develop,^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$$,v0.1.0-rc.1,--prerelease)
 
-release-prod: ## Deploy production dari origin/main: make release-prod VERSION=v0.1.0
-	@$(call release,main,^v[0-9]+\.[0-9]+\.[0-9]+$$,v0.1.0,--latest)
+release-prod: ## Release to production from origin/main: make release-prod VERSION=v0.1.0
+	@$(call release,production,main,^v[0-9]+\.[0-9]+\.[0-9]+$$,v0.1.0,--latest)
 
-releases: ## Lihat release terakhir
+release-remove: ## Cancel and delete a release and its tag: make release-remove VERSION=v0.1.0-rc.1
+	@test -n "$(VERSION)" || { echo "Usage: make release-remove VERSION=v0.1.0-rc.1"; exit 1; }
+	@gh release view "$(VERSION)" --json tagName,isPrerelease,publishedAt >/dev/null || exit 1; \
+	echo ""; \
+	echo "  Remove release $(VERSION)"; \
+	echo "  This cancels its running deployment and deletes the release and tag."; \
+	echo "  Anything already deployed stays on the server."; \
+	echo ""; \
+	printf "Remove it? [y/N] "; read ans; \
+	[ "$$ans" = y ] || [ "$$ans" = Y ] || { echo "Kept $(VERSION). Nothing changed."; exit 0; }; \
+	for id in $$(gh run list --workflow cd.yml --branch "$(VERSION)" --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId'); do \
+		gh run cancel $$id; \
+	done; \
+	gh release delete "$(VERSION)" --cleanup-tag --yes && { git tag -d "$(VERSION)" >/dev/null 2>&1 || true; } && echo "Removed $(VERSION)."
+
+releases: ## List recent releases
 	@gh release list --limit 10
 
-# $(1) branch, $(2) pola versi, $(3) contoh, $(4) flag gh
+# $(1) environment, $(2) branch, $(3) version pattern, $(4) example, $(5) gh flag
 define release
-echo "$(VERSION)" | grep -Eq '$(2)' || { echo "Usage: make $@ VERSION=$(3)"; exit 1; }; \
-git fetch -q origin $(1) || exit 1; \
-echo "Yang dirilis ($(VERSION), origin/$(1)):"; git log -1 --oneline origin/$(1); \
-printf "Lanjutkan? [y/N] "; read ans; \
-[ "$$ans" = y ] || [ "$$ans" = Y ] || { echo "Cancelled."; exit 1; }; \
-gh release create "$(VERSION)" --target "$$(git rev-parse origin/$(1))" --generate-notes $(4)
+echo "$(VERSION)" | grep -Eq '$(3)' || { echo "Usage: make $@ VERSION=$(4)"; exit 1; }; \
+git fetch -q origin $(2) || exit 1; \
+echo ""; \
+echo "  Release $(VERSION) to $(1)"; \
+echo "  From origin/$(2): $$(git log -1 --format='%h %s' origin/$(2))"; \
+echo ""; \
+printf "Ready to ship? [y/N] "; read ans; \
+[ "$$ans" = y ] || [ "$$ans" = Y ] || { echo "No problem, nothing was released."; exit 0; }; \
+gh release create "$(VERSION)" --target "$$(git rev-parse origin/$(2))" --generate-notes $(5) && \
+echo "Deploying to $(1). Follow it with: gh run watch"
 endef
 
 ##@ Docker

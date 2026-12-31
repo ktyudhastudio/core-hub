@@ -82,6 +82,7 @@ Deploy hanya lewat GitHub Release. Push dan pull request hanya menjalankan test.
 make release-stage VERSION=v1.2.0-rc.1
 make release-prod VERSION=v1.2.0
 make releases
+make release-remove VERSION=v1.2.0-rc.1   # batalkan dan hapus release beserta tag-nya
 ```
 
 Tiap environment di GitHub (Settings → Environments) butuh variable `DEPLOY_PATH`, serta secret `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`.
