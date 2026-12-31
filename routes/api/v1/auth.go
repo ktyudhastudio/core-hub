@@ -22,6 +22,7 @@ func authentication(route *routing.Router) {
 
 func account(route *routing.Router) {
 	route.Get("/auth/me", me.Show)
+	route.Put("/auth/me", me.Update)
 	route.Post("/auth/logout", logout.Destroy)
 }
 

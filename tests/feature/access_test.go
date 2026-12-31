@@ -158,3 +158,15 @@ func TestMeListsRolesAndPermissions(t *testing.T) {
 		AssertJSONPath("data.roles.0", models.SuperAdminRole).
 		AssertJSONPath("data.is_super_admin", true)
 }
+
+func TestUsersCanEditTheirOwnProfileWithoutAPermission(t *testing.T) {
+	client := tests.WithPermissions(t)
+	other := client.Create(factories.User.State(factories.Whatsapp("628999888777")))
+
+	client.PutJSON("/api/v1/auth/me", map[string]string{"name": "Budi S", "email": "budi.s@example.com", "whatsapp": "0812-3456-7890"}).AssertOK().
+		AssertJSONPath("data.name", "Budi S").
+		AssertJSONPath("data.whatsapp", "6281234567890").
+		AssertJSONPath("data.roles.0", "tester")
+	client.PutJSON("/api/v1/auth/me", map[string]string{"name": "Budi S", "email": other.Email, "whatsapp": *other.Whatsapp}).
+		AssertStatus(http.StatusUnprocessableEntity)
+}

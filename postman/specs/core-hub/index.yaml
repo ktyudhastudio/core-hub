@@ -705,6 +705,58 @@ paths:
         '403': *id002
       security:
       - bearerAuth: []
+    put:
+      tags:
+      - Auth
+      summary: Ubah profil user yang sedang login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - email
+              - whatsapp
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                whatsapp:
+                  type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf:
+                    - $ref: '#/components/schemas/User'
+                    - type: object
+                      properties:
+                        roles:
+                          type: array
+                          items:
+                            type: string
+                        permissions:
+                          type: array
+                          description: Permission unik dari semua role; super-admin mendapat semua permission.
+                          items:
+                            type: string
+                        is_super_admin:
+                          type: boolean
+        '401': *id001
+        '403': *id002
+        '422':
+          description: Validasi gagal
+      security:
+      - bearerAuth: []
   /v1/auth/logout:
     post:
       tags:
