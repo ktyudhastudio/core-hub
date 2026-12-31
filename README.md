@@ -79,8 +79,9 @@ Deploy hanya lewat GitHub Release. Push dan pull request hanya menjalankan test.
 | Release | `v1.2.0` | `main` | environment `production` |
 
 ```sh
-gh release create v1.2.0-rc.1 --target develop --prerelease --generate-notes
-gh release create v1.2.0 --target main --generate-notes
+make release-stage VERSION=v1.2.0-rc.1
+make release-prod VERSION=v1.2.0
+make releases
 ```
 
 Tiap environment di GitHub (Settings → Environments) butuh variable `DEPLOY_PATH`, serta secret `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`.

@@ -3,7 +3,7 @@
 -include .postman/.env
 
 .DEFAULT_GOAL := help
-.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-deploy docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean
+.PHONY: help dev air-install serve queue build test vet fmt check routes migrate migrate-status migrate-fresh seed key command job migration docker-up docker-deploy docker-down docker-logs docker-queue-status docker-queue-logs docker-queue-scale docker-queue-restart postman-login postman-lint postman-push postman-diff postman-pull postman-check-clean release-stage release-prod releases
 
 LARAVEL ?= go run .
 
@@ -76,6 +76,27 @@ job: ## Buat job: make job NAME=SendReport
 migration: ## Buat migrasi: make migration NAME=create_posts_table
 	@test -n "$(NAME)" || (echo "Usage: make migration NAME=create_posts_table" && exit 1)
 	@$(LARAVEL) make:migration $(NAME)
+
+##@ Release
+
+release-stage: ## Deploy stage dari origin/develop: make release-stage VERSION=v0.1.0-rc.1
+	@$(call release,develop,^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$$,v0.1.0-rc.1,--prerelease)
+
+release-prod: ## Deploy production dari origin/main: make release-prod VERSION=v0.1.0
+	@$(call release,main,^v[0-9]+\.[0-9]+\.[0-9]+$$,v0.1.0,--latest)
+
+releases: ## Lihat release terakhir
+	@gh release list --limit 10
+
+# $(1) branch, $(2) pola versi, $(3) contoh, $(4) flag gh
+define release
+echo "$(VERSION)" | grep -Eq '$(2)' || { echo "Usage: make $@ VERSION=$(3)"; exit 1; }; \
+git fetch -q origin $(1) || exit 1; \
+echo "Yang dirilis ($(VERSION), origin/$(1)):"; git log -1 --oneline origin/$(1); \
+printf "Lanjutkan? [y/N] "; read ans; \
+[ "$$ans" = y ] || [ "$$ans" = Y ] || { echo "Cancelled."; exit 1; }; \
+gh release create "$(VERSION)" --target "$$(git rev-parse origin/$(1))" --generate-notes $(4)
+endef
 
 ##@ Docker
 
